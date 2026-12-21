@@ -13,22 +13,28 @@ if TYPE_CHECKING:  # pragma: no cover
     from .results import Results
 
 _STYLE = """
-:root{color-scheme:light}
-body{margin:0;background:#f6f9fa;color:#14222e;font:16px/1.55 system-ui,sans-serif}
+:root{color-scheme:dark}
+body{margin:0;background:#0e0f13;color:#faf7f3;font:16px/1.55 system-ui,sans-serif}
 main{max-width:940px;margin:0 auto;padding:56px 24px 96px}
 h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
 h2{font-size:21px;margin:56px 0 12px}
-p{max-width:68ch;margin:0 0 12px}.quiet{color:#586a78}
+p{max-width:68ch;margin:0 0 12px}.quiet{color:#a2a4ab}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;margin:24px 0;font-size:15px}
-dt{color:#586a78}dd{margin:0}
+dt{color:#a2a4ab}dd{margin:0}
 ol{padding-left:22px}li{margin:0 0 14px}li b{display:block}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #cfdae1}
-th{font-weight:600;color:#586a78}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left;padding-left:0}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #2b2e36}
+th{font-weight:600;color:#a2a4ab}th:nth-child(-n+2),td:nth-child(-n+2){text-align:left;padding-left:0}
 img{display:block;width:100%;height:auto;margin:16px 0}
-code{font:13px/1.5 ui-monospace,monospace;background:#e6edf1;padding:2px 6px}
+code{font:13px/1.5 ui-monospace,monospace;background:#1b1d23;padding:2px 6px}
 .scroll{overflow-x:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 0 40px}
 """
+
+_BRAND = (
+    '<p class=brand><svg width="24" height="25" viewBox="0 0 198 204" aria-hidden="true"><path fill="#F66832" '
+    'd="M99 0 156 55 38 138 0 100ZM163 73 198 108 98 204 46 154Z"/></svg>FRACTURE</p>'
+)
 
 
 def _picture(path: Path, alt: str) -> str:
@@ -44,6 +50,7 @@ def write_report(results: Results, folder: str | Path) -> Path:
     title = {a["name"]: a["title"] for a in meta["artifacts"]}
     usable = results.baselines[results.baselines["usable"]]
     parts = [
+        _BRAND,
         f"<h1>{e(meta['name'])}</h1>",
         f"<p class=quiet>{len(results.evaluations):,} perturbed inferences, "
         f"{len(results.breakpoints):,} breaking-point searches, {len(results.failures):,} failures.</p>",

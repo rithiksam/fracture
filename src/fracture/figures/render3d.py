@@ -13,7 +13,7 @@ import numpy as np
 import torch
 from scipy import ndimage
 
-from .style import rgb
+from .style import FILM, rgb
 
 
 @dataclass
@@ -135,7 +135,7 @@ def render(
     azimuth: float = 35,
     elevation: float = 18,
     size: int = 900,
-    background: str = "#0B1722",
+    background: str = FILM,
     quality: int = 2,
 ) -> list[np.ndarray]:
     """Render scenes with one shared camera to ``(size, size, 3)`` images in ``[0, 1]``.
@@ -159,7 +159,7 @@ def render(
 
     line = torch.linspace(-1, 1, pixels)
     glow = torch.exp(-1.6 * (line[:, None] ** 2 + line[None] ** 2))[..., None]
-    plain = torch.tensor(rgb(background)) + 0.06 * glow * torch.tensor(rgb("#7FB2D0"))
+    plain = torch.tensor(rgb(background)) + 0.05 * glow * torch.tensor(rgb("#A2A4AB"))
     pictures = []
     for scene in scenes:
         hits = [(h, rank) for rank, s in enumerate(scene) for h in traced[id(s)]]

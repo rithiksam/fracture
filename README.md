@@ -1,4 +1,4 @@
-# Fracture
+![Fracture. Find exactly where your AI breaks.](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/brand/banner.png)
 
 Fracture finds the smallest change to a scan that breaks your segmentation model, shows you where
 the prediction went wrong, and saves the failure as a test you can run again.
@@ -164,4 +164,5 @@ Apache-2.0 for the code. The demo volumes and the brain tumor scans come from th
 Segmentation Decathlon (Antonelli et al., Nature Communications 2022) under CC-BY-SA 4.0, and the
 figures that show those scans carry the same license. The brain tumor scans originate in BraTS 2016
 and 2017 (Menze et al., IEEE TMI 2015; Bakas et al., Scientific Data 2017). The figures use
-[Geologica](https://fonts.google.com/specimen/Geologica) under the Open Font License.
+[Geologica](https://fonts.google.com/specimen/Geologica) under the Open Font License. The scan in the banner is
+an illustration, not a result.

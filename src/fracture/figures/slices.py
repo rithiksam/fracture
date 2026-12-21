@@ -6,7 +6,7 @@ import cv2
 import numpy as np
 
 from ..types import Sample
-from .style import ERROR_COLORS, rgb
+from .style import ERROR_COLORS, FILM, TISSUE, rgb
 
 
 def display_channel(sample: Sample, params: dict | None = None) -> int:
@@ -58,10 +58,10 @@ def enlarge(picture: np.ndarray, size: int) -> np.ndarray:
 
 
 def gray(picture: np.ndarray, limits: tuple[float, float], size: int) -> np.ndarray:
-    """Grayscale anatomy as RGB, with the blue-black base of radiographic film."""
+    """Grayscale anatomy as RGB, with air in the color of the panel."""
     low, high = limits
     value = np.clip((enlarge(picture - low, size)) / max(high - low, 1e-8), 0, 1)[..., None]
-    return rgb("#0B1722") * (1 - value) + rgb("#F4F8FA") * value
+    return rgb(FILM) * (1 - value) + rgb(TISSUE) * value
 
 
 def smooth_mask(mask: np.ndarray, size: int) -> np.ndarray:
@@ -74,9 +74,12 @@ def outline(picture: np.ndarray, mask: np.ndarray, color: str, width: int = 2) -
     size = max(picture.shape[:2])
     shape = (smooth_mask(mask, size) > 0.5).astype(np.uint8)
     contours, _ = cv2.findContours(shape, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
-    layer = np.zeros((*picture.shape[:2], 1), np.float32)
-    cv2.drawContours(layer, contours, -1, 1.0, width, cv2.LINE_AA)
-    return picture * (1 - layer) + rgb(color) * layer
+    # A dark casing keeps the line readable where the tissue under it is bright or noisy.
+    for paint, thickness, strength in ((FILM, width + 3, 0.6), (color, width, 1.0)):
+        layer = np.zeros((*picture.shape[:2], 1), np.float32)
+        cv2.drawContours(layer, contours, -1, 1.0, thickness, cv2.LINE_AA)
+        picture = picture * (1 - layer * strength) + rgb(paint) * layer * strength
+    return picture
 
 
 def paint_errors(picture: np.ndarray, codes: np.ndarray, strength: float = 0.82) -> np.ndarray:

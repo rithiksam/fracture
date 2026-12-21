@@ -86,7 +86,7 @@ export function Overview({ id, run, searches }: { id: string; run: Run; searches
         <div className="section-head">
           <h2 id="table">Severity an average case survives</h2>
           <p>
-            The area under each curve above, with its 95% interval. Cases that never broke count as 100%. A model is red
+            The area under each curve above, with its 95% interval. Cases that never broke count as 100%. A model is orange
             when its whole interval lies below every other model's.
           </p>
         </div>

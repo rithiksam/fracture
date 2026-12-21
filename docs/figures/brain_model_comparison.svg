@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-20T19:02:44.890485</dc:date>
+    <dc:date>2026-12-20T20:13:24.390205</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -26,7 +26,7 @@ L 763.2 385.2
 L 763.2 0 
 L 0 0 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
@@ -35,16 +35,16 @@ L 210.650202 201.332231
 L 210.650202 97.2 
 L 49.608 97.2 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_1">
     <path d="M 49.608 150.28702 
 L 210.650202 150.28702 
-" clip-path="url(#pfd43a80d63)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pcebee2f209)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_1">
     <defs>
-     <path id="m90ca249c66" d="M 49.608 -285.958192 
+     <path id="me99dd3c04c" d="M 49.608 -285.958192 
 L 49.608 -281.493444 
 L 51.218422 -281.493444 
 L 51.218422 -281.493444 
@@ -451,13 +451,13 @@ L 49.608 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#pfd43a80d63)">
-     <use xlink:href="#m90ca249c66" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#pcebee2f209)">
+     <use xlink:href="#me99dd3c04c" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_2">
     <defs>
-     <path id="m1894368ac8" d="M 49.608 -285.958192 
+     <path id="mbe455cce1b" d="M 49.608 -285.958192 
 L 49.608 -281.592836 
 L 51.218422 -281.592836 
 L 51.218422 -281.592836 
@@ -864,13 +864,13 @@ L 49.608 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#pfd43a80d63)">
-     <use xlink:href="#m1894368ac8" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#pcebee2f209)">
+     <use xlink:href="#mbe455cce1b" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_3">
     <defs>
-     <path id="me784a77824" d="M 49.608 -285.958192 
+     <path id="mb0bbd431a3" d="M 49.608 -285.958192 
 L 49.608 -281.822975 
 L 51.218422 -281.822975 
 L 51.218422 -281.822975 
@@ -1277,8 +1277,8 @@ L 49.608 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#pfd43a80d63)">
-     <use xlink:href="#me784a77824" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#pcebee2f209)">
+     <use xlink:href="#mb0bbd431a3" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_1">
@@ -1297,7 +1297,7 @@ z
      <g id="line2d_5"/>
      <g id="text_1">
       <!-- 0% -->
-      <g style="fill: #586a78" transform="translate(29.867453 205.963481) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(29.867453 205.963481) scale(0.095 -0.095)">
        <defs>
         <path id="FractureSans-Regular-8d" d="M 2173 -96 
 Q 1744 -96 1403 86 
@@ -1403,7 +1403,7 @@ z
      <g id="line2d_6"/>
      <g id="text_2">
       <!-- 50% -->
-      <g style="fill: #586a78" transform="translate(24.324797 154.91827) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(24.324797 154.91827) scale(0.095 -0.095)">
        <defs>
         <path id="FractureSans-Regular-92" d="M 1683 -96 
 Q 1274 -96 894 21 
@@ -1446,7 +1446,7 @@ z
      <g id="line2d_7"/>
      <g id="text_3">
       <!-- 100% -->
-      <g style="fill: #586a78" transform="translate(19.316516 103.873058) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(19.316516 103.873058) scale(0.095 -0.095)">
        <defs>
         <path id="FractureSans-Regular-8e" d="M 1402 0 
 L 1402 3754 
@@ -1471,33 +1471,33 @@ z
     <path d="M 49.608 99.241808 
 L 210.650202 99.241808 
 L 210.650202 99.241808 
-" clip-path="url(#pfd43a80d63)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pcebee2f209)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_9">
     <path d="M 49.608 99.241808 
 L 210.650202 99.241808 
 L 210.650202 99.241808 
-" clip-path="url(#pfd43a80d63)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pcebee2f209)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_10">
     <path d="M 49.608 99.241808 
 L 210.650202 99.241808 
 L 210.650202 99.241808 
-" clip-path="url(#pfd43a80d63)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pcebee2f209)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
     <path d="M 49.608 201.332231 
 L 49.608 97.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
     <path d="M 49.608 201.332231 
 L 210.650202 201.332231 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_4">
     <!-- head movement, up to 12 mm -->
-    <g style="fill: #586a78" transform="translate(49.608 91.993388) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(49.608 91.993388) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-4f" d="M 493 0 
 L 493 4608 
@@ -1873,7 +1873,7 @@ z
    </g>
    <g id="text_5">
     <!-- Motion -->
-    <g style="fill: #14222e" transform="translate(49.608 80.2) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(49.608 80.2) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-1f" d="M 541 0 
 L 541 4480 
@@ -2005,16 +2005,16 @@ L 391.017468 201.332231
 L 391.017468 97.2 
 L 229.975266 97.2 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_11">
     <path d="M 229.975266 150.28702 
 L 391.017468 150.28702 
-" clip-path="url(#pf938b392a0)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p3d8ecc5fca)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_4">
     <defs>
-     <path id="mce72cf060c" d="M 229.975266 -285.958192 
+     <path id="m841675bdbb" d="M 229.975266 -285.958192 
 L 229.975266 -281.493444 
 L 231.585688 -281.493444 
 L 231.585688 -281.493444 
@@ -2421,13 +2421,13 @@ L 229.975266 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#pf938b392a0)">
-     <use xlink:href="#mce72cf060c" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#p3d8ecc5fca)">
+     <use xlink:href="#m841675bdbb" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_5">
     <defs>
-     <path id="m6ddbc0de18" d="M 229.975266 -285.958192 
+     <path id="m5eb8a4cc6f" d="M 229.975266 -285.958192 
 L 229.975266 -281.592836 
 L 231.585688 -281.592836 
 L 231.585688 -281.592836 
@@ -2834,13 +2834,13 @@ L 229.975266 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#pf938b392a0)">
-     <use xlink:href="#m6ddbc0de18" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#p3d8ecc5fca)">
+     <use xlink:href="#m5eb8a4cc6f" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_6">
     <defs>
-     <path id="m6a110323a7" d="M 229.975266 -285.958192 
+     <path id="m511b9f49c0" d="M 229.975266 -285.958192 
 L 229.975266 -281.822975 
 L 231.585688 -281.822975 
 L 231.585688 -281.822975 
@@ -3247,8 +3247,8 @@ L 229.975266 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#pf938b392a0)">
-     <use xlink:href="#m6a110323a7" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#p3d8ecc5fca)">
+     <use xlink:href="#m511b9f49c0" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_3">
@@ -3328,7 +3328,7 @@ L 387.796624 162.440642
 L 391.017468 162.440642 
 L 391.017468 166.086728 
 L 391.017468 166.086728 
-" clip-path="url(#pf938b392a0)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p3d8ecc5fca)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_19">
     <path d="M 229.975266 99.241808 
@@ -3377,7 +3377,7 @@ L 387.796624 162.157999
 L 391.017468 162.157999 
 L 391.017468 165.719293 
 L 391.017468 165.719293 
-" clip-path="url(#pf938b392a0)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p3d8ecc5fca)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_20">
     <path d="M 229.975266 99.241808 
@@ -3431,21 +3431,21 @@ L 387.796624 168.797921
 L 387.796624 172.163539 
 L 391.017468 172.163539 
 L 391.017468 172.163539 
-" clip-path="url(#pf938b392a0)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p3d8ecc5fca)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_6">
     <path d="M 229.975266 201.332231 
 L 229.975266 97.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_7">
     <path d="M 229.975266 201.332231 
 L 391.017468 201.332231 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_6">
     <!-- ghost intensity, up to 2 -->
-    <g style="fill: #586a78" transform="translate(229.975266 91.993388) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(229.975266 91.993388) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-4e" d="M 1738 -1440 
 Q 1382 -1440 1100 -1377 
@@ -3620,7 +3620,7 @@ z
    </g>
    <g id="text_7">
     <!-- Ghosting -->
-    <g style="fill: #14222e" transform="translate(229.975266 80.2) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(229.975266 80.2) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-15" d="M 2784 -96 
 Q 2259 -96 1803 65 
@@ -3804,16 +3804,16 @@ L 571.384734 201.332231
 L 571.384734 97.2 
 L 410.342532 97.2 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_21">
     <path d="M 410.342532 150.28702 
 L 571.384734 150.28702 
-" clip-path="url(#p89a2b49bdb)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p3763aa5138)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_7">
     <defs>
-     <path id="m261d7adf02" d="M 410.342532 -285.958192 
+     <path id="m31c0cfa80b" d="M 410.342532 -285.958192 
 L 410.342532 -281.493444 
 L 411.952954 -281.493444 
 L 411.952954 -281.493444 
@@ -4220,13 +4220,13 @@ L 410.342532 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#p89a2b49bdb)">
-     <use xlink:href="#m261d7adf02" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#p3763aa5138)">
+     <use xlink:href="#m31c0cfa80b" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_8">
     <defs>
-     <path id="mc19fbb3e7a" d="M 410.342532 -285.958192 
+     <path id="m4947617469" d="M 410.342532 -285.958192 
 L 410.342532 -281.592836 
 L 411.952954 -281.592836 
 L 411.952954 -281.592836 
@@ -4633,13 +4633,13 @@ L 410.342532 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#p89a2b49bdb)">
-     <use xlink:href="#mc19fbb3e7a" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#p3763aa5138)">
+     <use xlink:href="#m4947617469" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_9">
     <defs>
-     <path id="m7225912a3d" d="M 410.342532 -285.958192 
+     <path id="m2655c83cbe" d="M 410.342532 -285.958192 
 L 410.342532 -281.822975 
 L 411.952954 -281.822975 
 L 411.952954 -281.822975 
@@ -5046,8 +5046,8 @@ L 410.342532 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#p89a2b49bdb)">
-     <use xlink:href="#m7225912a3d" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#p3763aa5138)">
+     <use xlink:href="#m2655c83cbe" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_5">
@@ -5100,7 +5100,7 @@ L 568.16389 118.687603
 L 568.16389 119.902965 
 L 571.384734 119.902965 
 L 571.384734 119.902965 
-" clip-path="url(#p89a2b49bdb)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p3763aa5138)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_29">
     <path d="M 410.342532 99.241808 
@@ -5143,7 +5143,7 @@ L 568.16389 133.667649
 L 571.384734 133.667649 
 L 571.384734 134.854747 
 L 571.384734 134.854747 
-" clip-path="url(#p89a2b49bdb)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p3763aa5138)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_30">
     <path d="M 410.342532 99.241808 
@@ -5192,21 +5192,21 @@ L 568.16389 129.532374
 L 571.384734 129.532374 
 L 571.384734 131.776119 
 L 571.384734 131.776119 
-" clip-path="url(#p89a2b49bdb)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p3763aa5138)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_9">
     <path d="M 410.342532 201.332231 
 L 410.342532 97.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_10">
     <path d="M 410.342532 201.332231 
 L 571.384734 201.332231 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_8">
     <!-- k-space spike height, up to 1.5× peak -->
-    <g style="fill: #586a78" transform="translate(410.342532 91.993388) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(410.342532 91.993388) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-59" d="M 493 0 
 L 493 4608 
@@ -5325,7 +5325,7 @@ z
    </g>
    <g id="text_9">
     <!-- Spike -->
-    <g style="fill: #14222e" transform="translate(410.342532 80.2) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(410.342532 80.2) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-2e" d="M 2067 -96 
 Q 1622 -96 1195 9 
@@ -5460,16 +5460,16 @@ L 751.752 201.332231
 L 751.752 97.2 
 L 590.709798 97.2 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_31">
     <path d="M 590.709798 150.28702 
 L 751.752 150.28702 
-" clip-path="url(#p0f4e67ee88)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p50c2855c7e)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_10">
     <defs>
-     <path id="maf9ffc3360" d="M 590.709798 -285.958192 
+     <path id="mff545c0dca" d="M 590.709798 -285.958192 
 L 590.709798 -281.493444 
 L 592.32022 -281.493444 
 L 592.32022 -281.493444 
@@ -5876,13 +5876,13 @@ L 590.709798 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#p0f4e67ee88)">
-     <use xlink:href="#maf9ffc3360" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#p50c2855c7e)">
+     <use xlink:href="#mff545c0dca" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_11">
     <defs>
-     <path id="m7c664a48c5" d="M 590.709798 -285.958192 
+     <path id="mca1ba91cab" d="M 590.709798 -285.958192 
 L 590.709798 -281.592836 
 L 592.32022 -281.592836 
 L 592.32022 -281.592836 
@@ -6289,13 +6289,13 @@ L 590.709798 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#p0f4e67ee88)">
-     <use xlink:href="#m7c664a48c5" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#p50c2855c7e)">
+     <use xlink:href="#mca1ba91cab" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_12">
     <defs>
-     <path id="m824b6c2767" d="M 590.709798 -285.958192 
+     <path id="m415076c394" d="M 590.709798 -285.958192 
 L 590.709798 -281.822975 
 L 592.32022 -281.822975 
 L 592.32022 -281.822975 
@@ -6702,8 +6702,8 @@ L 590.709798 -285.958192
 z
 "/>
     </defs>
-    <g clip-path="url(#p0f4e67ee88)">
-     <use xlink:href="#m824b6c2767" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#p50c2855c7e)">
+     <use xlink:href="#m415076c394" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_7">
@@ -6766,7 +6766,7 @@ L 748.531156 129.625863
 L 748.531156 132.056587 
 L 751.752 132.056587 
 L 751.752 132.056587 
-" clip-path="url(#p0f4e67ee88)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p50c2855c7e)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_39">
     <path d="M 590.709798 99.241808 
@@ -6803,7 +6803,7 @@ L 748.531156 124.170865
 L 751.752 124.170865 
 L 751.752 125.357963 
 L 751.752 125.357963 
-" clip-path="url(#p0f4e67ee88)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p50c2855c7e)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_40">
     <path d="M 590.709798 99.241808 
@@ -6844,21 +6844,21 @@ L 748.531156 120.557391
 L 751.752 120.557391 
 L 751.752 121.679264 
 L 751.752 121.679264 
-" clip-path="url(#p0f4e67ee88)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p50c2855c7e)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_12">
     <path d="M 590.709798 201.332231 
 L 590.709798 97.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_13">
     <path d="M 590.709798 201.332231 
 L 751.752 201.332231 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_10">
     <!-- brightest ÷ darkest, up to 11× -->
-    <g style="fill: #586a78" transform="translate(590.709798 91.993388) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(590.709798 91.993388) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-43" d="M 2323 -96 
 Q 2006 -96 1752 -3 
@@ -6979,7 +6979,7 @@ z
    </g>
    <g id="text_11">
     <!-- Bias field -->
-    <g style="fill: #14222e" transform="translate(590.709798 80.2) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(590.709798 80.2) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-a" d="M 541 0 
 L 541 4480 
@@ -7157,16 +7157,16 @@ L 210.650202 349.2
 L 210.650202 245.067769 
 L 49.608 245.067769 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_41">
     <path d="M 49.608 298.154789 
 L 210.650202 298.154789 
-" clip-path="url(#pf588cdad61)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pa618f5e8b5)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_13">
     <defs>
-     <path id="m9100ae0f21" d="M 49.608 -138.090423 
+     <path id="mcdcdc185d2" d="M 49.608 -138.090423 
 L 49.608 -133.625675 
 L 51.218422 -133.625675 
 L 51.218422 -133.625675 
@@ -7573,13 +7573,13 @@ L 49.608 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#pf588cdad61)">
-     <use xlink:href="#m9100ae0f21" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#pa618f5e8b5)">
+     <use xlink:href="#mcdcdc185d2" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_14">
     <defs>
-     <path id="m0cbc6508a4" d="M 49.608 -138.090423 
+     <path id="m2b2000431f" d="M 49.608 -138.090423 
 L 49.608 -133.725067 
 L 51.218422 -133.725067 
 L 51.218422 -133.725067 
@@ -7986,13 +7986,13 @@ L 49.608 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#pf588cdad61)">
-     <use xlink:href="#m0cbc6508a4" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#pa618f5e8b5)">
+     <use xlink:href="#m2b2000431f" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_15">
     <defs>
-     <path id="m2c38a0280e" d="M 49.608 -138.090423 
+     <path id="m8850ba0bfc" d="M 49.608 -138.090423 
 L 49.608 -133.955206 
 L 51.218422 -133.955206 
 L 51.218422 -133.955206 
@@ -8399,8 +8399,8 @@ L 49.608 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#pf588cdad61)">
-     <use xlink:href="#m2c38a0280e" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#pa618f5e8b5)">
+     <use xlink:href="#m8850ba0bfc" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_9">
@@ -8408,7 +8408,7 @@ z
      <g id="line2d_42"/>
      <g id="text_12">
       <!-- 0 -->
-      <g style="fill: #586a78" transform="translate(49.608 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(49.608 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8d"/>
       </g>
      </g>
@@ -8417,7 +8417,7 @@ z
      <g id="line2d_43"/>
      <g id="text_13">
       <!-- 50% -->
-      <g style="fill: #586a78" transform="translate(119.237499 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(119.237499 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-92"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(58.34375 0)"/>
        <use xlink:href="#FractureSans-Regular-f2" transform="translate(126.25 0)"/>
@@ -8428,7 +8428,7 @@ z
      <g id="line2d_44"/>
      <g id="text_14">
       <!-- 100% -->
-      <g style="fill: #586a78" transform="translate(183.858717 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(183.858717 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8e"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(43.15625 0)"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(111.0625 0)"/>
@@ -8442,7 +8442,7 @@ z
      <g id="line2d_45"/>
      <g id="text_15">
       <!-- 0% -->
-      <g style="fill: #586a78" transform="translate(29.867453 353.83125) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(29.867453 353.83125) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8d"/>
        <use xlink:href="#FractureSans-Regular-f2" transform="translate(67.90625 0)"/>
       </g>
@@ -8452,7 +8452,7 @@ z
      <g id="line2d_46"/>
      <g id="text_16">
       <!-- 50% -->
-      <g style="fill: #586a78" transform="translate(24.324797 302.786039) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(24.324797 302.786039) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-92"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(58.34375 0)"/>
        <use xlink:href="#FractureSans-Regular-f2" transform="translate(126.25 0)"/>
@@ -8463,7 +8463,7 @@ z
      <g id="line2d_47"/>
      <g id="text_17">
       <!-- 100% -->
-      <g style="fill: #586a78" transform="translate(19.316516 251.740827) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(19.316516 251.740827) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8e"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(43.15625 0)"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(111.0625 0)"/>
@@ -8499,7 +8499,7 @@ L 207.429358 265.34001
 L 210.650202 265.34001 
 L 210.650202 270.201458 
 L 210.650202 270.201458 
-" clip-path="url(#pf588cdad61)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pa618f5e8b5)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_49">
     <path d="M 49.608 247.109577 
@@ -8523,7 +8523,7 @@ L 199.377248 261.354752
 L 199.377248 262.54185 
 L 210.650202 262.54185 
 L 210.650202 262.54185 
-" clip-path="url(#pf588cdad61)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pa618f5e8b5)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_50">
     <path d="M 49.608 247.109577 
@@ -8540,21 +8540,21 @@ L 207.429358 256.084559
 L 210.650202 256.084559 
 L 210.650202 259.450178 
 L 210.650202 259.450178 
-" clip-path="url(#pf588cdad61)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pa618f5e8b5)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_15">
     <path d="M 49.608 349.2 
 L 49.608 245.067769 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_16">
     <path d="M 49.608 349.2 
 L 210.650202 349.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_18">
     <!-- slice thickness, up to 12 mm -->
-    <g style="fill: #586a78" transform="translate(49.608 239.861157) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(49.608 239.861157) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-5a" d="M 493 0 
 L 493 4608 
@@ -8596,7 +8596,7 @@ z
    </g>
    <g id="text_19">
     <!-- Resolution loss -->
-    <g style="fill: #14222e" transform="translate(49.608 228.067769) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(49.608 228.067769) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-2d" d="M 541 0 
 L 541 4480 
@@ -8671,16 +8671,16 @@ L 391.017468 349.2
 L 391.017468 245.067769 
 L 229.975266 245.067769 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_51">
     <path d="M 229.975266 298.154789 
 L 391.017468 298.154789 
-" clip-path="url(#pf17758048d)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd8dee1bc94)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_16">
     <defs>
-     <path id="me69ee73f8b" d="M 229.975266 -138.090423 
+     <path id="m152a1c915a" d="M 229.975266 -138.090423 
 L 229.975266 -133.625675 
 L 231.585688 -133.625675 
 L 231.585688 -133.625675 
@@ -9087,13 +9087,13 @@ L 229.975266 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#pf17758048d)">
-     <use xlink:href="#me69ee73f8b" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#pd8dee1bc94)">
+     <use xlink:href="#m152a1c915a" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_17">
     <defs>
-     <path id="ma6c3c4de73" d="M 229.975266 -138.090423 
+     <path id="m6c66aa7681" d="M 229.975266 -138.090423 
 L 229.975266 -133.725067 
 L 231.585688 -133.725067 
 L 231.585688 -133.725067 
@@ -9500,13 +9500,13 @@ L 229.975266 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#pf17758048d)">
-     <use xlink:href="#ma6c3c4de73" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#pd8dee1bc94)">
+     <use xlink:href="#m6c66aa7681" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_18">
     <defs>
-     <path id="m78d14c4f33" d="M 229.975266 -138.090423 
+     <path id="m63b95507ca" d="M 229.975266 -138.090423 
 L 229.975266 -133.955206 
 L 231.585688 -133.955206 
 L 231.585688 -133.955206 
@@ -9913,8 +9913,8 @@ L 229.975266 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#pf17758048d)">
-     <use xlink:href="#m78d14c4f33" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#pd8dee1bc94)">
+     <use xlink:href="#m63b95507ca" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_11">
@@ -9922,7 +9922,7 @@ z
      <g id="line2d_52"/>
      <g id="text_20">
       <!-- 0 -->
-      <g style="fill: #586a78" transform="translate(229.975266 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(229.975266 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8d"/>
       </g>
      </g>
@@ -9931,7 +9931,7 @@ z
      <g id="line2d_53"/>
      <g id="text_21">
       <!-- 50% -->
-      <g style="fill: #586a78" transform="translate(299.604765 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(299.604765 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-92"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(58.34375 0)"/>
        <use xlink:href="#FractureSans-Regular-f2" transform="translate(126.25 0)"/>
@@ -9942,7 +9942,7 @@ z
      <g id="line2d_54"/>
      <g id="text_22">
       <!-- 100% -->
-      <g style="fill: #586a78" transform="translate(364.225984 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(364.225984 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8e"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(43.15625 0)"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(111.0625 0)"/>
@@ -10018,7 +10018,7 @@ L 387.796624 332.18493
 L 387.796624 333.400292 
 L 391.017468 333.400292 
 L 391.017468 333.400292 
-" clip-path="url(#pf17758048d)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pd8dee1bc94)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_59">
     <path d="M 229.975266 247.109577 
@@ -10077,7 +10077,7 @@ L 387.796624 342.077412
 L 391.017468 342.077412 
 L 391.017468 345.638706 
 L 391.017468 345.638706 
-" clip-path="url(#pf17758048d)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pd8dee1bc94)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_60">
     <path d="M 229.975266 247.109577 
@@ -10138,21 +10138,21 @@ L 387.796624 335.737527
 L 391.017468 335.737527 
 L 391.017468 336.859399 
 L 391.017468 336.859399 
-" clip-path="url(#pf17758048d)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pd8dee1bc94)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_18">
     <path d="M 229.975266 349.2 
 L 229.975266 245.067769 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_19">
     <path d="M 229.975266 349.2 
 L 391.017468 349.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_23">
     <!-- noise ÷ signal, up to 50% -->
-    <g style="fill: #586a78" transform="translate(229.975266 239.861157) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(229.975266 239.861157) scale(0.08 -0.08)">
      <use xlink:href="#FractureSans-Regular-5c"/>
      <use xlink:href="#FractureSans-Regular-5e" transform="translate(61.296875 0)"/>
      <use xlink:href="#FractureSans-Regular-50" transform="translate(121.59375 0)"/>
@@ -10182,7 +10182,7 @@ L 391.017468 349.2
    </g>
    <g id="text_24">
     <!-- Noise -->
-    <g style="fill: #14222e" transform="translate(229.975266 228.067769) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(229.975266 228.067769) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-20" d="M 541 0 
 L 541 4480 
@@ -10213,16 +10213,16 @@ L 571.384734 349.2
 L 571.384734 245.067769 
 L 410.342532 245.067769 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_61">
     <path d="M 410.342532 298.154789 
 L 571.384734 298.154789 
-" clip-path="url(#p8dd56d2466)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pcf140ff9c1)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_19">
     <defs>
-     <path id="m41cb200c96" d="M 410.342532 -138.090423 
+     <path id="mc78393043c" d="M 410.342532 -138.090423 
 L 410.342532 -133.625675 
 L 411.952954 -133.625675 
 L 411.952954 -133.625675 
@@ -10629,13 +10629,13 @@ L 410.342532 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#p8dd56d2466)">
-     <use xlink:href="#m41cb200c96" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#pcf140ff9c1)">
+     <use xlink:href="#mc78393043c" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_20">
     <defs>
-     <path id="m0fc8760b79" d="M 410.342532 -138.090423 
+     <path id="m56eb7f989f" d="M 410.342532 -138.090423 
 L 410.342532 -133.725067 
 L 411.952954 -133.725067 
 L 411.952954 -133.725067 
@@ -11042,13 +11042,13 @@ L 410.342532 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#p8dd56d2466)">
-     <use xlink:href="#m0fc8760b79" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#pcf140ff9c1)">
+     <use xlink:href="#m56eb7f989f" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_21">
     <defs>
-     <path id="md96795e7d6" d="M 410.342532 -138.090423 
+     <path id="maba28fd811" d="M 410.342532 -138.090423 
 L 410.342532 -133.955206 
 L 411.952954 -133.955206 
 L 411.952954 -133.955206 
@@ -11455,8 +11455,8 @@ L 410.342532 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#p8dd56d2466)">
-     <use xlink:href="#md96795e7d6" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#pcf140ff9c1)">
+     <use xlink:href="#maba28fd811" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_13">
@@ -11464,7 +11464,7 @@ z
      <g id="line2d_62"/>
      <g id="text_25">
       <!-- 0 -->
-      <g style="fill: #586a78" transform="translate(410.342532 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(410.342532 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8d"/>
       </g>
      </g>
@@ -11473,7 +11473,7 @@ z
      <g id="line2d_63"/>
      <g id="text_26">
       <!-- 50% -->
-      <g style="fill: #586a78" transform="translate(479.972031 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(479.972031 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-92"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(58.34375 0)"/>
        <use xlink:href="#FractureSans-Regular-f2" transform="translate(126.25 0)"/>
@@ -11484,7 +11484,7 @@ z
      <g id="line2d_64"/>
      <g id="text_27">
       <!-- 100% -->
-      <g style="fill: #586a78" transform="translate(544.59325 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(544.59325 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8e"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(43.15625 0)"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(111.0625 0)"/>
@@ -11552,7 +11552,7 @@ L 563.332624 295.724064
 L 563.332624 296.939426 
 L 571.384734 296.939426 
 L 571.384734 296.939426 
-" clip-path="url(#p8dd56d2466)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pcf140ff9c1)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_69">
     <path d="M 410.342532 247.109577 
@@ -11608,7 +11608,7 @@ L 560.11178 305.277376
 L 560.11178 306.464474 
 L 571.384734 306.464474 
 L 571.384734 306.464474 
-" clip-path="url(#p8dd56d2466)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pcf140ff9c1)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_70">
     <path d="M 410.342532 247.109577 
@@ -11662,21 +11662,21 @@ L 555.280514 288.61887
 L 555.280514 290.862615 
 L 571.384734 290.862615 
 L 571.384734 290.862615 
-" clip-path="url(#p8dd56d2466)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pcf140ff9c1)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_21">
     <path d="M 410.342532 349.2 
 L 410.342532 245.067769 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_22">
     <path d="M 410.342532 349.2 
 L 571.384734 349.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_28">
     <!-- sequence not acquired, up to 100% -->
-    <g style="fill: #586a78" transform="translate(410.342532 239.861157) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(410.342532 239.861157) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-68" d="M 2957 -1344 
 L 2957 714 
@@ -11752,7 +11752,7 @@ z
    </g>
    <g id="text_29">
     <!-- Missing modality -->
-    <g style="fill: #14222e" transform="translate(410.342532 228.067769) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(410.342532 228.067769) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-5b" d="M 451 0 
 L 451 3014 
@@ -11835,16 +11835,16 @@ L 751.752 349.2
 L 751.752 245.067769 
 L 590.709798 245.067769 
 z
-" style="fill: #f6f9fa"/>
+" style="fill: #0e0f13"/>
    </g>
    <g id="line2d_71">
     <path d="M 590.709798 298.154789 
 L 751.752 298.154789 
-" clip-path="url(#p5c03c6a35c)" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#p72a1e69600)" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linecap: round"/>
    </g>
    <g id="FillBetweenPolyCollection_22">
     <defs>
-     <path id="ma8d532d840" d="M 590.709798 -138.090423 
+     <path id="mb62f47ec52" d="M 590.709798 -138.090423 
 L 590.709798 -133.625675 
 L 592.32022 -133.625675 
 L 592.32022 -133.625675 
@@ -12251,13 +12251,13 @@ L 590.709798 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#p5c03c6a35c)">
-     <use xlink:href="#ma8d532d840" x="0" y="385.2" style="fill: #1b62a8; fill-opacity: 0.1"/>
+    <g clip-path="url(#p72a1e69600)">
+     <use xlink:href="#mb62f47ec52" x="0" y="385.2" style="fill: #f66832; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_23">
     <defs>
-     <path id="m5f00f8acfa" d="M 590.709798 -138.090423 
+     <path id="m367903b531" d="M 590.709798 -138.090423 
 L 590.709798 -133.725067 
 L 592.32022 -133.725067 
 L 592.32022 -133.725067 
@@ -12664,13 +12664,13 @@ L 590.709798 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#p5c03c6a35c)">
-     <use xlink:href="#m5f00f8acfa" x="0" y="385.2" style="fill: #bf7a00; fill-opacity: 0.1"/>
+    <g clip-path="url(#p72a1e69600)">
+     <use xlink:href="#m367903b531" x="0" y="385.2" style="fill: #14b3af; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_24">
     <defs>
-     <path id="m4a221d8f08" d="M 590.709798 -138.090423 
+     <path id="m956e444310" d="M 590.709798 -138.090423 
 L 590.709798 -133.955206 
 L 592.32022 -133.955206 
 L 592.32022 -133.955206 
@@ -13077,8 +13077,8 @@ L 590.709798 -138.090423
 z
 "/>
     </defs>
-    <g clip-path="url(#p5c03c6a35c)">
-     <use xlink:href="#m4a221d8f08" x="0" y="385.2" style="fill: #0b9c8b; fill-opacity: 0.1"/>
+    <g clip-path="url(#p72a1e69600)">
+     <use xlink:href="#m956e444310" x="0" y="385.2" style="fill: #9b7df5; fill-opacity: 0.2"/>
     </g>
    </g>
    <g id="matplotlib.axis_15">
@@ -13086,7 +13086,7 @@ z
      <g id="line2d_72"/>
      <g id="text_30">
       <!-- 0 -->
-      <g style="fill: #586a78" transform="translate(590.709798 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(590.709798 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8d"/>
       </g>
      </g>
@@ -13095,7 +13095,7 @@ z
      <g id="line2d_73"/>
      <g id="text_31">
       <!-- 50% -->
-      <g style="fill: #586a78" transform="translate(660.339298 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(660.339298 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-92"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(58.34375 0)"/>
        <use xlink:href="#FractureSans-Regular-f2" transform="translate(126.25 0)"/>
@@ -13106,7 +13106,7 @@ z
      <g id="line2d_74"/>
      <g id="text_32">
       <!-- 100% -->
-      <g style="fill: #586a78" transform="translate(724.960516 361.9625) scale(0.095 -0.095)">
+      <g style="fill: #a2a4ab" transform="translate(724.960516 361.9625) scale(0.095 -0.095)">
        <use xlink:href="#FractureSans-Regular-8e"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(43.15625 0)"/>
        <use xlink:href="#FractureSans-Regular-8d" transform="translate(111.0625 0)"/>
@@ -13169,7 +13169,7 @@ L 740.479046 282.35508
 L 751.752 282.35508 
 L 751.752 283.570442 
 L 751.752 283.570442 
-" clip-path="url(#p5c03c6a35c)" style="fill: none; stroke: #1b62a8; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p72a1e69600)" style="fill: none; stroke: #f66832; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_79">
     <path d="M 590.709798 247.109577 
@@ -13225,7 +13225,7 @@ L 748.531156 288.658005
 L 748.531156 291.032201 
 L 751.752 291.032201 
 L 751.752 291.032201 
-" clip-path="url(#p5c03c6a35c)" style="fill: none; stroke: #bf7a00; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p72a1e69600)" style="fill: none; stroke: #14b3af; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_80">
     <path d="M 590.709798 247.109577 
@@ -13272,21 +13272,21 @@ L 748.531156 285.253252
 L 751.752 285.253252 
 L 751.752 287.496997 
 L 751.752 287.496997 
-" clip-path="url(#p5c03c6a35c)" style="fill: none; stroke: #0b9c8b; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p72a1e69600)" style="fill: none; stroke: #9b7df5; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_24">
     <path d="M 590.709798 349.2 
 L 590.709798 245.067769 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_25">
     <path d="M 590.709798 349.2 
 L 751.752 349.2 
-" style="fill: none; stroke: #cfdae1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #2b2e36; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_33">
     <!-- offset between sequences, up to 20 mm -->
-    <g style="fill: #586a78" transform="translate(590.709798 239.861157) scale(0.08 -0.08)">
+    <g style="fill: #a2a4ab" transform="translate(590.709798 239.861157) scale(0.08 -0.08)">
      <defs>
       <path id="FractureSans-Regular-85" d="M 806 0 
 L 806 3696 
@@ -13394,7 +13394,7 @@ z
    </g>
    <g id="text_34">
     <!-- Misregistration -->
-    <g style="fill: #14222e" transform="translate(590.709798 228.067769) scale(0.105 -0.105)">
+    <g style="fill: #faf7f3" transform="translate(590.709798 228.067769) scale(0.105 -0.105)">
      <defs>
       <path id="FractureSans-SemiBold-69" d="M 451 0 
 L 451 3014 
@@ -13434,7 +13434,7 @@ z
   </g>
   <g id="text_35">
    <!-- Severity -->
-   <g style="fill: #586a78" transform="translate(49.608 376.56) scale(0.095 -0.095)">
+   <g style="fill: #a2a4ab" transform="translate(49.608 376.56) scale(0.095 -0.095)">
     <defs>
      <path id="FractureSans-Regular-2e" d="M 2038 -96 
 Q 1574 -96 1136 35 
@@ -13487,7 +13487,7 @@ z
   </g>
   <g id="text_36">
    <!-- Cases still intact as severity rises -->
-   <g style="fill: #14222e" transform="translate(15.264 31.17) scale(0.15 -0.15)">
+   <g style="fill: #faf7f3" transform="translate(15.264 31.17) scale(0.15 -0.15)">
     <defs>
      <path id="FractureSans-SemiBold-b" d="M 2608 -96 
 Q 1910 -96 1382 189 
@@ -13593,7 +13593,7 @@ z
   </g>
   <g id="text_37">
    <!-- A case breaks when Dice lost exceeds 0.2. Bands are 95% intervals. -->
-   <g style="fill: #586a78" transform="translate(15.264 49.405) scale(0.095 -0.095)">
+   <g style="fill: #a2a4ab" transform="translate(15.264 49.405) scale(0.095 -0.095)">
     <defs>
      <path id="FractureSans-Regular-1" d="M 70 0 
 L 1814 4480 
@@ -13797,11 +13797,11 @@ z
     <path d="M 481.253937 28.21 
 L 491.253937 28.21 
 L 501.253937 28.21 
-" style="fill: none; stroke: #1b62a8; stroke-width: 2.4; stroke-linecap: round"/>
+" style="fill: none; stroke: #f66832; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="text_38">
     <!-- U-Net -->
-    <g style="fill: #14222e" transform="translate(509.253937 31.71) scale(0.1 -0.1)">
+    <g style="fill: #faf7f3" transform="translate(509.253937 31.71) scale(0.1 -0.1)">
      <defs>
       <path id="FractureSans-Regular-30" d="M 2362 -96 
 Q 1763 -96 1363 147 
@@ -13847,11 +13847,11 @@ z
     <path d="M 557.957062 28.21 
 L 567.957062 28.21 
 L 577.957062 28.21 
-" style="fill: none; stroke: #bf7a00; stroke-width: 2.4; stroke-linecap: round"/>
+" style="fill: none; stroke: #14b3af; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="text_39">
     <!-- SegResNet -->
-    <g style="fill: #14222e" transform="translate(585.957062 31.71) scale(0.1 -0.1)">
+    <g style="fill: #faf7f3" transform="translate(585.957062 31.71) scale(0.1 -0.1)">
      <defs>
       <path id="FractureSans-Regular-2d" d="M 589 0 
 L 589 4480 
@@ -13895,11 +13895,11 @@ z
     <path d="M 658.610187 28.21 
 L 668.610187 28.21 
 L 678.610187 28.21 
-" style="fill: none; stroke: #0b9c8b; stroke-width: 2.4; stroke-linecap: round"/>
+" style="fill: none; stroke: #9b7df5; stroke-width: 2.4; stroke-linecap: round"/>
    </g>
    <g id="text_40">
     <!-- Swin-UNETR -->
-    <g style="fill: #14222e" transform="translate(686.610187 31.71) scale(0.1 -0.1)">
+    <g style="fill: #faf7f3" transform="translate(686.610187 31.71) scale(0.1 -0.1)">
      <defs>
       <path id="FractureSans-Regular-f" d="M 589 0 
 L 589 4480 
@@ -13943,28 +13943,28 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pfd43a80d63">
+  <clipPath id="pcebee2f209">
    <rect x="49.608" y="97.2" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="pf938b392a0">
+  <clipPath id="p3d8ecc5fca">
    <rect x="229.975266" y="97.2" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="p89a2b49bdb">
+  <clipPath id="p3763aa5138">
    <rect x="410.342532" y="97.2" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="p0f4e67ee88">
+  <clipPath id="p50c2855c7e">
    <rect x="590.709798" y="97.2" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="pf588cdad61">
+  <clipPath id="pa618f5e8b5">
    <rect x="49.608" y="245.067769" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="pf17758048d">
+  <clipPath id="pd8dee1bc94">
    <rect x="229.975266" y="245.067769" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="p8dd56d2466">
+  <clipPath id="pcf140ff9c1">
    <rect x="410.342532" y="245.067769" width="161.042202" height="104.132231"/>
   </clipPath>
-  <clipPath id="p5c03c6a35c">
+  <clipPath id="p72a1e69600">
    <rect x="590.709798" y="245.067769" width="161.042202" height="104.132231"/>
   </clipPath>
  </defs>

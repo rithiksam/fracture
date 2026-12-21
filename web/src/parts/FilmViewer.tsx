@@ -6,10 +6,10 @@ export type View = "planes" | "head";
 
 /** Colors of the error codes written by the engine (see fracture/spatial.py). */
 export const CODE_COLORS = {
-  correct: "#E9F1F5",
-  lost: "#FF6A4D",
-  invented: "#4DB8FF",
-  before: "#8C9CA8",
+  correct: "#1EDFDB",
+  lost: "#F66832",
+  invented: "#A78BFA",
+  before: "#8A8C93",
 } as const;
 
 const channel = (offset: number) =>
@@ -40,13 +40,13 @@ export default function FilmViewer({ run, specimen, ladder, index, view, label }
   useEffect(() => {
     let alive = true;
     const nv = new Niivue({
-      backColor: [11 / 255, 23 / 255, 34 / 255, 1],
+      backColor: [20 / 255, 22 / 255, 27 / 255, 1],
       crosshairWidth: 0,
       show3Dcrosshair: false,
       isOrientCube: false,
       isOrientationTextVisible: true,
       fontSizeScaling: 0.4,
-      fontColor: [0.55, 0.65, 0.72, 1],
+      fontColor: [0.64, 0.64, 0.67, 1],
       loadingText: "",
       dragAndDropEnabled: false,
       multiplanarLayout: MULTIPLANAR_TYPE.GRID,
@@ -58,9 +58,9 @@ export default function FilmViewer({ run, specimen, ladder, index, view, label }
     (async () => {
       await nv.attachToCanvas(canvas.current!);
       // Air is the color of the film and not pure black, so slices have no visible box.
-      nv.addColormap("film", { R: [11, 12, 244], G: [23, 24, 248], B: [34, 36, 250], A: ladder.solid ? [0, 1, 9] : [0, 4, 128], I: [0, 1, 255] });
-      // In 3D the head is a backdrop, dim enough that a near-white "correct" prediction stands out.
-      nv.addColormap("film-dim", { R: [11, 12, 96], G: [23, 24, 112], B: [34, 36, 128], A: [0, 4, 128], I: [0, 1, 255] });
+      nv.addColormap("film", { R: [20, 21, 220], G: [22, 23, 219], B: [27, 28, 216], A: ladder.solid ? [0, 1, 9] : [0, 4, 128], I: [0, 1, 255] });
+      // In 3D the head is a backdrop, dim enough that the prediction stands out.
+      nv.addColormap("film-dim", { R: [20, 21, 104], G: [22, 23, 106], B: [27, 28, 112], A: [0, 4, 128], I: [0, 1, 255] });
       await nv.loadVolumes([
         { url: specimenUrl(run, specimen, "image.nii.gz"), colormap: "film", cal_min: 0, cal_max: 250 },
         { url: specimenUrl(run, specimen, "codes.nii.gz"), opacity: 0.85, cal_min: 0, cal_max: 5 },

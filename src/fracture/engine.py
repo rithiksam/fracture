@@ -461,7 +461,10 @@ def _progress(setting, total: int) -> Callable[[int, str], None]:
     )
 
     bar = Progress(
-        TextColumn("[bold]Searching"), BarColumn(), MofNCompleteColumn(), TimeRemainingColumn()
+        TextColumn("[bold]Searching"),
+        BarColumn(complete_style="#F66832", finished_style="#1EDFDB"),
+        MofNCompleteColumn(),
+        TimeRemainingColumn(),
     )
     bar.start()
     handle = bar.add_task("scan", total=total)

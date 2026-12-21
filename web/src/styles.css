@@ -1,15 +1,15 @@
 :root {
-  color-scheme: light;
-  --lightbox: #e3ebf0;
-  --sheet: #f6f9fa;
-  --film: #0b1722;
-  --film-ink: #e9f1f5;
-  --film-quiet: #93a6b4;
-  --ink: #14222e;
-  --quiet: #536472;
-  --rule: #c9d6de;
-  --break: #cf3a2b;
-  --break-film: #ff6a4d;
+  color-scheme: dark;
+  --ground: #0e0f13;
+  --sheet: #1b1d23;
+  --film: #14161b;
+  --ink: #faf7f3;
+  --quiet: #a2a4ab;
+  --rule: #2b2e36;
+  --edge: #41444e;
+  /* The two states of a prediction, as in the banner. */
+  --holds: #1edfdb;
+  --break: #f66832;
   --gutter: clamp(20px, 4vw, 56px);
   --sharp: "SHRP" 100;
 }
@@ -20,7 +20,7 @@
 
 body {
   margin: 0;
-  background: var(--lightbox);
+  background: var(--ground);
   color: var(--ink);
   font: 370 1rem/1.55 "Geologica Variable", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -119,22 +119,28 @@ pre {
   color: var(--quiet);
 }
 
-/* The name is broken in the middle and the second half has slipped, like the track below. */
+/* The mark is one piece cut in two. Pointing at it closes the cut. */
 .wordmark {
   display: inline-flex;
-  font-size: 1.5rem;
-  font-weight: 640;
-  font-variation-settings: var(--sharp);
-  letter-spacing: -0.03em;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
   line-height: 1.2;
   text-decoration: none;
 }
-.wordmark span + span {
-  transform: translate(0.07em, 0.2em);
+.wordmark svg {
+  height: 1.2em;
+  width: auto;
+  fill: var(--break);
+  overflow: visible;
+}
+.wordmark path {
   transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-.wordmark:hover span + span {
-  transform: none;
+.wordmark:hover path + path {
+  transform: translate(-7px, -15px);
 }
 
 /* Controls ----------------------------------------------------------------------------- */
@@ -152,17 +158,17 @@ select {
 }
 .action {
   display: inline-block;
-  background: var(--ink);
-  color: var(--sheet);
+  background: var(--break);
+  color: var(--ground);
   border: 0;
   border-radius: 4px;
   padding: 11px 18px;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .action:hover {
-  background: #24394a;
+  background: #ff8455;
 }
 
 /* Overview ----------------------------------------------------------------------------- */
@@ -290,8 +296,8 @@ select {
   stroke-linecap: round;
 }
 .dot {
-  fill: var(--ink);
-  stroke: var(--lightbox);
+  fill: var(--holds);
+  stroke: var(--ground);
   stroke-width: 2;
 }
 .fragility .dot {
@@ -380,7 +386,7 @@ td small {
 /* Film and severity track -------------------------------------------------------------- */
 .stage {
   background: var(--film);
-  color: var(--film-ink);
+  color: var(--ink);
   border-radius: 6px;
   overflow: hidden;
   min-width: 0;
@@ -404,7 +410,7 @@ td small {
 .film-note {
   position: absolute;
   inset: auto 24px 24px;
-  color: var(--film-quiet);
+  color: var(--quiet);
 }
 .film-still,
 .film.still img {
@@ -422,7 +428,7 @@ td small {
   max-width: none;
   padding: 14px 24px;
   background: color-mix(in srgb, var(--film) 82%, transparent);
-  color: var(--film-ink);
+  color: var(--ink);
 }
 .stage-tools {
   display: flex;
@@ -432,7 +438,7 @@ td small {
   gap: 10px 24px;
   padding: 10px 24px 0;
   font-size: 0.88rem;
-  color: var(--film-quiet);
+  color: var(--quiet);
 }
 .views {
   display: flex;
@@ -440,7 +446,7 @@ td small {
 }
 .views button,
 .play {
-  border: 1px solid #2c4254;
+  border: 1px solid var(--edge);
   background: none;
   border-radius: 4px;
   padding: 5px 13px;
@@ -448,15 +454,15 @@ td small {
 }
 .views button:hover,
 .play:hover {
-  border-color: var(--film-quiet);
+  border-color: var(--quiet);
 }
 .views button[aria-pressed="true"] {
-  background: var(--film-ink);
-  border-color: var(--film-ink);
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--film);
 }
 .stage :focus-visible {
-  outline-color: var(--film-ink);
+  outline-color: var(--ink);
 }
 .track {
   display: flex;
@@ -484,15 +490,15 @@ td small {
 }
 .piece {
   fill: none;
-  stroke: var(--film-ink);
+  stroke: var(--holds);
   stroke-width: 3;
   stroke-linejoin: round;
 }
 .piece.broken {
-  stroke: var(--break-film);
+  stroke: var(--break);
 }
 .caliper {
-  stroke: #fff;
+  stroke: var(--ink);
   stroke-width: 5;
   stroke-linecap: round;
 }
@@ -506,7 +512,7 @@ td small {
   font-variant-numeric: tabular-nums;
 }
 .reading.broken {
-  color: var(--break-film);
+  color: var(--break);
 }
 
 /* Atlas -------------------------------------------------------------------------------- */
@@ -543,7 +549,7 @@ td small {
 .filters input {
   width: 17px;
   height: 17px;
-  accent-color: var(--ink);
+  accent-color: var(--break);
 }
 .map {
   margin-bottom: 64px;
@@ -579,7 +585,8 @@ td small {
   padding: 10px 10px 9px;
   margin: 14px 0 0 14px;
   background: var(--film);
-  color: var(--film-ink);
+  color: var(--ink);
+  border: 1px solid var(--edge);
   border-radius: 5px;
   font-size: 0.86rem;
   pointer-events: none;
@@ -590,10 +597,10 @@ td small {
 .tip img {
   display: block;
   margin-bottom: 6px;
-  background: #101f2c;
+  background: var(--ground);
 }
 .tip span {
-  color: var(--film-quiet);
+  color: var(--quiet);
 }
 .key i {
   display: inline-block;
@@ -603,12 +610,11 @@ td small {
   vertical-align: middle;
 }
 .key .truth {
-  background: #f5d04e;
-  outline: 1px solid #a78a1b;
+  background: var(--ink);
 }
 .key .guess {
   margin-left: 16px;
-  background: #3aa9d8;
+  background: var(--break);
 }
 .sheet {
   display: grid;

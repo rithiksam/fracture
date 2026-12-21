@@ -16,7 +16,20 @@ from ..findings import breaking_rule, noun, reach
 from ..spatial import error_map, worst_region
 from ..tasks import SegmentationTask
 from . import slices, style
-from .style import BREAK, FRAGILITY, INK, INVENTED, LOST, MUTED, PAPER, RULE, heading, look
+from .style import (
+    BREAK,
+    FRAGILITY,
+    HOLDS,
+    INK,
+    INVENTED,
+    LOST,
+    MUTED,
+    PAPER,
+    RULE,
+    heading,
+    look,
+    verdict,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from ..results import Results
@@ -40,12 +53,12 @@ def fractured_axis(ax, breaking_point: float | None, start: float = 0.0, end: fl
     ax.spines["bottom"].set_visible(False)
     transform = ax.get_xaxis_transform()
     if breaking_point is None:
-        ax.plot([start, end], [0, 0], color=INK, lw=1.4, transform=transform, clip_on=False)
+        ax.plot([start, end], [0, 0], color=HOLDS, lw=1.4, transform=transform, clip_on=False)
         return
     slip, lean = 0.035, 0.008
     b = breaking_point
-    ax.plot([start, b - lean], [0, 0], color=INK, lw=1.4, transform=transform, clip_on=False)
-    ax.plot([b - lean, b - lean / 4], [0, -slip * 0.8], color=INK, lw=1.4, transform=transform, clip_on=False)  # fmt: skip
+    ax.plot([start, b - lean], [0, 0], color=HOLDS, lw=1.4, transform=transform, clip_on=False)
+    ax.plot([b - lean, b - lean / 4], [0, -slip * 0.8], color=HOLDS, lw=1.4, transform=transform, clip_on=False)  # fmt: skip
     ax.plot([b + lean / 4, b + lean, end], [slip * 0.3, -slip, -slip], color=BREAK, lw=1.4, transform=transform, clip_on=False)  # fmt: skip
 
 
@@ -109,7 +122,7 @@ def robustness_fingerprint(results: Results, path: str | Path) -> Path:
         figure.text(1.45 / figure.get_figwidth(), 0.1 / height, "Severity", color=MUTED)
         heading(
             figure, "Robustness fingerprint",
-            "Share of cases still intact as severity rises. The dark tick is where half have broken.",
+            "Share of cases still intact as severity rises. The white tick is where half have broken.",
             x=0.25 / figure.get_figwidth(),
         )  # fmt: skip
         bar = figure.add_axes([0.985 - 1.5 / figure.get_figwidth(), 1 - 0.42 / height, 1.5 / figure.get_figwidth(), 0.09 / height])  # fmt: skip
@@ -137,7 +150,7 @@ def model_comparison(results: Results, path: str | Path) -> Path:
                 if not len(part):
                     continue
                 curve = stats.fragility(part["breaking_point"])
-                ax.fill_between(curve["severity"], curve["low"], curve["high"], color=color, alpha=0.1, lw=0, step="post")  # fmt: skip
+                ax.fill_between(curve["severity"], curve["low"], curve["high"], color=color, alpha=0.2, lw=0, step="post")  # fmt: skip
                 ax.plot(curve["severity"], curve["intact"], color=color, drawstyle="steps-post")
             ax.axhline(0.5, color=RULE, lw=0.8, zorder=0)
             ax.set_title(titles[artifact], pad=17)
@@ -223,8 +236,8 @@ def silent_failures(results: Results, path: str | Path) -> Path:
                 results.baselines["usable"] & (results.baselines["model"] == model)
             ]["confidence"]
             floor = clean.quantile(0.05)
-            ax.axhspan(floor, 1.0, xmin=0, color=BREAK, alpha=0.06, lw=0)
-            ax.scatter(part["x"], part["confidence"], s=7, color=color, alpha=0.35, lw=0, rasterized=True)  # fmt: skip
+            ax.axhspan(floor, 1.0, xmin=0, color=INK, alpha=0.06, lw=0)
+            ax.scatter(part["x"], part["confidence"], s=7, color=color, alpha=0.45, lw=0, rasterized=True)  # fmt: skip
             ax.axvline(threshold, color=MUTED, lw=1.2, ls=(0, (6, 4)))
             ax.axhline(floor, color=MUTED, lw=1.2, ls=(0, (6, 4)))
             if model in table.index:
@@ -253,9 +266,9 @@ def search_trace(results: Results, case_id: str, path: str | Path) -> Path:
     with look():
         figure, ax = plt.subplots(figsize=(7.2, 3.9))
         figure.subplots_adjust(left=0.09, right=0.97, top=0.75, bottom=0.16)
-        ax.plot(severities, damages, color=INK, lw=1.6, zorder=2)
+        ax.plot(severities, damages, color=MUTED, lw=1.6, zorder=2)
         failed = damages > threshold
-        ax.scatter(severities[~failed], damages[~failed], s=44, color=INK, edgecolor=PAPER, lw=1.6, zorder=3, clip_on=False)  # fmt: skip
+        ax.scatter(severities[~failed], damages[~failed], s=44, color=HOLDS, edgecolor=PAPER, lw=1.6, zorder=3, clip_on=False)  # fmt: skip
         ax.scatter(severities[failed], damages[failed], s=44, color=BREAK, edgecolor=PAPER, lw=1.6, zorder=3, clip_on=False)  # fmt: skip
         ax.axhline(threshold, color=MUTED, lw=1.3, ls=(0, (6, 4)), zorder=1)
         ax.text(1, threshold, f"failure limit {threshold:g}", ha="right", va="bottom", color=MUTED, fontsize=8.5)  # fmt: skip
@@ -350,12 +363,12 @@ def failure_anatomy(results: Results, case_id: str, path: str | Path) -> Path:
     clean = slices.gray(panels["clean"], limits, size)
     broken = slices.gray(panels["broken"], limits, size)
     truth = lambda p: slices.outline(p, panels["reference"], style.TRUTH, 3)  # noqa: E731
-    guess = lambda p, m: slices.outline(p, m, style.PREDICTED, 3)  # noqa: E731
+    guess = lambda p, m, broken: slices.outline(p, m, verdict(broken), 3)  # noqa: E731
     pictures = [
         (f"Original {noun(results.meta)}", "", clean),
         (case["artifact_title"], case["physical"], broken),
-        ("Prediction before", f"Dice {case['baseline_metrics'].get('dice:' + views['region'], float('nan')):.2f}", guess(truth(clean), panels["before"])),
-        ("Prediction after", f"Dice {case['metrics'].get('dice:' + views['region'], float('nan')):.2f}", guess(truth(broken), panels["after"])),
+        ("Prediction before", f"Dice {case['baseline_metrics'].get('dice:' + views['region'], float('nan')):.2f}", guess(truth(clean), panels["before"], False)),
+        ("Prediction after", f"Dice {case['metrics'].get('dice:' + views['region'], float('nan')):.2f}", guess(truth(broken), panels["after"], True)),
         ("What changed", (case["diagnosis"] or {}).get("mode", ""), slices.paint_errors(broken * 0.8, panels["codes"])),
     ]  # fmt: skip
     with look():
@@ -379,13 +392,13 @@ def failure_anatomy(results: Results, case_id: str, path: str | Path) -> Path:
             x=0.25 / width,
         )  # fmt: skip
         handles = [
-            Line2D([], [], color=style.TRUTH, lw=2.4), Line2D([], [], color=style.PREDICTED, lw=2.4),
-            Patch(color=style.CORRECT, ec=RULE), Patch(color=LOST), Patch(color=INVENTED), Patch(color=style.ALWAYS_WRONG),
+            *(Line2D([], [], color=c, lw=2.4) for c in (style.TRUTH, HOLDS, BREAK)),
+            Patch(color=style.CORRECT), Patch(color=LOST), Patch(color=INVENTED), Patch(color=style.ALWAYS_WRONG),
         ]  # fmt: skip
         against = "Annotation" if results.meta["labeled"] else "Baseline prediction"
         figure.legend(
-            handles, [against, "Prediction", "Still correct", "Lost", "Invented", "Wrong before too"],
-            loc="lower left", ncol=6, bbox_to_anchor=(0.2 / width, 0.02 / height), fontsize=9.5, handlelength=1.3, columnspacing=1.8,
+            handles, [against, "Prediction that holds", "Prediction that breaks", "Still correct", "Lost", "Invented", "Wrong before too"],
+            loc="lower left", ncol=7, bbox_to_anchor=(0.2 / width, 0.02 / height), fontsize=9.5, handlelength=1.3, columnspacing=1.8,
         )  # fmt: skip
         return _save(figure, path)
 
@@ -400,7 +413,7 @@ def _glass_head(sample):
     if signal.mean() >= 0.8:
         return None
     head = ndimage.binary_fill_holes(ndimage.binary_closing(signal, iterations=2))
-    return Surface(head, "#A9CBDD", opacity=0.34, smoothing=1.1)
+    return Surface(head, "#B4B7BF", opacity=0.34, smoothing=1.1)
 
 
 def fracture_3d(results: Results, case_id: str, path: str | Path, strongest: bool = False) -> Path:
@@ -433,10 +446,10 @@ def fracture_3d(results: Results, case_id: str, path: str | Path, strongest: boo
             ax = figure.add_axes([left, 0.42 / 6.36, 5.0 / 10.6, 5.0 / 6.36])
             ax.imshow(picture)
             ax.set_axis_off()
-            ax.text(0.035, 0.955, title, transform=ax.transAxes, color="#F4F8FA", fontsize=12, fontweight="bold", va="top")  # fmt: skip
-            ax.text(0.035, 0.895, f"Dice {score:.2f}", transform=ax.transAxes, color="#A9BDCA", fontsize=10.5, va="top")  # fmt: skip
+            ax.text(0.035, 0.955, title, transform=ax.transAxes, color=INK, fontsize=12, fontweight="bold", va="top")  # fmt: skip
+            ax.text(0.035, 0.895, f"Dice {score:.2f}", transform=ax.transAxes, color=MUTED, fontsize=10.5, va="top")  # fmt: skip
         heading(figure, f"{views['region']} in {case['sample']}, as {case['model']} sees it", x=0.25 / 10.6, subtitle=f"The same network, the same patient. {case['artifact_title']} is the only difference.")  # fmt: skip
-        handles = [Patch(color=style.CORRECT, ec=RULE), Patch(color=LOST), Patch(color=INVENTED)]
+        handles = [Patch(color=c) for c in (style.CORRECT, LOST, INVENTED)]
         figure.legend(handles, ["Correct", "Missed", "Invented"], loc="lower left", ncol=3, bbox_to_anchor=(0.2 / 10.6, 0.0), handlelength=1.3)  # fmt: skip
         return _save(figure, path)
 
@@ -476,7 +489,8 @@ def degradation(results: Results, case_id: str, path: str | Path, frames: int = 
             reference = perturbation.warp(reference, params, sample)
         picture = slices.gray(cut(image[channel])[box], limits, 420)
         picture = slices.outline(picture, cut(reference[index])[box], style.TRUTH, 2)
-        pictures.append(slices.outline(picture, cut(prediction.value[index])[box], style.PREDICTED, 2))  # fmt: skip
+        state = verdict(values["damage"] > criterion.threshold)
+        pictures.append(slices.outline(picture, cut(prediction.value[index])[box], state, 2))
 
     damages = np.array(damages)
     onset = case["severity"]
@@ -490,8 +504,8 @@ def degradation(results: Results, case_id: str, path: str | Path, frames: int = 
             chart = figure.add_axes([0.585, 0.17, 0.385, 0.47])
             broken = level >= onset
             chart.axhline(criterion.threshold, color=MUTED, lw=1.2, ls=(0, (6, 4)))
-            chart.plot(levels[: k + 1], damages[: k + 1], color=INK)
-            chart.scatter([level], [damages[k]], s=60, color=BREAK if broken else INK, edgecolor=PAPER, lw=1.8, zorder=4)  # fmt: skip
+            chart.plot(levels[: k + 1], damages[: k + 1], color=MUTED)
+            chart.scatter([level], [damages[k]], s=60, color=verdict(broken), edgecolor=PAPER, lw=1.8, zorder=4)  # fmt: skip
             chart.set_xlim(0, 1)
             chart.set_ylim(min(0, damages.min()) - 0.02, max(damages.max() * 1.1, criterion.threshold * 1.4))  # fmt: skip
             chart.set_xticks(*_scale(results, results.artifact(case["artifact"]), [0, 0.5, 1])[:2])
@@ -501,8 +515,8 @@ def degradation(results: Results, case_id: str, path: str | Path, frames: int = 
             chart.set_title(criterion.title, fontsize=9.5, fontweight="normal", color=MUTED, pad=8)
             figure.text(0.545, 0.9, case["artifact_title"], fontsize=15, fontweight="bold", va="center")  # fmt: skip
             figure.text(0.545, 0.825, perturbation.label(level, every[k]), fontsize=10.5, color=MUTED, va="center")  # fmt: skip
-            verdict = "broken" if damages[k] > criterion.threshold else "intact"
-            figure.text(0.97, 0.9, verdict, fontsize=15, fontweight="bold", va="center", ha="right", color=BREAK if verdict == "broken" else INK)  # fmt: skip
+            failed = damages[k] > criterion.threshold
+            figure.text(0.97, 0.9, "broken" if failed else "intact", fontsize=15, fontweight="bold", va="center", ha="right", color=verdict(failed))  # fmt: skip
             figure.canvas.draw()
             stills.append(Image.fromarray(np.asarray(figure.canvas.buffer_rgba())[..., :3].copy()))
             plt.close(figure)
@@ -514,7 +528,7 @@ def degradation(results: Results, case_id: str, path: str | Path, frames: int = 
     mosaic = Image.new("RGB", (chosen[0].width, chosen[0].height * 5 + 60))
     for k, still in enumerate(chosen):
         mosaic.paste(still, (0, k * still.height))
-    for k, color in enumerate((style.TRUTH, style.PREDICTED, BREAK, INK, MUTED, PAPER)):
+    for k, color in enumerate((INK, HOLDS, BREAK, MUTED, RULE, PAPER)):
         mosaic.paste(color, (k * 120, mosaic.height - 60, k * 120 + 120, mosaic.height))
     palette = mosaic.quantize(256, dither=Image.Dither.NONE)
     reduced = [s.quantize(palette=palette, dither=Image.Dither.NONE) for s in stills]
@@ -559,19 +573,19 @@ def counterfactual(results: Results, case_id: str, path: str | Path, found: Any 
     limits, size = slices.window(cut(clean)), 560
     inside = np.any(sample.image != 0, axis=0)
 
-    def panel(image, prediction, region=None, color=BREAK):
+    def panel(image, prediction, damage, region=None):
         picture = slices.gray(cut(image[channel])[box], limits, size)
         if region is not None:
             area = cut((region > 0.5) & inside)[box]
             if area.any():
-                picture = slices.outline(picture, area, color, 4)
+                picture = slices.outline(picture, area, style.REGION, 4)
         picture = slices.outline(picture, cut(views["reference"])[box], style.TRUTH, 2)
-        return slices.outline(picture, cut(prediction)[box], style.PREDICTED, 3)
+        return slices.outline(picture, cut(prediction)[box], verdict(damage > limit), 3)
 
     pictures = [
-        ("Whole image damaged", _damage(found.damage_full, limit), panel(damaged, views["after"])),
-        (f"Only {found.cause_share:.0%} damaged", _damage(found.damage_cause, limit), panel(only, after_only, found.cause)),
-        (f"All but {found.cure_share:.0%} damaged", _damage(found.damage_cure, limit), panel(repaired, after_repair, found.cure, "#4FD08A")),
+        ("Whole image damaged", _damage(found.damage_full, limit), panel(damaged, views["after"], found.damage_full)),
+        (f"Only {found.cause_share:.0%} damaged", _damage(found.damage_cause, limit), panel(only, after_only, found.damage_cause, found.cause)),
+        (f"All but {found.cure_share:.0%} damaged", _damage(found.damage_cure, limit), panel(repaired, after_repair, found.damage_cure, found.cure)),
     ]  # fmt: skip
     with look():
         ratio = pictures[0][2].shape[0] / pictures[0][2].shape[1]
@@ -591,8 +605,10 @@ def counterfactual(results: Results, case_id: str, path: str | Path, found: Any 
             f"{case['sample']}, {results.artifact(case['artifact'])['quantity']} {case['physical']}. Found with {found.evaluations} inferences; the failure limit is {case['criterion']['threshold']:g}.",
             x=0.25 / width,
         )  # fmt: skip
-        handles = [Line2D([], [], color=c, lw=2.4) for c in (style.TRUTH, style.PREDICTED, BREAK, "#4FD08A")]  # fmt: skip
-        figure.legend(handles, ["Annotation", "Prediction", "Damage that is enough to cause it", "Repair that is enough to undo it"], loc="lower left", ncol=4, bbox_to_anchor=(0.2 / width, 0.02 / height), handlelength=1.3, columnspacing=1.8)  # fmt: skip
+        handles = [
+            Line2D([], [], color=c, lw=2.4) for c in (style.TRUTH, HOLDS, BREAK, style.REGION)
+        ]
+        figure.legend(handles, ["Annotation", "Prediction that holds", "Prediction that breaks", "The region that was damaged, or repaired"], loc="lower left", ncol=4, bbox_to_anchor=(0.2 / width, 0.02 / height), handlelength=1.3, columnspacing=1.8)  # fmt: skip
         return _save(figure, path)
 
 
@@ -619,7 +635,7 @@ def compound_matrix(results: Results, found: Any, path: str | Path) -> Path:
             for i in range(n):
                 for j in range(i):
                     if np.isfinite(grid[i, j]) and grid[i, j] >= max(0.1, 0.75 * worst):
-                        ax.text(j, i, f"{grid[i, j]:.0%}", ha="center", va="center", fontsize=7.5, color=PAPER if grid[i, j] > 0.45 else INK)  # fmt: skip
+                        ax.text(j, i, f"{grid[i, j]:.0%}", ha="center", va="center", fontsize=7.5, color=PAPER if grid[i, j] > 0.75 else INK)  # fmt: skip
             # Nothing pairs with itself, so the first row and the last column are always empty.
             ax.set_xlim(-0.5, n - 1.5)
             ax.set_ylim(n - 0.5, 0.5)

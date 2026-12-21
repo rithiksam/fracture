@@ -25,8 +25,11 @@ export function App() {
     <>
       <header className="bar">
         <a className="wordmark" href="#/" aria-label="Fracture, home">
-          <span>Frac</span>
-          <span>ture</span>
+          <svg viewBox="0 0 198 204" aria-hidden="true">
+            <path d="M99 0 156 55 38 138 0 100Z" />
+            <path d="M163 73 198 108 98 204 46 154Z" />
+          </svg>
+          FRACTURE
         </a>
         {index.data && id && (
           <>

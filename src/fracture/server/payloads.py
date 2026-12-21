@@ -284,4 +284,4 @@ def draw_film(results, case, sample, perturbation, image, replayed, size) -> np.
     flat, truth, guess = np.pad(flat, pad), np.pad(truth, pad), np.pad(guess, pad)
     picture = slices.gray(flat, slices.window(sample.image[channel]), size)
     picture = slices.outline(picture, truth, style.TRUTH, 2)
-    return slices.outline(picture, guess, style.PREDICTED, 2)
+    return slices.outline(picture, guess, style.BREAK, 2)

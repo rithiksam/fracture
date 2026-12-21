@@ -181,10 +181,10 @@ export const specimenUrl = (run: string, key: string, file: string) =>
 
 export const filmUrl = (run: string, id: string) => `./data/${run}/films/${id}.webp`;
 
-const MODEL_COLORS = ["#1B62A8", "#BF7A00", "#0B9C8B"];
+const MODEL_COLORS = ["#F66832", "#14B3AF", "#9B7DF5"];
 
 export function modelColor(run: Run, id: string): string {
-  return MODEL_COLORS[run.models.findIndex((m) => m.id === id) % MODEL_COLORS.length] ?? "#586A78";
+  return MODEL_COLORS[run.models.findIndex((m) => m.id === id) % MODEL_COLORS.length] ?? "#A2A4AB";
 }
 
 export const percent = (value: number, digits = 0) => `${(value * 100).toFixed(digits)}%`;

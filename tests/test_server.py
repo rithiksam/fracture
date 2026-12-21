@@ -73,3 +73,22 @@ def test_lost_data_is_dimmed_and_nothing_else_changes():
     assert shown.tolist() == [0.0, 3.0, 25.0, 9.0]
     untouched = np.array([0.0, 11.0, 21.0, 31.0])
     assert dim_lost(untouched, untouched, clean, lambda v: 0.3 * v) is untouched
+
+
+def test_web_app_and_figures_use_the_same_colors():
+    from pathlib import Path
+
+    from fracture.figures import style
+
+    web = Path(__file__).parents[1] / "web" / "src"
+    if not web.exists():
+        pytest.skip("the web source is not part of the source distribution")
+    models = (web / "data.ts").read_text()
+    states = (web / "parts" / "legend.ts").read_text()
+    viewer = (web / "parts" / "FilmViewer.tsx").read_text()
+    sheet = (web / "styles.css").read_text().lower()
+    assert all(color in models for color in style.MODELS)
+    for color in (style.CORRECT, style.LOST, style.INVENTED, style.ALWAYS_WRONG):
+        assert color in states and color in viewer
+    for color in (style.PAPER, style.FILM, style.INK, style.HOLDS, style.BREAK):
+        assert color.lower() in sheet

@@ -1,4 +1,4 @@
-"""One look for every figure: film-dark image panels on a pale lightbox."""
+"""One look for every figure: the near-black, orange and teal of the banner."""
 
 from __future__ import annotations
 
@@ -13,27 +13,29 @@ import numpy as np
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
 
-INK = "#14222E"
-MUTED = "#586A78"
-RULE = "#CFDAE1"
-PAPER = "#F6F9FA"
-FILM = "#0B1722"
-#: The moment of failure. Used for nothing else.
-BREAK = "#CF3A2B"
+INK = "#FAF7F3"
+MUTED = "#A2A4AB"
+RULE = "#2B2E36"
+PAPER = "#0E0F13"
+#: Image panels sit one step above the page. Tissue stops short of white so contours stand out.
+FILM, TISSUE = "#14161B", "#DCDBD8"
 
-#: Model identity, in fixed order. Checked for color-blind separation on PAPER.
-MODELS = ("#1B62A8", "#BF7A00", "#0B9C8B")
-MODEL_DASHES = ("-", "-", "-")
+#: The two states of a prediction, as in the banner: teal while it holds, orange once it breaks.
+HOLDS, BREAK = "#1EDFDB", "#F66832"
 
-#: Error map. Missing and extra tissue are opposites, so they get opposite hues.
-LOST, INVENTED, CORRECT, ALWAYS_WRONG = "#FF6A4D", "#4DB8FF", "#E9F1F5", "#8C9CA8"
+#: Model identity, in fixed order. Checked for color-blind separation on PAPER. The legend names
+#: them, because the first two are close to the colors of the two states.
+MODELS = ("#F66832", "#14B3AF", "#9B7DF5")
+
+#: Error map: what still holds, what was lost, and tissue that was never there.
+CORRECT, LOST, INVENTED, ALWAYS_WRONG = HOLDS, BREAK, "#A78BFA", "#8A8C93"
 ERROR_COLORS = {1: CORRECT, 2: LOST, 3: INVENTED, 4: ALWAYS_WRONG, 5: ALWAYS_WRONG}
-#: Contours on top of grayscale anatomy.
-TRUTH, PREDICTED = "#F5D04E", "#58C7F3"
+#: The annotation is neither state. A region that Fracture picked out is not one either.
+TRUTH, REGION = INK, "#A78BFA"
 
-#: Tolerance, low to high. One hue; dark means fragile.
+#: Share intact, none to all. One hue; the brighter the cell, the more has broken.
 FRAGILITY = LinearSegmentedColormap.from_list(
-    "fragility", ["#7A1D14", "#B23A2A", "#D97A63", "#EDB9A9", "#F3E4DF", "#EEF2F4"]
+    "fragility", ["#F66832", "#D25A2C", "#A84B28", "#7E3C25", "#552D22", "#1B1D22"]
 )
 
 _registered = False
@@ -86,6 +88,11 @@ def model_colors(results) -> dict[str, str]:
     if len(ids) > len(MODELS):
         raise ValueError(f"Figures compare up to {len(MODELS)} models at a time, got {len(ids)}")
     return dict(zip(ids, MODELS, strict=False))
+
+
+def verdict(broken: bool) -> str:
+    """The color of a prediction in this state."""
+    return BREAK if broken else HOLDS
 
 
 def rgb(color: str) -> np.ndarray:

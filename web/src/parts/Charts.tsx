@@ -42,7 +42,7 @@ export function FragilityPanel({ run, artifact, curves, href }: { run: Run; arti
           </text>
         ))}
         {curves.map((c) => (
-          <path key={`${c.model} band`} fill={modelColor(run, c.model)} opacity={0.1}
+          <path key={`${c.model} band`} fill={modelColor(run, c.model)} opacity={0.18}
             d={`${path(c.severity.map((s, i) => [x(s), y(c.high[i]!)]))}${path(c.severity.map((s, i): [number, number] => [x(s), y(c.low[i]!)]).reverse()).replace("M", "L")}Z`} />
         ))}
         {curves.map((c) => (
