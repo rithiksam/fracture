@@ -1,0 +1,14 @@
+# Any torchvision classifier on a folder of images, one subfolder per class.
+#   fracture scan -c examples/image_classifier.yaml
+name: Image classifier
+task: {type: classification}
+profile: image
+models:
+  - id: ResNet-50
+    loader: "torchvision.models:get_model"
+    args: {name: resnet50, weights: DEFAULT}
+dataset:
+  loader: "fracture.datasets:ImageFolder"
+  # Class folder -> ImageNet class index.
+  args: {root: path/to/images, classes: {tench: 0, english_springer: 217}, limit: 20}
+failure: {metric: label_flip, threshold: 0.5}

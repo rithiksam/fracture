@@ -1,0 +1,12 @@
+# A folder of NIfTI volumes without labels. Failures are then disagreements with the model's own
+# clean prediction, and everything Fracture writes says so.
+#   fracture scan -c examples/unlabeled_nifti.yaml
+name: Unlabeled scans
+task:
+  type: segmentation
+  regions: {Lesion: 1}
+profile: mri
+models:
+  - {id: model, onnx: model.onnx, preprocess: zscore_nonzero, divisor: 16}
+dataset: {images: scans/}
+failure: {metric: disagreement, threshold: 0.2}

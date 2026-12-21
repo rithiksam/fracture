@@ -1,0 +1,161 @@
+model,sample,artifact,status,breaking_point,intact_until,verified_at,persistence,strongest_severity,strongest_damage,recovered,evaluations,mode,region,where
+U-Net,BRATS_031,motion,held,,1.0,,,1.0,0.130814,False,5,,,
+U-Net,BRATS_090,motion,held,,1.0,,,0.4,0.063448,False,5,,,
+U-Net,BRATS_143,motion,held,,1.0,,,1.0,0.008721,False,5,,,
+U-Net,BRATS_169,motion,held,,1.0,,,1.0,0.009679,False,5,,,
+U-Net,BRATS_218,motion,held,,1.0,,,1.0,0.050852,False,5,,,
+U-Net,BRATS_260,motion,held,,1.0,,,1.0,0.036175,False,5,,,
+U-Net,BRATS_268,motion,held,,1.0,,,1.0,0.014826,False,5,,,
+U-Net,BRATS_270,motion,held,,1.0,,,1.0,0.013392,False,5,,,
+U-Net,BRATS_300,motion,held,,1.0,,,0.4,0.007172,False,5,,,
+U-Net,BRATS_307,motion,held,,1.0,,,0.8,0.103257,False,5,,,
+U-Net,BRATS_309,motion,held,,1.0,,,0.4,0.046356,False,5,,,
+U-Net,BRATS_316,motion,held,,1.0,,,1.0,0.047554,False,5,,,
+U-Net,BRATS_317,motion,held,,1.0,,,1.0,0.064778,False,5,,,
+U-Net,BRATS_320,motion,held,,1.0,,,1.0,0.005324,False,5,,,
+U-Net,BRATS_324,motion,held,,1.0,,,0.8,0.083397,False,5,,,
+U-Net,BRATS_335,motion,held,,1.0,,,0.4,0.016774,False,5,,,
+U-Net,BRATS_355,motion,held,,1.0,,,0.4,0.052543,False,5,,,
+U-Net,BRATS_365,motion,held,,1.0,,,0.4,0.005925,False,5,,,
+U-Net,BRATS_370,motion,held,,1.0,,,1.0,0.087741,False,5,,,
+U-Net,BRATS_481,motion,held,,1.0,,,0.8,0.024984,False,5,,,
+U-Net,BRATS_031,ghosting,broke,0.5,0.475,,,1.0,0.374448,False,8,hallucinated,Whole tumor,right anterior inferior
+U-Net,BRATS_090,ghosting,broke,0.775,0.75,,,1.0,0.319709,False,8,hallucinated,Tumor core,right
+U-Net,BRATS_143,ghosting,broke,0.625,0.6,,,1.0,0.449445,False,10,hallucinated,Whole tumor,right anterior
+U-Net,BRATS_169,ghosting,held,,1.0,,,1.0,0.187246,False,5,,,
+U-Net,BRATS_218,ghosting,broke,0.525,0.5,,,1.0,0.378273,False,8,hallucinated,Enhancing tumor,posterior
+U-Net,BRATS_260,ghosting,broke,0.725,0.7,,,1.0,0.387898,False,10,overgrown,Tumor core,right superior
+U-Net,BRATS_268,ghosting,held,,1.0,,,1.0,0.166461,False,5,,,
+U-Net,BRATS_270,ghosting,broke,0.425,0.4,,,1.0,0.580643,False,9,hallucinated,Enhancing tumor,left anterior superior
+U-Net,BRATS_300,ghosting,broke,0.725,0.7,,,1.0,0.431416,False,11,hallucinated,Enhancing tumor,left posterior superior
+U-Net,BRATS_307,ghosting,broke,0.475,0.45,,,1.0,0.37107,False,8,hallucinated,Enhancing tumor,left posterior superior
+U-Net,BRATS_309,ghosting,held,,1.0,,,1.0,0.195292,False,6,,,
+U-Net,BRATS_316,ghosting,held,,1.0,,,1.0,0.126269,False,5,,,
+U-Net,BRATS_317,ghosting,broke,0.5,0.475,,,1.0,0.536297,False,9,overgrown,Tumor core,left posterior
+U-Net,BRATS_320,ghosting,broke,0.7,0.675,,,1.0,0.327387,False,8,overgrown,Tumor core,anterior
+U-Net,BRATS_324,ghosting,broke,0.4,0.375,,,1.0,0.52845,False,8,hallucinated,Tumor core,central
+U-Net,BRATS_335,ghosting,held,,1.0,,,1.0,0.085353,False,5,,,
+U-Net,BRATS_355,ghosting,held,,1.0,,,1.0,0.124484,False,5,,,
+U-Net,BRATS_365,ghosting,broke,0.875,0.85,,,1.0,0.255355,False,8,hallucinated,Enhancing tumor,left anterior superior
+U-Net,BRATS_370,ghosting,broke,0.5,0.475,,,1.0,0.496732,False,8,hallucinated,Whole tumor,right posterior inferior
+U-Net,BRATS_481,ghosting,broke,0.975,0.95,,,1.0,0.208334,False,8,hallucinated,Whole tumor,left inferior
+U-Net,BRATS_031,spike,broke,0.275,0.25,,,1.0,0.464686,False,8,hallucinated,Enhancing tumor,right anterior
+U-Net,BRATS_090,spike,broke,1.0,0.975,,,1.0,0.202284,False,8,hallucinated,Enhancing tumor,right anterior inferior
+U-Net,BRATS_143,spike,held,,1.0,,,1.0,0.133928,False,5,,,
+U-Net,BRATS_169,spike,held,,1.0,,,1.0,0.107532,False,5,,,
+U-Net,BRATS_218,spike,held,,1.0,,,1.0,0.062757,False,5,,,
+U-Net,BRATS_260,spike,held,,1.0,,,1.0,0.097102,False,5,,,
+U-Net,BRATS_268,spike,held,,1.0,,,1.0,0.092166,False,5,,,
+U-Net,BRATS_270,spike,held,,1.0,,,1.0,0.147353,False,5,,,
+U-Net,BRATS_300,spike,broke,0.875,0.85,,,1.0,0.238948,False,8,hallucinated,Tumor core,left anterior superior
+U-Net,BRATS_307,spike,broke,0.775,0.75,,,1.0,0.240665,False,9,hallucinated,Enhancing tumor,left posterior superior
+U-Net,BRATS_309,spike,held,,1.0,,,1.0,0.032683,False,5,,,
+U-Net,BRATS_316,spike,held,,1.0,,,1.0,0.049297,False,5,,,
+U-Net,BRATS_317,spike,held,,1.0,,,1.0,0.174529,False,5,,,
+U-Net,BRATS_320,spike,held,,1.0,,,1.0,0.101077,False,5,,,
+U-Net,BRATS_324,spike,broke,0.9,0.875,,,1.0,0.236682,False,8,shrunk,Enhancing tumor,right anterior superior
+U-Net,BRATS_335,spike,held,,1.0,,,1.0,0.02548,False,5,,,
+U-Net,BRATS_355,spike,held,,1.0,,,1.0,0.105767,False,5,,,
+U-Net,BRATS_365,spike,held,,1.0,,,1.0,0.061043,False,5,,,
+U-Net,BRATS_370,spike,broke,0.875,0.85,,,1.0,0.229445,False,8,hallucinated,Whole tumor,right posterior inferior
+U-Net,BRATS_481,spike,broke,0.775,0.75,,,1.0,0.294032,False,8,hallucinated,Whole tumor,left
+U-Net,BRATS_031,bias_field,broke,0.2,0.175,,,1.0,0.634162,False,8,hallucinated,Whole tumor,right posterior inferior
+U-Net,BRATS_090,bias_field,broke,0.975,0.95,,,1.0,0.213989,False,9,hallucinated,Tumor core,right anterior superior
+U-Net,BRATS_143,bias_field,held,,1.0,,,1.0,0.100474,False,5,,,
+U-Net,BRATS_169,bias_field,held,,1.0,,,1.0,0.147606,False,5,,,
+U-Net,BRATS_218,bias_field,held,,1.0,,,1.0,0.040519,False,5,,,
+U-Net,BRATS_260,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+U-Net,BRATS_268,bias_field,held,,1.0,,,1.0,0.047871,False,5,,,
+U-Net,BRATS_270,bias_field,broke,0.5,0.475,,,1.0,0.521031,False,8,hallucinated,Tumor core,left anterior superior
+U-Net,BRATS_300,bias_field,broke,0.75,0.725,,,1.0,0.351355,False,8,shrunk,Tumor core,left anterior superior
+U-Net,BRATS_307,bias_field,broke,0.5,0.475,,,1.0,0.371357,False,8,overgrown,Tumor core,left posterior superior
+U-Net,BRATS_309,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+U-Net,BRATS_316,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+U-Net,BRATS_317,bias_field,held,,1.0,,,1.0,0.048255,False,5,,,
+U-Net,BRATS_320,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+U-Net,BRATS_324,bias_field,held,,1.0,,,1.0,0.024183,False,5,,,
+U-Net,BRATS_335,bias_field,held,,1.0,,,1.0,0.04829,False,5,,,
+U-Net,BRATS_355,bias_field,broke,0.55,0.525,,,1.0,0.429067,False,8,hallucinated,Tumor core,left posterior
+U-Net,BRATS_365,bias_field,held,,1.0,,,1.0,0.012178,False,5,,,
+U-Net,BRATS_370,bias_field,held,,1.0,,,1.0,0.093889,False,5,,,
+U-Net,BRATS_481,bias_field,held,,1.0,,,1.0,0.013123,False,5,,,
+U-Net,BRATS_031,resolution,broke,0.875,0.85,,,1.0,0.255534,False,15,hallucinated,Tumor core,posterior
+U-Net,BRATS_090,resolution,held,,1.0,,,1.0,0.138683,False,5,,,
+U-Net,BRATS_143,resolution,held,,1.0,,,1.0,0.041306,False,5,,,
+U-Net,BRATS_169,resolution,held,,1.0,,,1.0,0.047007,False,5,,,
+U-Net,BRATS_218,resolution,held,,1.0,,,1.0,0.043582,False,5,,,
+U-Net,BRATS_260,resolution,held,,1.0,,,1.0,0.142717,False,5,,,
+U-Net,BRATS_268,resolution,held,,1.0,,,1.0,0.099827,False,5,,,
+U-Net,BRATS_270,resolution,broke,0.825,0.8,,,1.0,0.262811,False,10,shrunk,Enhancing tumor,left anterior superior
+U-Net,BRATS_300,resolution,held,,1.0,,,1.0,0.123928,False,5,,,
+U-Net,BRATS_307,resolution,broke,0.575,0.55,,,1.0,0.318292,False,8,hallucinated,Whole tumor,left posterior inferior
+U-Net,BRATS_309,resolution,held,,1.0,,,1.0,0.156679,False,5,,,
+U-Net,BRATS_316,resolution,held,,1.0,,,1.0,0.18989,False,5,,,
+U-Net,BRATS_317,resolution,broke,0.925,0.9,,,1.0,0.214042,False,10,hallucinated,Whole tumor,left posterior inferior
+U-Net,BRATS_320,resolution,held,,1.0,,,1.0,0.067414,False,5,,,
+U-Net,BRATS_324,resolution,broke,0.7,0.675,,,1.0,0.273739,False,11,hallucinated,Tumor core,anterior inferior
+U-Net,BRATS_335,resolution,held,,1.0,,,1.0,0.114719,False,5,,,
+U-Net,BRATS_355,resolution,held,,1.0,,,1.0,0.159822,False,5,,,
+U-Net,BRATS_365,resolution,held,,1.0,,,1.0,0.010241,False,5,,,
+U-Net,BRATS_370,resolution,broke,1.0,0.975,,,1.0,0.236234,False,17,hallucinated,Whole tumor,posterior inferior
+U-Net,BRATS_481,resolution,held,,1.0,,,1.0,0.142001,False,5,,,
+U-Net,BRATS_031,noise,broke,0.6,0.575,,,1.0,0.773469,False,10,shrunk,Tumor core,right anterior superior
+U-Net,BRATS_090,noise,broke,0.45,0.425,,,1.0,0.760789,False,14,shrunk,Tumor core,right anterior inferior
+U-Net,BRATS_143,noise,held,,1.0,,,1.0,0.139528,False,5,,,
+U-Net,BRATS_169,noise,broke,0.4,0.375,,,1.0,0.518541,False,8,shrunk,Tumor core,left superior
+U-Net,BRATS_218,noise,broke,0.625,0.6,,,1.0,0.499774,False,11,vanished,Enhancing tumor,right posterior
+U-Net,BRATS_260,noise,held,,1.0,,,1.0,0.149071,False,5,,,
+U-Net,BRATS_268,noise,broke,0.7,0.675,,,1.0,0.395415,False,8,vanished,Enhancing tumor,right anterior superior
+U-Net,BRATS_270,noise,broke,0.725,0.7,,,1.0,0.641235,False,12,shrunk,Enhancing tumor,left anterior superior
+U-Net,BRATS_300,noise,broke,0.5,0.475,,,1.0,0.677654,False,9,fragmented,Enhancing tumor,left anterior superior
+U-Net,BRATS_307,noise,held,,1.0,,,1.0,0.145454,False,5,,,
+U-Net,BRATS_309,noise,broke,0.9,0.875,,,1.0,0.372263,False,9,shrunk,Enhancing tumor,left
+U-Net,BRATS_316,noise,broke,0.9,0.875,,,1.0,0.417786,False,9,fragmented,Enhancing tumor,left anterior superior
+U-Net,BRATS_317,noise,broke,0.625,0.6,,,1.0,0.476313,False,8,shrunk,Enhancing tumor,left posterior superior
+U-Net,BRATS_320,noise,broke,0.625,0.6,,,1.0,0.489422,False,9,fragmented,Enhancing tumor,right anterior inferior
+U-Net,BRATS_324,noise,broke,0.4,0.375,,,1.0,0.737495,False,9,shrunk,Enhancing tumor,right anterior superior
+U-Net,BRATS_335,noise,broke,0.8,0.775,,,1.0,0.436576,False,8,shrunk,Tumor core,right posterior inferior
+U-Net,BRATS_355,noise,held,,1.0,,,0.0,0.0,False,5,,,
+U-Net,BRATS_365,noise,broke,0.75,0.725,,,1.0,0.377774,False,8,fragmented,Enhancing tumor,left anterior superior
+U-Net,BRATS_370,noise,broke,0.825,0.8,,,1.0,0.339401,False,9,vanished,Enhancing tumor,right posterior superior
+U-Net,BRATS_481,noise,broke,0.625,0.6,,,1.0,0.858142,False,18,shrunk,Enhancing tumor,left posterior inferior
+U-Net,BRATS_031,missing_modality,broke,0.65,0.625,,,0.8,0.309751,False,18,displaced,Enhancing tumor,right anterior superior
+U-Net,BRATS_090,missing_modality,held,,1.0,,,0.6,0.059582,False,5,,,
+U-Net,BRATS_143,missing_modality,held,,1.0,,,1.0,0.05489,False,5,,,
+U-Net,BRATS_169,missing_modality,held,,1.0,,,0.6,0.09595,False,5,,,
+U-Net,BRATS_218,missing_modality,held,,1.0,,,0.6,0.027994,False,5,,,
+U-Net,BRATS_260,missing_modality,held,,1.0,,,1.0,0.031089,False,5,,,
+U-Net,BRATS_268,missing_modality,broke,0.7,0.675,,,1.0,0.24584,False,8,vanished,Tumor core,right anterior
+U-Net,BRATS_270,missing_modality,broke,0.325,0.3,,,1.0,0.365692,False,8,shrunk,Enhancing tumor,left anterior superior
+U-Net,BRATS_300,missing_modality,held,,1.0,,,1.0,0.035474,False,5,,,
+U-Net,BRATS_307,missing_modality,broke,0.725,0.7,,,0.8,0.224661,False,8,hallucinated,Whole tumor,left posterior inferior
+U-Net,BRATS_309,missing_modality,held,,1.0,,,1.0,0.162254,False,6,,,
+U-Net,BRATS_316,missing_modality,broke,0.6,0.575,,,1.0,0.216287,False,8,fragmented,Enhancing tumor,left anterior superior
+U-Net,BRATS_317,missing_modality,held,,1.0,,,1.0,0.117301,False,5,,,
+U-Net,BRATS_320,missing_modality,held,,1.0,,,0.6,0.006509,False,5,,,
+U-Net,BRATS_324,missing_modality,broke,0.7,0.675,,,1.0,0.515866,False,14,hallucinated,Tumor core,right anterior inferior
+U-Net,BRATS_335,missing_modality,held,,1.0,,,1.0,0.019253,False,5,,,
+U-Net,BRATS_355,missing_modality,held,,1.0,,,1.0,0.10384,False,5,,,
+U-Net,BRATS_365,missing_modality,held,,1.0,,,0.6,0.010577,False,5,,,
+U-Net,BRATS_370,missing_modality,broke,0.725,0.7,,,1.0,0.452386,False,18,hallucinated,Tumor core,anterior superior
+U-Net,BRATS_481,missing_modality,held,,1.0,,,0.0,0.0,False,5,,,
+U-Net,BRATS_031,misregistration,held,,1.0,,,0.8,0.171397,False,5,,,
+U-Net,BRATS_090,misregistration,broke,0.45,0.425,,,1.0,0.316649,False,8,shrunk,Enhancing tumor,right anterior inferior
+U-Net,BRATS_143,misregistration,held,,1.0,,,1.0,0.070371,False,5,,,
+U-Net,BRATS_169,misregistration,held,,1.0,,,0.2,0.01159,False,5,,,
+U-Net,BRATS_218,misregistration,held,,1.0,,,1.0,0.125726,False,5,,,
+U-Net,BRATS_260,misregistration,broke,0.55,0.525,,,1.0,0.329872,False,8,hallucinated,Enhancing tumor,right anterior superior
+U-Net,BRATS_268,misregistration,held,,1.0,,,0.2,0.085105,False,5,,,
+U-Net,BRATS_270,misregistration,held,,1.0,,,0.6,0.133337,False,5,,,
+U-Net,BRATS_300,misregistration,held,,1.0,,,1.0,0.092866,False,5,,,
+U-Net,BRATS_307,misregistration,broke,0.75,0.725,,,0.75,0.201808,True,17,hallucinated,Enhancing tumor,left posterior superior
+U-Net,BRATS_309,misregistration,held,,1.0,,,0.4,0.029071,False,5,,,
+U-Net,BRATS_316,misregistration,held,,1.0,,,1.0,0.152503,False,5,,,
+U-Net,BRATS_317,misregistration,held,,1.0,,,0.6,0.013986,False,5,,,
+U-Net,BRATS_320,misregistration,held,,1.0,,,1.0,0.00559,False,5,,,
+U-Net,BRATS_324,misregistration,broke,0.475,0.45,,,1.0,0.359622,False,8,hallucinated,Tumor core,right anterior inferior
+U-Net,BRATS_335,misregistration,held,,1.0,,,1.0,0.091139,False,5,,,
+U-Net,BRATS_355,misregistration,broke,0.8,0.775,,,1.0,0.213381,False,12,hallucinated,Tumor core,inferior
+U-Net,BRATS_365,misregistration,broke,0.3,0.275,,,1.0,0.351314,False,8,hallucinated,Enhancing tumor,left anterior superior
+U-Net,BRATS_370,misregistration,held,,1.0,,,1.0,0.089399,False,5,,,
+U-Net,BRATS_481,misregistration,held,,1.0,,,1.0,0.086852,False,5,,,

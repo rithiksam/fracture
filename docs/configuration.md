@@ -1,0 +1,96 @@
+# Configuration
+
+An experiment is one YAML file. Paths are relative to it.
+
+```yaml
+name: Brain tumors
+task:
+  type: segmentation
+  output: regions          # sigmoid channels per region; "labels" for softmax over classes
+  regions:                 # region name -> label values in the ground truth
+    Whole tumor: [1, 2, 3]
+    Enhancing tumor: [3]
+profile: mri               # or image
+models:
+  - id: unet
+    loader: "models.py:load"        # file.py:function or package.module:function
+    args: {weights: weights/unet.pt}
+  - id: exported
+    onnx: model.onnx
+    preprocess: zscore_nonzero      # none, unit, zscore, zscore_nonzero, imagenet
+    activation: sigmoid             # softmax, sigmoid, none
+    divisor: 16                     # pad every axis to a multiple of this
+dataset:
+  images: imagesTs                  # a folder of NIfTI files
+  labels: labelsTs                  # optional
+  channels: [FLAIR, T1w, T1Gd, T2w]
+failure: {metric: dice_drop, threshold: 0.2}
+artifacts:                          # a list of names, or name: maximum
+  motion: 12
+  noise: 0.5
+search: {strategy: adaptive, resolution: 0.025, verify: 2}
+min_baseline: 0.5
+batch_size: 4
+seed: 42
+output: results
+```
+
+Only `task`, `models` and `dataset` are required. Unknown keys are errors.
+
+## Models
+
+A loader returns any of: a `torch.nn.Module`, a `fracture.ModelAdapter`, or a function that takes
+a batch `(N, C, *spatial)` as a NumPy array and returns probabilities. To control preprocessing
+from Python, return an adapter:
+
+```python
+from fracture import TorchModel
+
+
+def load(weights):
+    net = build_my_network()
+    net.load_state_dict(torch.load(weights, map_location="cpu"))
+    return TorchModel(
+        net,
+        "my-model",
+        preprocess="zscore_nonzero",
+        activation="sigmoid",
+        trained_on=open("train_ids.txt").read().split(),
+    )
+```
+
+`trained_on` is optional and worth setting: Fracture refuses to test a model on samples it was
+trained on. It matches sample ids and image hashes, so it cannot recognize a second scan of the same
+patient. Split by patient before you train.
+
+PyTorch models run on the fastest device found. Set `FRACTURE_DEVICE=cpu` to choose another.
+
+Artifacts are applied to raw intensities, before the model's preprocessing, because that is where
+they happen on a scanner.
+
+## Datasets
+
+A loader returns anything with `__len__` and `__getitem__` that yields a `fracture.Sample`, an
+`(image, target)` pair, or a dict with `image` and `label`. Images are `(C, *spatial)`. Give the
+object a `names` list to let `replay` find one case without reading every volume.
+
+## Failure metrics
+
+| Task | Metrics |
+|---|---|
+| Segmentation | `dice_drop`, `iou_drop`, `surface_dice_drop`, `volume_change`, `hd95_rise`, and any of them for one region, for example `dice_drop:Enhancing tumor` |
+| Classification | `label_flip`, `confidence_drop` |
+| Detection | `f1_drop`, `recall_drop` |
+| Any, without labels | `disagreement` |
+
+## Searches
+
+| Option | Meaning | Default |
+|---|---|---|
+| `strategy` | `adaptive` or `exhaustive` | `adaptive` |
+| `resolution` | Width of the final interval around the breaking point | 0.025 |
+| `coarse` | Severities in the first sweep | 5 |
+| `verify` | Fresh random draws used to confirm a failure | 2 |
+| `caution` | How hard to look for failures below the first one found | 1.0 |
+| `budget` | Most inferences one search may use | 24 |
+| `levels` | Grid size for `exhaustive` | 10 |

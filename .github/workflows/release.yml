@@ -1,0 +1,17 @@
+# Publishes to PyPI when a version tag is pushed. Needs a trusted publisher for this repository:
+# https://docs.pypi.org/trusted-publishers/
+name: Release
+on:
+  push: {tags: ["v*"]}
+
+jobs:
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: {id-token: write, contents: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - run: uv run --isolated --no-project --with dist/*.whl fracture artifacts mri
+      - uses: pypa/gh-action-pypi-publish@release/v1

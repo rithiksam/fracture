@@ -1,0 +1,108 @@
+{
+ "levels": 40,
+ "searches": 296,
+ "broke": 120,
+ "not_monotonic": 2,
+ "methods": {
+  "grid of 40": {
+   "inferences": 40.0,
+   "exact": 1.0,
+   "mean_error": 0.0,
+   "worst_error": 0.0,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 1.0,
+   "saving": 0.0
+  },
+  "grid of 5": {
+   "inferences": 5.0,
+   "exact": 0.6588,
+   "mean_error": 0.0888,
+   "worst_error": 0.175,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 0.0,
+   "saving": 0.875
+  },
+  "grid of 10": {
+   "inferences": 10.0,
+   "exact": 0.7399,
+   "mean_error": 0.0354,
+   "worst_error": 0.075,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 0.0,
+   "saving": 0.75
+  },
+  "bisection": {
+   "inferences": 3.1689,
+   "exact": 0.9932,
+   "mean_error": 0.0027,
+   "worst_error": 0.275,
+   "missed": 1,
+   "searches": 296,
+   "exact_when_not_monotonic": 0.0,
+   "saving": 0.9208
+  },
+  "adaptive, caution 0": {
+   "inferences": 6.2162,
+   "exact": 0.9966,
+   "mean_error": 0.0004,
+   "worst_error": 0.05,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 0.5,
+   "saving": 0.8446
+  },
+  "adaptive, caution 0.25": {
+   "inferences": 6.2399,
+   "exact": 0.9966,
+   "mean_error": 0.0004,
+   "worst_error": 0.05,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 0.5,
+   "saving": 0.844
+  },
+  "adaptive, caution 0.5": {
+   "inferences": 6.3243,
+   "exact": 1.0,
+   "mean_error": 0.0,
+   "worst_error": 0.0,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 1.0,
+   "saving": 0.8419
+  },
+  "adaptive, caution 0.75": {
+   "inferences": 6.5101,
+   "exact": 1.0,
+   "mean_error": 0.0,
+   "worst_error": 0.0,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 1.0,
+   "saving": 0.8372
+  },
+  "adaptive, caution 1": {
+   "inferences": 6.8311,
+   "exact": 1.0,
+   "mean_error": 0.0,
+   "worst_error": 0.0,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 1.0,
+   "saving": 0.8292
+  },
+  "adaptive, caution 1.5": {
+   "inferences": 7.7095,
+   "exact": 1.0,
+   "mean_error": 0.0,
+   "worst_error": 0.0,
+   "missed": 0,
+   "searches": 296,
+   "exact_when_not_monotonic": 1.0,
+   "saving": 0.8073
+  }
+ }
+}

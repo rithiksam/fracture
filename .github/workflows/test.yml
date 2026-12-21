@@ -1,0 +1,36 @@
+name: Tests
+on:
+  push: {branches: [main]}
+  pull_request:
+
+permissions: {contents: read}
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {python: ["3.11", "3.12", "3.13"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "${{ matrix.python }}", enable-cache: true}
+      - run: uv venv && uv pip install -e ".[dev]" --torch-backend cpu
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync pytest -q
+      - name: The bundled demo runs end to end
+        run: uv run --no-sync fracture demo --no-serve --cases 2
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json}
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - name: The committed build matches the source
+        run: git diff --exit-code --stat src/fracture/server/static

@@ -1,0 +1,27 @@
+{
+ "architecture": "swinunetr",
+ "steps": 2400,
+ "batch": 2,
+ "recipe": null,
+ "minutes": 38.2,
+ "history": [
+  {
+   "step": 800,
+   "Whole tumor": 0.7587,
+   "Tumor core": 0.5881,
+   "Enhancing tumor": 0.4561
+  },
+  {
+   "step": 1600,
+   "Whole tumor": 0.8347,
+   "Tumor core": 0.6145,
+   "Enhancing tumor": 0.5876
+  },
+  {
+   "step": 2400,
+   "Whole tumor": 0.8223,
+   "Tumor core": 0.6,
+   "Enhancing tumor": 0.5806
+  }
+ ]
+}

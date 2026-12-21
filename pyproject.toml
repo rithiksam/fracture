@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fracture-ai"
+version = "0.1.0"
+description = "Find exactly where your vision model breaks: adaptive failure search, counterfactual testing and visual debugging for 2D and 3D models."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Rithik Samanthula" }]
+keywords = ["robustness", "medical-imaging", "mri", "segmentation", "testing", "computer-vision"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "nibabel>=5.2",
+  "SimpleITK>=2.3",
+  "scikit-image>=0.22",
+  "opencv-python-headless>=4.9",
+  "pillow>=10",
+  "matplotlib>=3.8",
+  "torch>=2.4",
+  "torchio>=0.20",
+  "onnxruntime>=1.18",
+  "pyyaml>=6",
+  "typer>=0.12",
+  "rich>=13",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+# MONAI 1.6 imports torch.jit.interface, which torch 2.16 removed.
+monai = ["monai>=1.4", "torch<2.16"]
+vision = ["torchvision"]
+dev = ["fracture-ai[monai,vision]", "pytest>=8", "httpx", "ruff", "build", "onnx", "onnxscript"]
+
+[project.scripts]
+fracture = "fracture.cli:app"
+
+[project.entry-points.pytest11]
+fracture = "fracture.pytest_plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fracture"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "examples"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "experiments"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "NPY"]
+ignore = ["E501", "SIM108"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning:torchio", "ignore::FutureWarning"]
+markers = ["slow: needs downloaded data or weights"]

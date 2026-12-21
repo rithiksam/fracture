@@ -1,0 +1,11 @@
+method,inferences,exact,mean_error,worst_error,missed,searches,exact_when_not_monotonic,saving
+grid of 40,40.0,1.0,0.0,0.0,0,296,1.0,0.0
+grid of 5,5.0,0.6588,0.0888,0.175,0,296,0.0,0.875
+grid of 10,10.0,0.7399,0.0354,0.075,0,296,0.0,0.75
+bisection,3.1689,0.9932,0.0027,0.275,1,296,0.0,0.9208
+"adaptive, caution 0",6.2162,0.9966,0.0004,0.05,0,296,0.5,0.8446
+"adaptive, caution 0.25",6.2399,0.9966,0.0004,0.05,0,296,0.5,0.844
+"adaptive, caution 0.5",6.3243,1.0,0.0,0.0,0,296,1.0,0.8419
+"adaptive, caution 0.75",6.5101,1.0,0.0,0.0,0,296,1.0,0.8372
+"adaptive, caution 1",6.8311,1.0,0.0,0.0,0,296,1.0,0.8292
+"adaptive, caution 1.5",7.7095,1.0,0.0,0.0,0,296,1.0,0.8073

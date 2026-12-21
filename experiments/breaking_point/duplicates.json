@@ -1,0 +1,1264 @@
+{
+ "volumes": 484,
+ "distinct_brains": 293,
+ "volumes_sharing_a_brain": 316,
+ "largest_nearest_overlap_below_cutoff": 0.9654,
+ "smallest_nearest_overlap_above_cutoff": 0.999,
+ "pairs_that_are_the_same_scan": 114,
+ "volumes_in_those_pairs": 228,
+ "of_those_with_different_labels": 94,
+ "groups": [
+  [
+   "BRATS_001",
+   "BRATS_275"
+  ],
+  [
+   "BRATS_002",
+   "BRATS_293"
+  ],
+  [
+   "BRATS_003",
+   "BRATS_281"
+  ],
+  [
+   "BRATS_004",
+   "BRATS_284"
+  ],
+  [
+   "BRATS_005",
+   "BRATS_282"
+  ],
+  [
+   "BRATS_006",
+   "BRATS_283"
+  ],
+  [
+   "BRATS_007",
+   "BRATS_290"
+  ],
+  [
+   "BRATS_008",
+   "BRATS_279"
+  ],
+  [
+   "BRATS_009",
+   "BRATS_277"
+  ],
+  [
+   "BRATS_010",
+   "BRATS_278"
+  ],
+  [
+   "BRATS_011",
+   "BRATS_294"
+  ],
+  [
+   "BRATS_012",
+   "BRATS_287"
+  ],
+  [
+   "BRATS_013",
+   "BRATS_288"
+  ],
+  [
+   "BRATS_014",
+   "BRATS_286"
+  ],
+  [
+   "BRATS_015",
+   "BRATS_280"
+  ],
+  [
+   "BRATS_016",
+   "BRATS_289"
+  ],
+  [
+   "BRATS_017",
+   "BRATS_291"
+  ],
+  [
+   "BRATS_018",
+   "BRATS_276"
+  ],
+  [
+   "BRATS_019",
+   "BRATS_292"
+  ],
+  [
+   "BRATS_020",
+   "BRATS_285"
+  ],
+  [
+   "BRATS_033",
+   "BRATS_383"
+  ],
+  [
+   "BRATS_035",
+   "BRATS_384"
+  ],
+  [
+   "BRATS_036",
+   "BRATS_385"
+  ],
+  [
+   "BRATS_037",
+   "BRATS_386"
+  ],
+  [
+   "BRATS_038",
+   "BRATS_387"
+  ],
+  [
+   "BRATS_040",
+   "BRATS_388"
+  ],
+  [
+   "BRATS_043",
+   "BRATS_389"
+  ],
+  [
+   "BRATS_044",
+   "BRATS_390"
+  ],
+  [
+   "BRATS_045",
+   "BRATS_391"
+  ],
+  [
+   "BRATS_046",
+   "BRATS_392"
+  ],
+  [
+   "BRATS_048",
+   "BRATS_393"
+  ],
+  [
+   "BRATS_049",
+   "BRATS_394"
+  ],
+  [
+   "BRATS_050",
+   "BRATS_395"
+  ],
+  [
+   "BRATS_051",
+   "BRATS_396"
+  ],
+  [
+   "BRATS_053",
+   "BRATS_054",
+   "BRATS_055",
+   "BRATS_056",
+   "BRATS_057",
+   "BRATS_058"
+  ],
+  [
+   "BRATS_061",
+   "BRATS_397"
+  ],
+  [
+   "BRATS_063",
+   "BRATS_398"
+  ],
+  [
+   "BRATS_064",
+   "BRATS_399"
+  ],
+  [
+   "BRATS_065",
+   "BRATS_400"
+  ],
+  [
+   "BRATS_067",
+   "BRATS_068",
+   "BRATS_069",
+   "BRATS_070",
+   "BRATS_071",
+   "BRATS_072",
+   "BRATS_073",
+   "BRATS_074",
+   "BRATS_401"
+  ],
+  [
+   "BRATS_079",
+   "BRATS_402"
+  ],
+  [
+   "BRATS_080",
+   "BRATS_403"
+  ],
+  [
+   "BRATS_082",
+   "BRATS_404"
+  ],
+  [
+   "BRATS_083",
+   "BRATS_405"
+  ],
+  [
+   "BRATS_084",
+   "BRATS_406"
+  ],
+  [
+   "BRATS_085",
+   "BRATS_407"
+  ],
+  [
+   "BRATS_087",
+   "BRATS_088",
+   "BRATS_408"
+  ],
+  [
+   "BRATS_089",
+   "BRATS_409"
+  ],
+  [
+   "BRATS_091",
+   "BRATS_410"
+  ],
+  [
+   "BRATS_093",
+   "BRATS_411"
+  ],
+  [
+   "BRATS_094",
+   "BRATS_412"
+  ],
+  [
+   "BRATS_095",
+   "BRATS_413"
+  ],
+  [
+   "BRATS_096",
+   "BRATS_414"
+  ],
+  [
+   "BRATS_098",
+   "BRATS_415"
+  ],
+  [
+   "BRATS_099",
+   "BRATS_416"
+  ],
+  [
+   "BRATS_100",
+   "BRATS_101"
+  ],
+  [
+   "BRATS_102",
+   "BRATS_103",
+   "BRATS_418"
+  ],
+  [
+   "BRATS_104",
+   "BRATS_105",
+   "BRATS_106",
+   "BRATS_107",
+   "BRATS_108"
+  ],
+  [
+   "BRATS_109",
+   "BRATS_419"
+  ],
+  [
+   "BRATS_110",
+   "BRATS_420"
+  ],
+  [
+   "BRATS_111",
+   "BRATS_421"
+  ],
+  [
+   "BRATS_113",
+   "BRATS_422"
+  ],
+  [
+   "BRATS_114",
+   "BRATS_423"
+  ],
+  [
+   "BRATS_118",
+   "BRATS_424"
+  ],
+  [
+   "BRATS_120",
+   "BRATS_121",
+   "BRATS_122",
+   "BRATS_123",
+   "BRATS_124",
+   "BRATS_125"
+  ],
+  [
+   "BRATS_127",
+   "BRATS_425"
+  ],
+  [
+   "BRATS_129",
+   "BRATS_426"
+  ],
+  [
+   "BRATS_131",
+   "BRATS_427"
+  ],
+  [
+   "BRATS_132",
+   "BRATS_428"
+  ],
+  [
+   "BRATS_133",
+   "BRATS_134",
+   "BRATS_429"
+  ],
+  [
+   "BRATS_136",
+   "BRATS_430"
+  ],
+  [
+   "BRATS_137",
+   "BRATS_138",
+   "BRATS_139",
+   "BRATS_140",
+   "BRATS_141",
+   "BRATS_431"
+  ],
+  [
+   "BRATS_142",
+   "BRATS_432"
+  ],
+  [
+   "BRATS_145",
+   "BRATS_433"
+  ],
+  [
+   "BRATS_147",
+   "BRATS_148",
+   "BRATS_149",
+   "BRATS_150",
+   "BRATS_151",
+   "BRATS_152",
+   "BRATS_434"
+  ],
+  [
+   "BRATS_154",
+   "BRATS_155",
+   "BRATS_156",
+   "BRATS_157",
+   "BRATS_435"
+  ],
+  [
+   "BRATS_158",
+   "BRATS_436"
+  ],
+  [
+   "BRATS_159",
+   "BRATS_437"
+  ],
+  [
+   "BRATS_160",
+   "BRATS_438"
+  ],
+  [
+   "BRATS_162",
+   "BRATS_439"
+  ],
+  [
+   "BRATS_164",
+   "BRATS_440"
+  ],
+  [
+   "BRATS_165",
+   "BRATS_441"
+  ],
+  [
+   "BRATS_166",
+   "BRATS_442"
+  ],
+  [
+   "BRATS_167",
+   "BRATS_443"
+  ],
+  [
+   "BRATS_168",
+   "BRATS_444"
+  ],
+  [
+   "BRATS_172",
+   "BRATS_445"
+  ],
+  [
+   "BRATS_173",
+   "BRATS_446"
+  ],
+  [
+   "BRATS_174",
+   "BRATS_175",
+   "BRATS_176",
+   "BRATS_177",
+   "BRATS_178",
+   "BRATS_179",
+   "BRATS_180",
+   "BRATS_447"
+  ],
+  [
+   "BRATS_181",
+   "BRATS_448"
+  ],
+  [
+   "BRATS_182",
+   "BRATS_183",
+   "BRATS_184",
+   "BRATS_185",
+   "BRATS_186",
+   "BRATS_187",
+   "BRATS_188",
+   "BRATS_189",
+   "BRATS_449"
+  ],
+  [
+   "BRATS_190",
+   "BRATS_450"
+  ],
+  [
+   "BRATS_191",
+   "BRATS_192",
+   "BRATS_451"
+  ],
+  [
+   "BRATS_193",
+   "BRATS_452"
+  ],
+  [
+   "BRATS_195",
+   "BRATS_453"
+  ],
+  [
+   "BRATS_199",
+   "BRATS_454"
+  ],
+  [
+   "BRATS_200",
+   "BRATS_201",
+   "BRATS_202",
+   "BRATS_203",
+   "BRATS_204",
+   "BRATS_205",
+   "BRATS_206",
+   "BRATS_455"
+  ],
+  [
+   "BRATS_207",
+   "BRATS_208",
+   "BRATS_209",
+   "BRATS_210",
+   "BRATS_211",
+   "BRATS_212",
+   "BRATS_213",
+   "BRATS_214",
+   "BRATS_215",
+   "BRATS_216"
+  ],
+  [
+   "BRATS_217",
+   "BRATS_456"
+  ],
+  [
+   "BRATS_220",
+   "BRATS_457"
+  ],
+  [
+   "BRATS_222",
+   "BRATS_458"
+  ],
+  [
+   "BRATS_224",
+   "BRATS_459"
+  ],
+  [
+   "BRATS_225",
+   "BRATS_460"
+  ],
+  [
+   "BRATS_227",
+   "BRATS_228"
+  ],
+  [
+   "BRATS_229",
+   "BRATS_461"
+  ],
+  [
+   "BRATS_232",
+   "BRATS_462"
+  ],
+  [
+   "BRATS_234",
+   "BRATS_463"
+  ],
+  [
+   "BRATS_235",
+   "BRATS_464"
+  ],
+  [
+   "BRATS_237",
+   "BRATS_465"
+  ],
+  [
+   "BRATS_238",
+   "BRATS_466"
+  ],
+  [
+   "BRATS_239",
+   "BRATS_240",
+   "BRATS_241",
+   "BRATS_242"
+  ],
+  [
+   "BRATS_244",
+   "BRATS_467"
+  ],
+  [
+   "BRATS_245",
+   "BRATS_246",
+   "BRATS_247",
+   "BRATS_248"
+  ],
+  [
+   "BRATS_249",
+   "BRATS_250",
+   "BRATS_251"
+  ],
+  [
+   "BRATS_252",
+   "BRATS_468"
+  ],
+  [
+   "BRATS_255",
+   "BRATS_469"
+  ],
+  [
+   "BRATS_256",
+   "BRATS_470"
+  ],
+  [
+   "BRATS_261",
+   "BRATS_471"
+  ],
+  [
+   "BRATS_263",
+   "BRATS_472"
+  ],
+  [
+   "BRATS_264",
+   "BRATS_473"
+  ],
+  [
+   "BRATS_265",
+   "BRATS_474"
+  ],
+  [
+   "BRATS_266",
+   "BRATS_475"
+  ],
+  [
+   "BRATS_267",
+   "BRATS_476"
+  ],
+  [
+   "BRATS_271",
+   "BRATS_477"
+  ],
+  [
+   "BRATS_273",
+   "BRATS_478"
+  ],
+  [
+   "BRATS_274",
+   "BRATS_479"
+  ]
+ ],
+ "same_scan": [
+  {
+   "a": "BRATS_001",
+   "b": "BRATS_275",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_002",
+   "b": "BRATS_293",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_003",
+   "b": "BRATS_281",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_004",
+   "b": "BRATS_284",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_005",
+   "b": "BRATS_282",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_006",
+   "b": "BRATS_283",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_007",
+   "b": "BRATS_290",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_008",
+   "b": "BRATS_279",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_009",
+   "b": "BRATS_277",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_010",
+   "b": "BRATS_278",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_011",
+   "b": "BRATS_294",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_012",
+   "b": "BRATS_287",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_013",
+   "b": "BRATS_288",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_014",
+   "b": "BRATS_286",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_015",
+   "b": "BRATS_280",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_016",
+   "b": "BRATS_289",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_017",
+   "b": "BRATS_291",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_018",
+   "b": "BRATS_276",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_019",
+   "b": "BRATS_292",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_020",
+   "b": "BRATS_285",
+   "lowest_correlation": 1.0,
+   "label_dice": 1.0
+  },
+  {
+   "a": "BRATS_033",
+   "b": "BRATS_383",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.903
+  },
+  {
+   "a": "BRATS_035",
+   "b": "BRATS_384",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.873
+  },
+  {
+   "a": "BRATS_036",
+   "b": "BRATS_385",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.713
+  },
+  {
+   "a": "BRATS_037",
+   "b": "BRATS_386",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.893
+  },
+  {
+   "a": "BRATS_038",
+   "b": "BRATS_387",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.923
+  },
+  {
+   "a": "BRATS_040",
+   "b": "BRATS_388",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.906
+  },
+  {
+   "a": "BRATS_043",
+   "b": "BRATS_389",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.91
+  },
+  {
+   "a": "BRATS_044",
+   "b": "BRATS_390",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.893
+  },
+  {
+   "a": "BRATS_045",
+   "b": "BRATS_391",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.893
+  },
+  {
+   "a": "BRATS_046",
+   "b": "BRATS_392",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.903
+  },
+  {
+   "a": "BRATS_048",
+   "b": "BRATS_393",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.932
+  },
+  {
+   "a": "BRATS_049",
+   "b": "BRATS_394",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.921
+  },
+  {
+   "a": "BRATS_050",
+   "b": "BRATS_395",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.897
+  },
+  {
+   "a": "BRATS_051",
+   "b": "BRATS_396",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.933
+  },
+  {
+   "a": "BRATS_061",
+   "b": "BRATS_397",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.912
+  },
+  {
+   "a": "BRATS_063",
+   "b": "BRATS_398",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.768
+  },
+  {
+   "a": "BRATS_064",
+   "b": "BRATS_399",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.933
+  },
+  {
+   "a": "BRATS_065",
+   "b": "BRATS_400",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.836
+  },
+  {
+   "a": "BRATS_067",
+   "b": "BRATS_401",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.794
+  },
+  {
+   "a": "BRATS_079",
+   "b": "BRATS_402",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.863
+  },
+  {
+   "a": "BRATS_080",
+   "b": "BRATS_403",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.812
+  },
+  {
+   "a": "BRATS_082",
+   "b": "BRATS_404",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.769
+  },
+  {
+   "a": "BRATS_083",
+   "b": "BRATS_405",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.9
+  },
+  {
+   "a": "BRATS_084",
+   "b": "BRATS_406",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.788
+  },
+  {
+   "a": "BRATS_085",
+   "b": "BRATS_407",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.949
+  },
+  {
+   "a": "BRATS_087",
+   "b": "BRATS_408",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.781
+  },
+  {
+   "a": "BRATS_089",
+   "b": "BRATS_409",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.916
+  },
+  {
+   "a": "BRATS_091",
+   "b": "BRATS_410",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.898
+  },
+  {
+   "a": "BRATS_093",
+   "b": "BRATS_411",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.914
+  },
+  {
+   "a": "BRATS_094",
+   "b": "BRATS_412",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.837
+  },
+  {
+   "a": "BRATS_095",
+   "b": "BRATS_413",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.858
+  },
+  {
+   "a": "BRATS_098",
+   "b": "BRATS_415",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.852
+  },
+  {
+   "a": "BRATS_099",
+   "b": "BRATS_416",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.744
+  },
+  {
+   "a": "BRATS_102",
+   "b": "BRATS_418",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.84
+  },
+  {
+   "a": "BRATS_109",
+   "b": "BRATS_419",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.904
+  },
+  {
+   "a": "BRATS_110",
+   "b": "BRATS_420",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.891
+  },
+  {
+   "a": "BRATS_111",
+   "b": "BRATS_421",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.913
+  },
+  {
+   "a": "BRATS_113",
+   "b": "BRATS_422",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.95
+  },
+  {
+   "a": "BRATS_118",
+   "b": "BRATS_424",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.862
+  },
+  {
+   "a": "BRATS_127",
+   "b": "BRATS_425",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.872
+  },
+  {
+   "a": "BRATS_129",
+   "b": "BRATS_426",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.91
+  },
+  {
+   "a": "BRATS_131",
+   "b": "BRATS_427",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.729
+  },
+  {
+   "a": "BRATS_132",
+   "b": "BRATS_428",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.837
+  },
+  {
+   "a": "BRATS_133",
+   "b": "BRATS_429",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.637
+  },
+  {
+   "a": "BRATS_136",
+   "b": "BRATS_430",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.827
+  },
+  {
+   "a": "BRATS_137",
+   "b": "BRATS_431",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.86
+  },
+  {
+   "a": "BRATS_142",
+   "b": "BRATS_432",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.911
+  },
+  {
+   "a": "BRATS_145",
+   "b": "BRATS_433",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.931
+  },
+  {
+   "a": "BRATS_147",
+   "b": "BRATS_434",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.852
+  },
+  {
+   "a": "BRATS_154",
+   "b": "BRATS_435",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.896
+  },
+  {
+   "a": "BRATS_158",
+   "b": "BRATS_436",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.876
+  },
+  {
+   "a": "BRATS_159",
+   "b": "BRATS_437",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.94
+  },
+  {
+   "a": "BRATS_160",
+   "b": "BRATS_438",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.851
+  },
+  {
+   "a": "BRATS_162",
+   "b": "BRATS_439",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.789
+  },
+  {
+   "a": "BRATS_164",
+   "b": "BRATS_440",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.94
+  },
+  {
+   "a": "BRATS_165",
+   "b": "BRATS_441",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.84
+  },
+  {
+   "a": "BRATS_166",
+   "b": "BRATS_442",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.934
+  },
+  {
+   "a": "BRATS_167",
+   "b": "BRATS_443",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.926
+  },
+  {
+   "a": "BRATS_168",
+   "b": "BRATS_444",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.788
+  },
+  {
+   "a": "BRATS_172",
+   "b": "BRATS_445",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.936
+  },
+  {
+   "a": "BRATS_173",
+   "b": "BRATS_446",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.935
+  },
+  {
+   "a": "BRATS_174",
+   "b": "BRATS_447",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.893
+  },
+  {
+   "a": "BRATS_181",
+   "b": "BRATS_448",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.857
+  },
+  {
+   "a": "BRATS_182",
+   "b": "BRATS_449",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.902
+  },
+  {
+   "a": "BRATS_190",
+   "b": "BRATS_450",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.869
+  },
+  {
+   "a": "BRATS_191",
+   "b": "BRATS_451",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.928
+  },
+  {
+   "a": "BRATS_193",
+   "b": "BRATS_452",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.858
+  },
+  {
+   "a": "BRATS_195",
+   "b": "BRATS_453",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.742
+  },
+  {
+   "a": "BRATS_199",
+   "b": "BRATS_454",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.849
+  },
+  {
+   "a": "BRATS_200",
+   "b": "BRATS_455",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.851
+  },
+  {
+   "a": "BRATS_217",
+   "b": "BRATS_456",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.934
+  },
+  {
+   "a": "BRATS_220",
+   "b": "BRATS_457",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.767
+  },
+  {
+   "a": "BRATS_222",
+   "b": "BRATS_458",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.749
+  },
+  {
+   "a": "BRATS_224",
+   "b": "BRATS_459",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.551
+  },
+  {
+   "a": "BRATS_225",
+   "b": "BRATS_460",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.908
+  },
+  {
+   "a": "BRATS_229",
+   "b": "BRATS_461",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.909
+  },
+  {
+   "a": "BRATS_232",
+   "b": "BRATS_462",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.746
+  },
+  {
+   "a": "BRATS_234",
+   "b": "BRATS_463",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.937
+  },
+  {
+   "a": "BRATS_235",
+   "b": "BRATS_464",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.879
+  },
+  {
+   "a": "BRATS_237",
+   "b": "BRATS_465",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.894
+  },
+  {
+   "a": "BRATS_238",
+   "b": "BRATS_466",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.81
+  },
+  {
+   "a": "BRATS_244",
+   "b": "BRATS_467",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.839
+  },
+  {
+   "a": "BRATS_252",
+   "b": "BRATS_468",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.893
+  },
+  {
+   "a": "BRATS_255",
+   "b": "BRATS_469",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.877
+  },
+  {
+   "a": "BRATS_256",
+   "b": "BRATS_470",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.874
+  },
+  {
+   "a": "BRATS_261",
+   "b": "BRATS_471",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.912
+  },
+  {
+   "a": "BRATS_263",
+   "b": "BRATS_472",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.939
+  },
+  {
+   "a": "BRATS_264",
+   "b": "BRATS_473",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.898
+  },
+  {
+   "a": "BRATS_265",
+   "b": "BRATS_474",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.902
+  },
+  {
+   "a": "BRATS_266",
+   "b": "BRATS_475",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.909
+  },
+  {
+   "a": "BRATS_267",
+   "b": "BRATS_476",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.944
+  },
+  {
+   "a": "BRATS_271",
+   "b": "BRATS_477",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.921
+  },
+  {
+   "a": "BRATS_273",
+   "b": "BRATS_478",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.888
+  },
+  {
+   "a": "BRATS_274",
+   "b": "BRATS_479",
+   "lowest_correlation": 1.0,
+   "label_dice": 0.94
+  }
+ ]
+}

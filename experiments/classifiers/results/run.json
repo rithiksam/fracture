@@ -1,0 +1,1507 @@
+{
+ "name": "ImageNet classifiers",
+ "created": "2026-12-20T13:13:38-0500",
+ "seconds": 1739.4,
+ "seed": 42,
+ "task": "classification",
+ "regions": [],
+ "classes": null,
+ "labeled": true,
+ "criterion": {
+  "metric": "label_flip",
+  "threshold": 0.5,
+  "title": "Wrong label",
+  "against": "ground truth"
+ },
+ "min_baseline": 0.5,
+ "search": {
+  "strategy": "AdaptiveSearch",
+  "coarse": 5,
+  "resolution": 0.025,
+  "verify": 2,
+  "budget": 24,
+  "caution": 1.0
+ },
+ "modality": "image",
+ "artifacts": [
+  {
+   "name": "blur",
+   "title": "Blur",
+   "quantity": "blur radius",
+   "unit": "% of width",
+   "maximum": 4.0,
+   "spatial": false,
+   "ticks": [
+    "0% of width",
+    "0.4% of width",
+    "0.8% of width",
+    "1.2% of width",
+    "1.6% of width",
+    "2% of width",
+    "2.4% of width",
+    "2.8% of width",
+    "3.2% of width",
+    "3.6% of width",
+    "4% of width"
+   ]
+  },
+  {
+   "name": "motion_blur",
+   "title": "Motion blur",
+   "quantity": "camera travel",
+   "unit": "% of width",
+   "maximum": 15.0,
+   "spatial": false,
+   "ticks": [
+    "0% of width",
+    "1.5% of width",
+    "3% of width",
+    "4.5% of width",
+    "6% of width",
+    "7.5% of width",
+    "9% of width",
+    "10.5% of width",
+    "12% of width",
+    "13.5% of width",
+    "15% of width"
+   ]
+  },
+  {
+   "name": "noise",
+   "title": "Noise",
+   "quantity": "noise level",
+   "unit": "%",
+   "maximum": 60.0,
+   "spatial": false,
+   "ticks": [
+    "0%",
+    "6%",
+    "12%",
+    "18%",
+    "24%",
+    "30%",
+    "36%",
+    "42%",
+    "48%",
+    "54%",
+    "60%"
+   ]
+  },
+  {
+   "name": "contrast",
+   "title": "Contrast loss",
+   "quantity": "contrast removed",
+   "unit": "%",
+   "maximum": 98.0,
+   "spatial": false,
+   "ticks": [
+    "0%",
+    "9.8%",
+    "19.6%",
+    "29.4%",
+    "39.2%",
+    "49%",
+    "58.8%",
+    "68.6%",
+    "78.4%",
+    "88.2%",
+    "98%"
+   ]
+  },
+  {
+   "name": "rotation",
+   "title": "Rotation",
+   "quantity": "rotation",
+   "unit": "\u00b0",
+   "maximum": 180.0,
+   "spatial": true,
+   "ticks": [
+    "0\u00b0",
+    "18\u00b0",
+    "36\u00b0",
+    "54\u00b0",
+    "72\u00b0",
+    "90\u00b0",
+    "108\u00b0",
+    "126\u00b0",
+    "144\u00b0",
+    "162\u00b0",
+    "180\u00b0"
+   ]
+  },
+  {
+   "name": "compression",
+   "title": "JPEG compression",
+   "quantity": "JPEG quality",
+   "unit": "",
+   "maximum": 1.0,
+   "spatial": false,
+   "ticks": [
+    "quality 100",
+    "quality 81",
+    "quality 64",
+    "quality 49",
+    "quality 36",
+    "quality 25",
+    "quality 16",
+    "quality 9",
+    "quality 4",
+    "quality 1",
+    "quality 1"
+   ]
+  },
+  {
+   "name": "occlusion",
+   "title": "Occlusion",
+   "quantity": "area covered",
+   "unit": "%",
+   "maximum": 80.0,
+   "spatial": false,
+   "ticks": [
+    "0%",
+    "8%",
+    "16%",
+    "24%",
+    "32%",
+    "40%",
+    "48%",
+    "56%",
+    "64%",
+    "72%",
+    "80%"
+   ]
+  },
+  {
+   "name": "resolution",
+   "title": "Resolution loss",
+   "quantity": "pixels kept per side",
+   "unit": "%",
+   "maximum": 97.0,
+   "spatial": false,
+   "ticks": [
+    "100%",
+    "90%",
+    "81%",
+    "71%",
+    "61%",
+    "52%",
+    "42%",
+    "32%",
+    "22%",
+    "13%",
+    "3%"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "ResNet-50",
+   "kind": "TorchModel",
+   "fingerprint": "a8286041240022b878c6fdc7",
+   "preprocess": "imagenet",
+   "activation": "softmax",
+   "architecture": "ResNet",
+   "parameters": 25557032,
+   "device": "cpu"
+  },
+  {
+   "id": "ConvNeXt-T",
+   "kind": "TorchModel",
+   "fingerprint": "6fe9e4ba13dee2151a457efd",
+   "preprocess": "imagenet",
+   "activation": "softmax",
+   "architecture": "ConvNeXt",
+   "parameters": 28589128,
+   "device": "cpu"
+  },
+  {
+   "id": "MobileNetV3",
+   "kind": "TorchModel",
+   "fingerprint": "cb70fe420dc850bb460e1db1",
+   "preprocess": "imagenet",
+   "activation": "softmax",
+   "architecture": "MobileNetV3",
+   "parameters": 5483032,
+   "device": "cpu"
+  }
+ ],
+ "samples": {
+  "ILSVRC2012_val_00009111": {
+   "hash": "a1e7ed95f83cd12bc332a1ab",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00009191": {
+   "hash": "b537c443d0943adfc5a59f3e",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00017472": {
+   "hash": "3af351cea8d9e7f3e7523f15",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00017700": {
+   "hash": "9e16b4f9c90c6c672846ab50",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00021740": {
+   "hash": "600c162eb995576da5f91cc1",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00029930": {
+   "hash": "ef7447284dbeb7707ad29400",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00030740": {
+   "hash": "99b2da1ef0817846299f513c",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00037861": {
+   "hash": "8e1ff67b8b527421469059bf",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00045880": {
+   "hash": "156ba1b4764d5076dc7d9c75",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00046252": {
+   "hash": "1c04242f310f8aea3de5181b",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00004650": {
+   "hash": "109fdbacce91241bed948ab9",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00007032": {
+   "hash": "bf02d381a34f5f36cf21bf21",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00008162": {
+   "hash": "374110078a945baa50bddb95",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00014280": {
+   "hash": "03da4ca772ddb0b187144d5c",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00016582": {
+   "hash": "a060ab36d06e9762967dbb20",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00017370": {
+   "hash": "b22b5e440fdf0047b653f051",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00022412": {
+   "hash": "d15305a9da51456026935c1d",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00023242": {
+   "hash": "104b7214b2de424ddb0d980e",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00023440": {
+   "hash": "3fd7b663007dd2dfb5cfe71f",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00025442": {
+   "hash": "57bec9653166185a83b59ee6",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00008651": {
+   "hash": "5fdb5fa40ce9a901520f1393",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00020400": {
+   "hash": "d27db599c015f16061a395fd",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00028911": {
+   "hash": "c8973363a835a3ec4f67d4d2",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00035160": {
+   "hash": "ab7e896400b1e6409b249081",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00035482": {
+   "hash": "19091ec2d7fe64a7813180e3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00035751": {
+   "hash": "df4d65531442136660718194",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00042482": {
+   "hash": "06cfb617159c2673ebec96a0",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00042982": {
+   "hash": "6256a1982fa7c9ec566b1bd3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00043121": {
+   "hash": "f1443da7d9e2df9f3be27694",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00043731": {
+   "hash": "51e502a50ae589fc5d331214",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00004262": {
+   "hash": "850a103b7ff982058e88a4eb",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00007460": {
+   "hash": "df57207de6a561290e40004c",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00011170": {
+   "hash": "8dae79439d5a0a6e8fa198e8",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00011951": {
+   "hash": "c8c0820d4f8f7f90cc09e43d",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00017801": {
+   "hash": "1a1050591d7f1613140387b9",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00024480": {
+   "hash": "841c81c64c4787aca04a9c07",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00025890": {
+   "hash": "f42d2334a1b2b75509b36765",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00026061": {
+   "hash": "5c972ec04705b1cb8df03bf3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00029211": {
+   "hash": "cd20f14ac7bee49d0aec306e",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00036092": {
+   "hash": "f0b73a2cb7768882af0935a4",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00003351": {
+   "hash": "8e0b1810d014a979d2f0eb94",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00003682": {
+   "hash": "4a97f36dca6407edb498012d",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00004912": {
+   "hash": "bca360c87af25a4e3aa69bc3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00007400": {
+   "hash": "7cd809d8c492c10dcdefc043",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00010770": {
+   "hash": "fd97d916561c17667868e52d",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00016542": {
+   "hash": "bdd7c1d41a39f4fbd99d05ba",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00016832": {
+   "hash": "a1b7053c8a281fc7fbf2fbdd",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00019331": {
+   "hash": "21bb6eaf74cd6660a67283d3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00019711": {
+   "hash": "5b68e8c914dd7446e8cff1b2",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00023000": {
+   "hash": "ed0d749e61e19ebeb39dfda4",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00001492": {
+   "hash": "6e4d78064812847965f32aed",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00003620": {
+   "hash": "5982766baeaae5346edf9ecc",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00004301": {
+   "hash": "73eeffd608a0017a090d9fad",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00007921": {
+   "hash": "0b4383675f45de455175f9e2",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00009651": {
+   "hash": "9cbb6facb8ad9a21e7880f2a",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00011691": {
+   "hash": "3d6ea321b9101bdbeadd2f76",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00015542": {
+   "hash": "62cd8955e3405aa3164778b5",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00025430": {
+   "hash": "2008ab3453abbd7e81b476e5",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00025761": {
+   "hash": "e2e7ad0985ab28812fe09180",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00033682": {
+   "hash": "2772b07b5908a9c1ae52b2b6",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00002210": {
+   "hash": "b349f1a35c47d635ef619b84",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00006922": {
+   "hash": "37d44e07ac5749e534c4feab",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00008430": {
+   "hash": "19f81cb3c8f4edfbd192d978",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00022172": {
+   "hash": "02fb3a51f1a20d6128192f51",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00024560": {
+   "hash": "3571577b9d655c121226997a",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00027110": {
+   "hash": "d089ddb7d827a341824c77cf",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00027150": {
+   "hash": "cdb5a09221681ef8da2b4c48",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00028190": {
+   "hash": "45724b3b23879fc699947190",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00032800": {
+   "hash": "065bf8c4f76519bd0c665e70",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00033842": {
+   "hash": "4506c4bd6ee1fd19d5d69753",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00000732": {
+   "hash": "eed051431ed2246b57a3f4d3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00001432": {
+   "hash": "9719ddd0b1c49070e562f647",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00004452": {
+   "hash": "08db610770b78e00016387c0",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00004860": {
+   "hash": "68f13b27745b34addae4ee0d",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00007471": {
+   "hash": "c7e323f991a1b5f16918a3dd",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00009821": {
+   "hash": "af5d3b920237368157dd99e5",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00017350": {
+   "hash": "83cd696662d2a4b18f899cbf",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00020951": {
+   "hash": "ba6faf854ea345c041489309",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00022252": {
+   "hash": "53494f4be677c4fc80cd2368",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00031412": {
+   "hash": "d0fb9b5937c361aab1fe036d",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00008161": {
+   "hash": "fed4af306bbda98397819449",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00009902": {
+   "hash": "5d36c7b67a32870b852a1f52",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00011431": {
+   "hash": "27e2b91acc71e4eace053454",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00011581": {
+   "hash": "f66409ff5fbb18df9f8ad2e9",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00014102": {
+   "hash": "14867a6205276385bdb55fb9",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00020502": {
+   "hash": "119f2247c45fd9c925c860d5",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00020781": {
+   "hash": "582ba7fafb223cb5bd692cfd",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00022792": {
+   "hash": "134cf383123d34819e713afc",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00025591": {
+   "hash": "b5e7c2036590d53fb152d7a3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00036171": {
+   "hash": "c714a13c5554942323945584",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00001440": {
+   "hash": "e029c43717480e98f34d635e",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00002990": {
+   "hash": "4ec5d77902e1fb0be8962ab3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00006561": {
+   "hash": "730d324debe401cd288169e3",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00009370": {
+   "hash": "9373ada95f28529a9efefdb2",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00010460": {
+   "hash": "3632981dc83b70b3eb9c7851",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00014381": {
+   "hash": "ad41356035ae597eed2cdff1",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00017020": {
+   "hash": "84427ccada0bb01ae181b114",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00024340": {
+   "hash": "90ae31d72310cb91a66db1af",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00025121": {
+   "hash": "ef1231536124ce9366e77e77",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  },
+  "ILSVRC2012_val_00032482": {
+   "hash": "5dca6f9c8e061c81714448b0",
+   "shape": [
+    224,
+    224
+   ],
+   "spacing": [
+    1.0,
+    1.0
+   ],
+   "channels": []
+  }
+ },
+ "environment": {
+  "python": "3.12.2",
+  "system": "Darwin arm64",
+  "packages": {
+   "fracture-ai": "0.1.0",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "torch": "2.15.0",
+   "torchio": "1.2.1",
+   "monai": "1.6.2",
+   "onnxruntime": "1.32.0",
+   "nibabel": "5.5.0",
+   "SimpleITK": "2.6.0"
+  },
+  "commit": null
+ },
+ "config": {
+  "name": "ImageNet classifiers",
+  "task": {
+   "type": "classification"
+  },
+  "profile": "image",
+  "models": [
+   {
+    "id": "ResNet-50",
+    "loader": "torchvision.models:get_model",
+    "args": {
+     "name": "resnet50",
+     "weights": "DEFAULT"
+    }
+   },
+   {
+    "id": "ConvNeXt-T",
+    "loader": "torchvision.models:get_model",
+    "args": {
+     "name": "convnext_tiny",
+     "weights": "DEFAULT"
+    }
+   },
+   {
+    "id": "MobileNetV3",
+    "loader": "torchvision.models:get_model",
+    "args": {
+     "name": "mobilenet_v3_large",
+     "weights": "DEFAULT"
+    }
+   }
+  ],
+  "dataset": {
+   "loader": "fracture.datasets:ImageFolder",
+   "args": {
+    "root": "~/.cache/fracture/datasets/imagenette2-320/val",
+    "pattern": "ILSVRC2012_val_*",
+    "limit": 10,
+    "classes": {
+     "n01440764": 0,
+     "n02102040": 217,
+     "n02979186": 482,
+     "n03000684": 491,
+     "n03028079": 497,
+     "n03394916": 566,
+     "n03417042": 569,
+     "n03425413": 571,
+     "n03445777": 574,
+     "n03888257": 701
+    }
+   }
+  },
+  "failure": {
+   "metric": "label_flip",
+   "threshold": 0.5
+  },
+  "batch_size": 32,
+  "seed": 42,
+  "output": "results"
+ },
+ "config_root": ".."
+}

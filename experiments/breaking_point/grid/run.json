@@ -1,0 +1,2724 @@
+{
+ "name": "Fixed grid",
+ "created": "2026-12-20T18:22:44-0500",
+ "seconds": 2042.4,
+ "seed": 42,
+ "task": "segmentation",
+ "regions": [
+  "Whole tumor",
+  "Tumor core",
+  "Enhancing tumor"
+ ],
+ "classes": null,
+ "labeled": true,
+ "criterion": {
+  "metric": "dice_drop",
+  "threshold": 0.2,
+  "title": "Dice lost",
+  "against": "ground truth"
+ },
+ "min_baseline": 0.5,
+ "search": {
+  "strategy": "ExhaustiveSearch",
+  "levels": 10,
+  "verify": 0
+ },
+ "modality": "mri",
+ "artifacts": [
+  {
+   "name": "motion",
+   "title": "Motion",
+   "quantity": "head movement",
+   "unit": "mm",
+   "maximum": 12.0,
+   "spatial": false,
+   "ticks": [
+    "0 mm",
+    "1.2 mm",
+    "2.4 mm",
+    "3.6 mm",
+    "4.8 mm",
+    "6 mm",
+    "7.2 mm",
+    "8.4 mm",
+    "9.6 mm",
+    "10.8 mm",
+    "12 mm"
+   ]
+  },
+  {
+   "name": "ghosting",
+   "title": "Ghosting",
+   "quantity": "ghost intensity",
+   "unit": "",
+   "maximum": 2.0,
+   "spatial": false,
+   "ticks": [
+    "0",
+    "0.2",
+    "0.4",
+    "0.6",
+    "0.8",
+    "1",
+    "1.2",
+    "1.4",
+    "1.6",
+    "1.8",
+    "2"
+   ]
+  },
+  {
+   "name": "spike",
+   "title": "Spike",
+   "quantity": "k-space spike height",
+   "unit": "\u00d7 peak",
+   "maximum": 1.5,
+   "spatial": false,
+   "ticks": [
+    "0\u00d7 peak",
+    "0.15\u00d7 peak",
+    "0.3\u00d7 peak",
+    "0.45\u00d7 peak",
+    "0.6\u00d7 peak",
+    "0.75\u00d7 peak",
+    "0.9\u00d7 peak",
+    "1.05\u00d7 peak",
+    "1.2\u00d7 peak",
+    "1.35\u00d7 peak",
+    "1.5\u00d7 peak"
+   ]
+  },
+  {
+   "name": "bias_field",
+   "title": "Bias field",
+   "quantity": "brightest \u00f7 darkest",
+   "unit": "\u00d7",
+   "maximum": 2.4,
+   "spatial": false,
+   "ticks": [
+    "1\u00d7",
+    "1.3\u00d7",
+    "1.6\u00d7",
+    "2.1\u00d7",
+    "2.6\u00d7",
+    "3.3\u00d7",
+    "4.2\u00d7",
+    "5.4\u00d7",
+    "6.8\u00d7",
+    "8.7\u00d7",
+    "11\u00d7"
+   ]
+  },
+  {
+   "name": "resolution",
+   "title": "Resolution loss",
+   "quantity": "slice thickness",
+   "unit": "mm",
+   "maximum": 12.0,
+   "spatial": false,
+   "ticks": [
+    "0 mm",
+    "1.2 mm",
+    "2.4 mm",
+    "3.6 mm",
+    "4.8 mm",
+    "6 mm",
+    "7.2 mm",
+    "8.4 mm",
+    "9.6 mm",
+    "11 mm",
+    "12 mm"
+   ]
+  },
+  {
+   "name": "noise",
+   "title": "Noise",
+   "quantity": "noise \u00f7 signal",
+   "unit": "%",
+   "maximum": 0.5,
+   "spatial": false,
+   "ticks": [
+    "0%",
+    "5%",
+    "10%",
+    "15%",
+    "20%",
+    "25%",
+    "30%",
+    "35%",
+    "40%",
+    "45%",
+    "50%"
+   ]
+  },
+  {
+   "name": "missing_modality",
+   "title": "Missing modality",
+   "quantity": "sequence not acquired",
+   "unit": "%",
+   "maximum": 1.0,
+   "spatial": false,
+   "ticks": [
+    "0%",
+    "10%",
+    "20%",
+    "30%",
+    "40%",
+    "50%",
+    "60%",
+    "70%",
+    "80%",
+    "90%",
+    "100%"
+   ]
+  },
+  {
+   "name": "misregistration",
+   "title": "Misregistration",
+   "quantity": "offset between sequences",
+   "unit": "mm",
+   "maximum": 20.0,
+   "spatial": false,
+   "ticks": [
+    "0 mm",
+    "2 mm",
+    "4 mm",
+    "6 mm",
+    "8 mm",
+    "10 mm",
+    "12 mm",
+    "14 mm",
+    "16 mm",
+    "18 mm",
+    "20 mm"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "U-Net",
+   "kind": "TorchModel",
+   "fingerprint": "c8bdb1fe5a00187586e1c511",
+   "preprocess": "zscore_nonzero",
+   "activation": "sigmoid",
+   "architecture": "DynUNet",
+   "parameters": 1402483,
+   "device": "mps"
+  },
+  {
+   "id": "SegResNet",
+   "kind": "TorchModel",
+   "fingerprint": "d3ffc6d3c42a60c408e1aca2",
+   "preprocess": "zscore_nonzero",
+   "activation": "sigmoid",
+   "architecture": "SegResNet",
+   "parameters": 4702227,
+   "device": "mps"
+  },
+  {
+   "id": "Swin-UNETR",
+   "kind": "TorchModel",
+   "fingerprint": "7d644c887286bde13e227700",
+   "preprocess": "zscore_nonzero",
+   "activation": "sigmoid",
+   "architecture": "SwinUNETR",
+   "parameters": 3902223,
+   "device": "mps"
+  }
+ ],
+ "samples": {
+  "BRATS_021": {
+   "hash": "42e3c99b354b40e2b73922e1",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    48.304,
+    37.992,
+    17.216
+   ]
+  },
+  "BRATS_023": {
+   "hash": "6375b6b0759849620ac5b8f5",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    62.376,
+    5.16,
+    0.0
+   ]
+  },
+  "BRATS_025": {
+   "hash": "765244a34917e4e59405f7a2",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    24.768,
+    16.68,
+    0.0
+   ]
+  },
+  "BRATS_026": {
+   "hash": "572c7b04eb86466cc600cf52",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    60.392,
+    42.608,
+    0.0
+   ]
+  },
+  "BRATS_027": {
+   "hash": "b99f7499b5ceba7f8010ff01",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    52.12,
+    27.848,
+    0.0
+   ]
+  },
+  "BRATS_032": {
+   "hash": "df8ce26323a92c041bbdb1c0",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    217.936,
+    44.856,
+    3.976
+   ]
+  },
+  "BRATS_042": {
+   "hash": "4570ebf8baec163084578ece",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    30.872,
+    10.928,
+    0.248
+   ]
+  },
+  "BRATS_047": {
+   "hash": "dce614861ddf0fcf50e71113",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    151.752,
+    74.752,
+    34.312
+   ]
+  },
+  "BRATS_052": {
+   "hash": "0129fa8ed74727dc688c8103",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    92.152,
+    44.208,
+    8.24
+   ]
+  },
+  "BRATS_059": {
+   "hash": "fad55f12e7f4811e4d7421a3",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    96.472,
+    46.16,
+    29.656
+   ]
+  },
+  "BRATS_062": {
+   "hash": "af3a5cbb37f8bca1d7d15f4a",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    52.408,
+    11.312,
+    4.344
+   ]
+  },
+  "BRATS_066": {
+   "hash": "571f606017d6f1a6d2e1f8ca",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    186.616,
+    38.264,
+    10.928
+   ]
+  },
+  "BRATS_075": {
+   "hash": "838a3c69c8015653004e7d3c",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    122.376,
+    52.672,
+    40.16
+   ]
+  },
+  "BRATS_076": {
+   "hash": "39072fcee85f3c3298cae4ed",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    197.12,
+    79.272,
+    0.976
+   ]
+  },
+  "BRATS_078": {
+   "hash": "265a77a0709e5ad1d66fe805",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    79.952,
+    11.352,
+    3.32
+   ]
+  },
+  "BRATS_086": {
+   "hash": "021c1846d96feb5878fc05fb",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    120.104,
+    11.776,
+    6.952
+   ]
+  },
+  "BRATS_092": {
+   "hash": "5cede54f3b09ca2312287f01",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    106.28,
+    69.72,
+    0.168
+   ]
+  },
+  "BRATS_097": {
+   "hash": "bfe8366d1904266e0d488e6e",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    150.224,
+    58.72,
+    40.312
+   ]
+  },
+  "BRATS_112": {
+   "hash": "3f41ab67a6a0b3bdb00acdcb",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    165.24,
+    69.976,
+    12.84
+   ]
+  },
+  "BRATS_115": {
+   "hash": "c0a9302fd034d337ccbdb6c0",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    100.36,
+    59.32,
+    0.136
+   ]
+  },
+  "BRATS_116": {
+   "hash": "846a6a80641c55e383b4c4b5",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    189.792,
+    84.232,
+    0.328
+   ]
+  },
+  "BRATS_119": {
+   "hash": "26a5efb42d324a09c1d81be6",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    114.472,
+    23.416,
+    5.216
+   ]
+  },
+  "BRATS_128": {
+   "hash": "290dc4701cc8d9ff934b6529",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    20.072,
+    9.272,
+    0.048
+   ]
+  },
+  "BRATS_144": {
+   "hash": "8b7409da5dd87f60dfaadc18",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    49.464,
+    14.264,
+    4.12
+   ]
+  },
+  "BRATS_171": {
+   "hash": "3b76804250fecc5aed1bc988",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    19.872,
+    12.312,
+    1.928
+   ]
+  },
+  "BRATS_194": {
+   "hash": "4bb361acd89985cb2fecdae9",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    87.08,
+    14.624,
+    0.552
+   ]
+  },
+  "BRATS_196": {
+   "hash": "5c8f8c1d5a5f1bd7cb2ef693",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    163.624,
+    11.624,
+    2.344
+   ]
+  },
+  "BRATS_197": {
+   "hash": "eddbf393e210d207b1fec576",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    105.0,
+    37.336,
+    3.632
+   ]
+  },
+  "BRATS_198": {
+   "hash": "126aea64b79723e6729eb0a2",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    177.304,
+    104.488,
+    1.888
+   ]
+  },
+  "BRATS_219": {
+   "hash": "cfa2b306869405e876f8c39a",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    96.904,
+    44.36,
+    31.048
+   ]
+  },
+  "BRATS_221": {
+   "hash": "3a444bd7fc252ca8339ddb42",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    73.432,
+    31.136,
+    14.728
+   ]
+  },
+  "BRATS_223": {
+   "hash": "5890c3a11239ec99293324c4",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    256.248,
+    56.336,
+    16.392
+   ]
+  },
+  "BRATS_226": {
+   "hash": "65a7a82372fd9ca7105f1102",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    57.376,
+    9.192,
+    0.0
+   ]
+  },
+  "BRATS_230": {
+   "hash": "0da4200e6bcd1825485e32e3",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    27.088,
+    8.096,
+    0.128
+   ]
+  },
+  "BRATS_233": {
+   "hash": "0dbe68ad3b2e1152ab0ffeb7",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    49.576,
+    12.224,
+    0.416
+   ]
+  },
+  "BRATS_236": {
+   "hash": "d2bef6b47253e09f9e2c7d32",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    164.952,
+    38.408,
+    17.744
+   ]
+  },
+  "BRATS_243": {
+   "hash": "e27eb4eb2af11d1c819f0a9d",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    78.616,
+    66.8,
+    2.888
+   ]
+  },
+  "BRATS_253": {
+   "hash": "4723e3e81751fe7b16562b1e",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    52.12,
+    29.192,
+    16.888
+   ]
+  },
+  "BRATS_254": {
+   "hash": "075ab9215b931eb46af8fd22",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    71.136,
+    24.088,
+    0.04
+   ]
+  },
+  "BRATS_258": {
+   "hash": "e6b004495b63617ca4f5b83b",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    53.144,
+    15.752,
+    14.88
+   ]
+  },
+  "BRATS_259": {
+   "hash": "229b122b9a81d540b239cc52",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    60.824,
+    3.264,
+    0.016
+   ]
+  },
+  "BRATS_262": {
+   "hash": "1b2895196f0bcf6765dce1da",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    23.096,
+    5.744,
+    3.608
+   ]
+  },
+  "BRATS_272": {
+   "hash": "b2edae9b5adf09be74cd16a6",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    94.784,
+    3.912,
+    0.832
+   ]
+  },
+  "BRATS_295": {
+   "hash": "ba0fd631732b41696e6c3b3b",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    205.744,
+    42.0,
+    26.088
+   ]
+  },
+  "BRATS_296": {
+   "hash": "0829d0f01792c6db787e10f9",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    64.36,
+    15.168,
+    5.88
+   ]
+  },
+  "BRATS_301": {
+   "hash": "9bdeb4eef7839941e6628258",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    38.104,
+    9.208,
+    5.816
+   ]
+  },
+  "BRATS_302": {
+   "hash": "82049f6acef9f33da9019109",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    31.792,
+    1.2,
+    1.128
+   ]
+  },
+  "BRATS_303": {
+   "hash": "72b2699c02f12e6f4f62e4df",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    177.384,
+    73.992,
+    49.192
+   ]
+  },
+  "BRATS_304": {
+   "hash": "c87d5b788c3196191694b78e",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    41.952,
+    6.72,
+    6.304
+   ]
+  },
+  "BRATS_310": {
+   "hash": "a00184fba520d158a450dfbc",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    122.896,
+    40.096,
+    11.96
+   ]
+  },
+  "BRATS_311": {
+   "hash": "fad1bef8fe351d3fa03cbceb",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    97.056,
+    13.904,
+    6.76
+   ]
+  },
+  "BRATS_313": {
+   "hash": "3265173d8356ef3ee4bdefd6",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    41.88,
+    19.656,
+    8.904
+   ]
+  },
+  "BRATS_314": {
+   "hash": "7a1a7599771b2ed84597150f",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    170.488,
+    115.688,
+    21.056
+   ]
+  },
+  "BRATS_315": {
+   "hash": "9572b0aff1e57783654c73ed",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    33.416,
+    5.304,
+    2.776
+   ]
+  },
+  "BRATS_318": {
+   "hash": "2c432c18a9dab98916b50ccf",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    91.456,
+    27.216,
+    22.568
+   ]
+  },
+  "BRATS_321": {
+   "hash": "3de62d6eb2ccd38a9534aa52",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    63.976,
+    24.68,
+    15.76
+   ]
+  },
+  "BRATS_322": {
+   "hash": "39dd3bcf9a05a334109ba6e8",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    19.856,
+    14.456,
+    8.464
+   ]
+  },
+  "BRATS_323": {
+   "hash": "f753cb60ccde1c8f92ef265e",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    59.8,
+    7.064,
+    5.376
+   ]
+  },
+  "BRATS_325": {
+   "hash": "0eb1fd17dc05d61a89342349",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    83.808,
+    27.68,
+    21.08
+   ]
+  },
+  "BRATS_326": {
+   "hash": "d869a39a66d968d3203976e5",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    25.184,
+    16.912,
+    8.832
+   ]
+  },
+  "BRATS_328": {
+   "hash": "8d9b72b0117cbf35e5b504d7",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    88.872,
+    44.032,
+    23.08
+   ]
+  },
+  "BRATS_329": {
+   "hash": "bef4db963866e4c27c5b228c",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    75.24,
+    46.56,
+    22.056
+   ]
+  },
+  "BRATS_330": {
+   "hash": "009c600f41178068beba050b",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    14.032,
+    5.424,
+    4.832
+   ]
+  },
+  "BRATS_331": {
+   "hash": "80d88e1983dead584ba0e1a0",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    184.656,
+    24.08,
+    14.0
+   ]
+  },
+  "BRATS_332": {
+   "hash": "8458442d4521d25f09e8ee05",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    97.904,
+    36.008,
+    24.912
+   ]
+  },
+  "BRATS_334": {
+   "hash": "e3a744a76a941aaab9d7a769",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    166.464,
+    47.224,
+    26.728
+   ]
+  },
+  "BRATS_336": {
+   "hash": "5e6d334d89127ce399928298",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    73.4,
+    39.704,
+    19.256
+   ]
+  },
+  "BRATS_337": {
+   "hash": "1b0a63bcffe82618e6a6db01",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    35.048,
+    7.232,
+    2.024
+   ]
+  },
+  "BRATS_339": {
+   "hash": "2182bcc8bf4525a1a6d8771e",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    94.024,
+    55.36,
+    38.608
+   ]
+  },
+  "BRATS_341": {
+   "hash": "b6935fd71dd4cd887aa636eb",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    128.312,
+    60.144,
+    30.36
+   ]
+  },
+  "BRATS_342": {
+   "hash": "06d9f0142c9bbc911c2b43c2",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    26.624,
+    3.2,
+    1.84
+   ]
+  },
+  "BRATS_343": {
+   "hash": "d5df3e296a81404a5f569062",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    80.688,
+    7.272,
+    5.808
+   ]
+  },
+  "BRATS_344": {
+   "hash": "949838c1b8cf08fef1b27302",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    79.576,
+    66.128,
+    30.0
+   ]
+  },
+  "BRATS_345": {
+   "hash": "12266ce96b7e29b6b39a7353",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    117.088,
+    16.936,
+    12.528
+   ]
+  },
+  "BRATS_346": {
+   "hash": "69dc5f822fe3c35493bdfa66",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    44.2,
+    16.4,
+    10.112
+   ]
+  },
+  "BRATS_347": {
+   "hash": "801d24c17809b7ace47cd44a",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    146.152,
+    20.624,
+    8.544
+   ]
+  },
+  "BRATS_350": {
+   "hash": "b53272d94010b3b4fc10faa0",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    52.528,
+    32.672,
+    23.952
+   ]
+  },
+  "BRATS_351": {
+   "hash": "d9398e173f774de2e29b43e1",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    88.96,
+    11.24,
+    8.088
+   ]
+  },
+  "BRATS_352": {
+   "hash": "392fed2c220e14a7622efcaf",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    86.944,
+    16.44,
+    6.0
+   ]
+  },
+  "BRATS_356": {
+   "hash": "51e3acbf54822f178867eba9",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    137.408,
+    48.968,
+    28.68
+   ]
+  },
+  "BRATS_357": {
+   "hash": "ea3f8d2029aa2be747635cc0",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    12.448,
+    2.728,
+    2.096
+   ]
+  },
+  "BRATS_359": {
+   "hash": "a7bcffc59534041baca2d886",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    23.712,
+    3.624,
+    2.664
+   ]
+  },
+  "BRATS_360": {
+   "hash": "6f9d4c93ee61cdc4ad1f0ed5",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    56.728,
+    14.648,
+    7.632
+   ]
+  },
+  "BRATS_361": {
+   "hash": "1aeff180f0311a1b20ab8968",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    126.728,
+    43.584,
+    29.824
+   ]
+  },
+  "BRATS_362": {
+   "hash": "4db7605cab18fb89467188b4",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    61.096,
+    33.112,
+    13.28
+   ]
+  },
+  "BRATS_363": {
+   "hash": "cc98f6d8a11816f7b381bab2",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    148.456,
+    33.632,
+    14.448
+   ]
+  },
+  "BRATS_364": {
+   "hash": "2bfce928e40baded7ef4154d",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    55.376,
+    33.552,
+    10.904
+   ]
+  },
+  "BRATS_366": {
+   "hash": "0c44c2d0db7caa25c87a6a34",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    84.656,
+    47.416,
+    36.344
+   ]
+  },
+  "BRATS_367": {
+   "hash": "b4bf1986ecfa62e68e592a76",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    43.056,
+    16.4,
+    8.864
+   ]
+  },
+  "BRATS_368": {
+   "hash": "d7cc7145787e7adbfebd5e3c",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    73.584,
+    37.296,
+    20.856
+   ]
+  },
+  "BRATS_371": {
+   "hash": "61b735246257f85755d48e56",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    48.536,
+    11.304,
+    7.616
+   ]
+  },
+  "BRATS_376": {
+   "hash": "7b9be9047a31b8788eab2166",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    9.112,
+    6.12,
+    4.296
+   ]
+  },
+  "BRATS_377": {
+   "hash": "e270f69ae23dbce4781f1bc9",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    71.04,
+    10.216,
+    6.816
+   ]
+  },
+  "BRATS_378": {
+   "hash": "b6b6fbde33bcf9dfb7658856",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    54.928,
+    26.152,
+    17.024
+   ]
+  },
+  "BRATS_379": {
+   "hash": "e7b6b04337f046e682c5a948",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    34.784,
+    7.432,
+    3.48
+   ]
+  },
+  "BRATS_381": {
+   "hash": "2a037023e48568ec007377dc",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    25.456,
+    6.904,
+    0.272
+   ]
+  },
+  "BRATS_382": {
+   "hash": "5ee32c7d24b12976d8015913",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    28.976,
+    11.576,
+    9.32
+   ]
+  },
+  "BRATS_482": {
+   "hash": "58f2d1893ac86015d19b411c",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    179.952,
+    96.776,
+    23.568
+   ]
+  },
+  "BRATS_483": {
+   "hash": "da14e31c886ce10665b5275d",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    61.936,
+    43.232,
+    17.744
+   ]
+  },
+  "BRATS_484": {
+   "hash": "2818096e76216dafc699263e",
+   "shape": [
+    80,
+    96,
+    80
+   ],
+   "spacing": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "channels": [
+    "FLAIR",
+    "T1w",
+    "T1Gd",
+    "T2w"
+   ],
+   "region_ml": [
+    94.848,
+    44.928,
+    27.6
+   ]
+  }
+ },
+ "environment": {
+  "python": "3.12.2",
+  "system": "Darwin arm64",
+  "packages": {
+   "fracture-ai": "0.1.0",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "torch": "2.15.0",
+   "torchio": "1.2.1",
+   "monai": "1.6.2",
+   "onnxruntime": "1.32.0",
+   "nibabel": "5.5.0",
+   "SimpleITK": "2.6.0"
+  },
+  "commit": null
+ },
+ "config": {
+  "name": "Fixed grid",
+  "task": {
+   "type": "segmentation",
+   "output": "regions",
+   "regions": {
+    "Whole tumor": [
+     1,
+     2,
+     3
+    ],
+    "Tumor core": [
+     2,
+     3
+    ],
+    "Enhancing tumor": [
+     3
+    ]
+   }
+  },
+  "profile": "mri",
+  "models": [
+   {
+    "id": "U-Net",
+    "loader": "models.py:load",
+    "args": {
+     "architecture": "unet",
+     "weights": "weights/unet.pt"
+    }
+   },
+   {
+    "id": "SegResNet",
+    "loader": "models.py:load",
+    "args": {
+     "architecture": "segresnet",
+     "weights": "weights/segresnet.pt"
+    }
+   },
+   {
+    "id": "Swin-UNETR",
+    "loader": "models.py:load",
+    "args": {
+     "architecture": "swinunetr",
+     "weights": "weights/swinunetr.pt"
+    }
+   }
+  ],
+  "dataset": {
+   "loader": "data.py:Split",
+   "args": {
+    "part": "heldout"
+   }
+  },
+  "failure": {
+   "metric": "dice_drop",
+   "threshold": 0.2
+  },
+  "artifacts": [
+   "motion",
+   "ghosting",
+   "spike",
+   "bias_field",
+   "resolution",
+   "noise",
+   "missing_modality",
+   "misregistration"
+  ],
+  "search": {
+   "strategy": "exhaustive",
+   "levels": 10
+  },
+  "min_baseline": 0.5,
+  "batch_size": 4,
+  "seed": 42,
+  "output": "grid"
+ },
+ "config_root": ".."
+}

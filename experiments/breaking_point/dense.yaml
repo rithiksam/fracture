@@ -1,0 +1,26 @@
+# Ground truth for the search study: every severity on a grid of 40, on scans kept out of the headline result.
+name: Dense reference grid
+task:
+  type: segmentation
+  output: regions
+  regions:
+    Whole tumor: [1, 2, 3]
+    Tumor core: [2, 3]
+    Enhancing tumor: [3]
+profile: mri
+models:
+  - {id: U-Net, loader: "models.py:load", args: {architecture: unet, weights: weights/unet.pt}}
+  - {id: SegResNet, loader: "models.py:load", args: {architecture: segresnet, weights: weights/segresnet.pt}}
+  - {id: Swin-UNETR, loader: "models.py:load", args: {architecture: swinunetr, weights: weights/swinunetr.pt}}
+dataset:
+  loader: "data.py:Split"
+  args: {part: search, limit: 16}
+failure:
+  metric: dice_drop
+  threshold: 0.2
+artifacts: [motion, ghosting, spike, bias_field, resolution, noise, missing_modality, misregistration]
+search: {strategy: exhaustive, levels: 40}
+min_baseline: 0.5
+batch_size: 4
+seed: 42
+output: dense

@@ -1,0 +1,6 @@
+.git
+.venv
+web/node_modules
+experiments
+**/__pycache__
+**/results

@@ -1,0 +1,801 @@
+model,sample,artifact,status,breaking_point,intact_until,verified_at,persistence,strongest_severity,strongest_damage,recovered,evaluations,mode,region,where
+Plain U-Net,hippocampus_001,motion,held,,1.0,,,0.2,0.047201,False,5,,,
+Plain U-Net,hippocampus_006,motion,held,,1.0,,,1.0,0.066035,False,5,,,
+Plain U-Net,hippocampus_011,motion,held,,1.0,,,0.2,0.083026,False,5,,,
+Plain U-Net,hippocampus_044,motion,held,,1.0,,,0.2,0.080726,False,5,,,
+Plain U-Net,hippocampus_048,motion,broke,0.8,0.775,,0.333333,0.8,0.210516,True,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_053,motion,held,,1.0,,,0.9,0.165017,False,6,,,
+Plain U-Net,hippocampus_056,motion,held,,1.0,,,0.8,0.145575,False,5,,,
+Plain U-Net,hippocampus_060,motion,held,,1.0,,,0.6,0.094087,False,5,,,
+Plain U-Net,hippocampus_065,motion,held,,1.0,,,1.0,0.030937,False,5,,,
+Plain U-Net,hippocampus_070,motion,broke,0.475,0.45,,0.333333,1.0,0.554392,False,17,displaced,Posterior hippocampus,central
+Plain U-Net,hippocampus_074,motion,held,,1.0,,,0.8,0.061202,False,5,,,
+Plain U-Net,hippocampus_077,motion,held,,1.0,,,0.4,0.047197,False,5,,,
+Plain U-Net,hippocampus_109,motion,held,,1.0,,,0.4,0.09668,False,5,,,
+Plain U-Net,hippocampus_114,motion,broke,0.175,0.15,,0.333333,0.5,0.250529,True,21,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_127,motion,held,,1.0,,,1.0,0.089514,False,5,,,
+Plain U-Net,hippocampus_130,motion,held,,1.0,,,1.0,0.187721,False,5,,,
+Plain U-Net,hippocampus_133,motion,held,,1.0,,,0.7,0.192716,False,9,,,
+Plain U-Net,hippocampus_138,motion,held,,1.0,,,0.975,0.194976,False,9,,,
+Plain U-Net,hippocampus_148,motion,held,,1.0,,,0.2,0.109682,False,5,,,
+Plain U-Net,hippocampus_152,motion,held,,1.0,,,0.2,0.074274,False,5,,,
+Plain U-Net,hippocampus_154,motion,held,,1.0,,,0.6,0.105631,False,5,,,
+Plain U-Net,hippocampus_160,motion,held,,1.0,,,0.4,0.069368,False,5,,,
+Plain U-Net,hippocampus_180,motion,broke,0.25,0.225,,0.333333,1.0,0.336129,False,14,displaced,Posterior hippocampus,central
+Plain U-Net,hippocampus_181,motion,held,,1.0,,,0.8,0.093216,False,5,,,
+Plain U-Net,hippocampus_184,motion,held,,1.0,,,0.2,0.076238,False,5,,,
+Plain U-Net,hippocampus_188,motion,broke,0.325,0.3,,0.333333,0.6,0.526979,False,21,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_195,motion,broke,0.525,0.5,,0.333333,0.8,0.241881,True,24,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_197,motion,held,,1.0,,,0.8,0.091477,False,5,,,
+Plain U-Net,hippocampus_205,motion,broke,0.475,0.45,,0.333333,0.8,0.350237,False,15,displaced,Posterior hippocampus,central
+Plain U-Net,hippocampus_210,motion,held,,1.0,,,0.8,0.036716,False,5,,,
+Plain U-Net,hippocampus_212,motion,held,,1.0,,,1.0,0.039824,False,5,,,
+Plain U-Net,hippocampus_217,motion,held,,1.0,,,0.6,0.141433,False,5,,,
+Plain U-Net,hippocampus_242,motion,broke,0.225,0.2,,0.333333,0.8,0.33574,False,15,displaced,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_248,motion,held,,1.0,,,0.4,0.044665,False,5,,,
+Plain U-Net,hippocampus_253,motion,held,,1.0,,,0.4,0.050312,False,5,,,
+Plain U-Net,hippocampus_257,motion,held,,1.0,,,0.8,0.08239,False,5,,,
+Plain U-Net,hippocampus_261,motion,held,,1.0,,,0.8,0.076891,False,5,,,
+Plain U-Net,hippocampus_269,motion,held,,1.0,,,0.9,0.147795,False,7,,,
+Plain U-Net,hippocampus_274,motion,broke,0.625,0.6,,0.333333,0.625,0.205399,True,20,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_277,motion,held,,1.0,,,0.2,0.062587,False,5,,,
+Plain U-Net,hippocampus_286,motion,held,,1.0,,,0.2,0.064648,False,5,,,
+Plain U-Net,hippocampus_292,motion,broke,0.375,0.35,,0.333333,0.6,0.241737,True,18,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_294,motion,held,,1.0,,,0.4,0.120126,False,5,,,
+Plain U-Net,hippocampus_314,motion,held,,1.0,,,0.4,0.093893,False,5,,,
+Plain U-Net,hippocampus_340,motion,held,,1.0,,,0.6,0.041829,False,5,,,
+Plain U-Net,hippocampus_345,motion,broke,0.55,0.525,0.55,0.666667,0.8,0.262718,True,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_361,motion,held,,1.0,,,0.2,0.063813,False,5,,,
+Plain U-Net,hippocampus_366,motion,held,,1.0,,,0.8,0.036423,False,5,,,
+Plain U-Net,hippocampus_370,motion,broke,0.2,0.175,0.6,0.666667,0.4,0.470513,False,14,displaced,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_380,motion,held,,1.0,,,0.6,0.032331,False,5,,,
+Plain U-Net,hippocampus_001,ghosting,broke,0.8,0.775,0.8,1.0,1.0,0.633329,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_006,ghosting,broke,0.725,0.7,,0.333333,1.0,0.704132,False,17,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_011,ghosting,held,,1.0,,,1.0,0.099106,False,5,,,
+Plain U-Net,hippocampus_044,ghosting,held,,1.0,,,1.0,0.065091,False,5,,,
+Plain U-Net,hippocampus_048,ghosting,broke,0.6,0.575,0.6,0.666667,1.0,0.790076,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_053,ghosting,broke,0.475,0.45,,0.333333,1.0,0.913208,False,17,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_056,ghosting,broke,0.825,0.8,0.825,0.666667,1.0,0.592043,False,15,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_060,ghosting,broke,0.875,0.85,0.875,1.0,1.0,0.394423,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_065,ghosting,broke,0.525,0.5,,0.333333,1.0,0.874715,False,17,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_070,ghosting,broke,0.85,0.825,0.85,0.666667,1.0,0.302964,False,10,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_074,ghosting,broke,0.775,0.75,0.775,0.666667,1.0,0.591055,False,12,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_077,ghosting,broke,0.9,0.875,,0.333333,1.0,0.379488,False,13,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_109,ghosting,broke,0.875,0.85,0.875,0.666667,1.0,0.558675,False,16,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_114,ghosting,held,,1.0,,,1.0,0.141272,False,5,,,
+Plain U-Net,hippocampus_127,ghosting,broke,0.725,0.7,0.725,0.666667,1.0,0.678153,False,14,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_130,ghosting,broke,0.8,0.775,0.8,1.0,1.0,0.556866,False,11,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_133,ghosting,broke,0.85,0.825,0.85,1.0,1.0,0.541134,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_138,ghosting,held,,1.0,,,1.0,0.102222,False,5,,,
+Plain U-Net,hippocampus_148,ghosting,broke,0.75,0.725,0.75,0.666667,1.0,0.468644,False,10,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_152,ghosting,broke,0.625,0.6,0.625,0.666667,1.0,0.440046,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_154,ghosting,broke,0.95,0.925,0.95,0.666667,1.0,0.23742,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_160,ghosting,broke,0.975,0.95,0.975,0.666667,1.0,0.222895,False,10,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_180,ghosting,broke,0.575,0.55,0.575,0.666667,1.0,0.607845,False,10,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_181,ghosting,broke,1.0,0.975,1.0,0.666667,1.0,0.211081,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_184,ghosting,broke,0.875,0.85,0.875,1.0,1.0,0.291338,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_188,ghosting,broke,0.625,0.6,0.625,1.0,1.0,0.678675,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_195,ghosting,broke,0.625,0.6,0.625,0.666667,1.0,0.664542,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_197,ghosting,broke,0.85,0.825,0.85,0.666667,1.0,0.336555,False,11,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_205,ghosting,broke,0.75,0.725,0.75,0.666667,1.0,0.464198,False,10,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_210,ghosting,broke,0.775,0.75,0.775,0.666667,1.0,0.463565,False,10,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_212,ghosting,broke,0.65,0.625,,0.333333,1.0,0.861846,False,18,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_217,ghosting,broke,0.7,0.675,0.7,1.0,1.0,0.71294,False,15,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_242,ghosting,broke,0.975,0.95,0.975,0.666667,1.0,0.229389,False,10,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_248,ghosting,broke,0.7,0.675,0.7,0.666667,1.0,0.648023,False,11,fragmented,Posterior hippocampus,central
+Plain U-Net,hippocampus_253,ghosting,broke,0.6,0.575,0.8,1.0,1.0,0.833545,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_257,ghosting,held,,1.0,,,1.0,0.105192,False,5,,,
+Plain U-Net,hippocampus_261,ghosting,broke,0.8,0.775,0.8,1.0,1.0,0.313021,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_269,ghosting,broke,0.625,0.6,0.625,0.666667,1.0,0.72142,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_274,ghosting,broke,0.75,0.725,0.75,0.666667,1.0,0.832608,False,14,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_277,ghosting,broke,0.5,0.475,0.8,1.0,1.0,0.751404,False,15,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_286,ghosting,held,,1.0,,,1.0,0.178854,False,5,,,
+Plain U-Net,hippocampus_292,ghosting,broke,0.6,0.575,0.6,0.666667,1.0,0.845914,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_294,ghosting,held,,1.0,,,1.0,0.117725,False,5,,,
+Plain U-Net,hippocampus_314,ghosting,held,,1.0,,,1.0,0.097372,False,5,,,
+Plain U-Net,hippocampus_340,ghosting,broke,0.95,0.925,0.95,0.666667,1.0,0.265934,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_345,ghosting,broke,0.65,0.625,0.65,0.666667,1.0,0.693401,False,14,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_361,ghosting,broke,0.675,0.65,,0.333333,1.0,0.430488,False,14,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_366,ghosting,broke,0.925,0.9,0.925,1.0,1.0,0.296995,False,12,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_370,ghosting,broke,0.725,0.7,0.75,0.666667,1.0,0.566943,False,14,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_380,ghosting,broke,1.0,0.975,1.0,1.0,1.0,0.21829,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_001,spike,broke,0.225,0.2,0.3,1.0,0.6,0.883003,False,18,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_006,spike,broke,0.425,0.4,0.425,1.0,1.0,0.767269,False,12,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_011,spike,broke,0.275,0.25,0.3,0.666667,1.0,0.897282,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_044,spike,broke,0.4,0.375,0.4,1.0,1.0,0.84797,False,10,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_048,spike,broke,0.225,0.2,0.225,0.666667,1.0,0.893428,False,12,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_053,spike,broke,0.3,0.275,0.3,0.666667,1.0,0.897391,False,11,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_056,spike,broke,0.3,0.275,0.4,1.0,1.0,0.887702,False,13,fragmented,Posterior hippocampus,central
+Plain U-Net,hippocampus_060,spike,broke,0.325,0.3,0.325,1.0,1.0,0.902032,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_065,spike,broke,0.3,0.275,0.3,1.0,1.0,0.909231,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_070,spike,broke,0.275,0.25,0.275,1.0,1.0,0.821712,False,13,fragmented,Posterior hippocampus,central
+Plain U-Net,hippocampus_074,spike,broke,0.45,0.425,0.45,1.0,1.0,0.905177,False,12,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_077,spike,broke,0.375,0.35,0.375,1.0,1.0,0.855803,False,10,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_109,spike,broke,0.3,0.275,0.3,1.0,1.0,0.826223,False,11,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_114,spike,broke,0.3,0.275,0.3,1.0,1.0,0.754129,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_127,spike,broke,0.25,0.225,0.25,1.0,1.0,0.887255,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_130,spike,broke,0.325,0.3,0.325,1.0,1.0,0.892209,False,14,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_133,spike,broke,0.175,0.15,0.4,1.0,0.6,0.904801,False,14,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_138,spike,broke,0.4,0.375,0.4,1.0,1.0,0.903583,False,10,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_148,spike,broke,0.325,0.3,0.325,1.0,1.0,0.883083,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_152,spike,broke,0.225,0.2,0.225,1.0,1.0,0.897441,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_154,spike,broke,0.35,0.325,0.35,0.666667,1.0,0.931347,False,12,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_160,spike,broke,0.225,0.2,0.25,0.666667,1.0,0.867411,False,14,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_180,spike,broke,0.375,0.35,0.375,1.0,1.0,0.83233,False,10,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_181,spike,broke,0.35,0.325,0.35,1.0,1.0,0.878392,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_184,spike,broke,0.3,0.275,0.3,0.666667,1.0,0.921239,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_188,spike,broke,0.225,0.2,0.225,0.666667,0.8,0.874254,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_195,spike,broke,0.275,0.25,0.275,1.0,1.0,0.739973,False,10,fragmented,Posterior hippocampus,central
+Plain U-Net,hippocampus_197,spike,broke,0.275,0.25,0.4,1.0,1.0,0.918215,False,15,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_205,spike,broke,0.275,0.25,0.4,1.0,1.0,0.808446,False,15,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_210,spike,broke,0.275,0.25,0.275,0.666667,1.0,0.87894,False,12,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_212,spike,broke,0.325,0.3,0.325,0.666667,1.0,0.861021,False,12,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_217,spike,broke,0.225,0.2,,0.333333,0.8,0.859043,False,17,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_242,spike,broke,0.25,0.225,0.3,1.0,1.0,0.884031,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_248,spike,broke,0.4,0.375,0.4,1.0,1.0,0.740346,False,10,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_253,spike,broke,0.275,0.25,0.275,1.0,1.0,0.79625,False,11,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_257,spike,broke,0.35,0.325,0.35,0.666667,0.8,0.805666,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_261,spike,broke,0.25,0.225,0.25,1.0,1.0,0.72753,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_269,spike,broke,0.175,0.15,0.2,0.666667,0.6,0.865397,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_274,spike,broke,0.375,0.35,0.375,1.0,1.0,0.774446,False,10,fragmented,Posterior hippocampus,central
+Plain U-Net,hippocampus_277,spike,broke,0.3,0.275,0.3,1.0,1.0,0.857635,False,11,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_286,spike,broke,0.175,0.15,0.4,1.0,1.0,0.870428,False,16,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_292,spike,broke,0.225,0.2,0.225,0.666667,1.0,0.791564,False,14,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_294,spike,broke,0.325,0.3,0.4,0.666667,1.0,0.873024,False,17,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_314,spike,broke,0.275,0.25,0.4,1.0,0.8,0.846348,False,16,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_340,spike,broke,0.425,0.4,0.425,0.666667,1.0,0.853505,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_345,spike,broke,0.225,0.2,0.3,0.666667,0.8,0.870451,False,17,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_361,spike,broke,0.35,0.325,0.35,0.666667,1.0,0.781689,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_366,spike,broke,0.275,0.25,0.275,0.666667,1.0,0.889401,False,11,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_370,spike,broke,0.4,0.375,0.4,1.0,1.0,0.839426,False,10,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_380,spike,broke,0.3,0.275,0.3,0.666667,1.0,0.892119,False,12,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_001,bias_field,held,,1.0,,,1.0,0.048629,False,5,,,
+Plain U-Net,hippocampus_006,bias_field,held,,1.0,,,1.0,0.079256,False,5,,,
+Plain U-Net,hippocampus_011,bias_field,held,,1.0,,,1.0,0.038777,False,5,,,
+Plain U-Net,hippocampus_044,bias_field,held,,1.0,,,1.0,0.035942,False,5,,,
+Plain U-Net,hippocampus_048,bias_field,held,,1.0,,,1.0,0.00555,False,5,,,
+Plain U-Net,hippocampus_053,bias_field,held,,1.0,,,1.0,0.034031,False,5,,,
+Plain U-Net,hippocampus_056,bias_field,held,,1.0,,,1.0,0.043531,False,5,,,
+Plain U-Net,hippocampus_060,bias_field,held,,1.0,,,1.0,0.022837,False,5,,,
+Plain U-Net,hippocampus_065,bias_field,held,,1.0,,,1.0,0.021716,False,5,,,
+Plain U-Net,hippocampus_070,bias_field,held,,1.0,,,1.0,0.020166,False,5,,,
+Plain U-Net,hippocampus_074,bias_field,held,,1.0,,,1.0,0.018418,False,5,,,
+Plain U-Net,hippocampus_077,bias_field,held,,1.0,,,1.0,0.004664,False,5,,,
+Plain U-Net,hippocampus_109,bias_field,held,,1.0,,,0.4,0.000899,False,5,,,
+Plain U-Net,hippocampus_114,bias_field,held,,1.0,,,1.0,0.106033,False,5,,,
+Plain U-Net,hippocampus_127,bias_field,held,,1.0,,,1.0,0.041053,False,5,,,
+Plain U-Net,hippocampus_130,bias_field,held,,1.0,,,1.0,0.022782,False,5,,,
+Plain U-Net,hippocampus_133,bias_field,held,,1.0,,,1.0,0.014271,False,5,,,
+Plain U-Net,hippocampus_138,bias_field,held,,1.0,,,1.0,0.043211,False,5,,,
+Plain U-Net,hippocampus_148,bias_field,held,,1.0,,,1.0,0.090616,False,5,,,
+Plain U-Net,hippocampus_152,bias_field,held,,1.0,,,1.0,0.034257,False,5,,,
+Plain U-Net,hippocampus_154,bias_field,held,,1.0,,,1.0,0.032235,False,5,,,
+Plain U-Net,hippocampus_160,bias_field,held,,1.0,,,1.0,0.07471,False,5,,,
+Plain U-Net,hippocampus_180,bias_field,held,,1.0,,,1.0,0.009323,False,5,,,
+Plain U-Net,hippocampus_181,bias_field,held,,1.0,,,1.0,0.036258,False,5,,,
+Plain U-Net,hippocampus_184,bias_field,held,,1.0,,,1.0,0.017555,False,5,,,
+Plain U-Net,hippocampus_188,bias_field,held,,1.0,,,0.4,0.001168,False,5,,,
+Plain U-Net,hippocampus_195,bias_field,held,,1.0,,,1.0,0.130405,False,5,,,
+Plain U-Net,hippocampus_197,bias_field,held,,1.0,,,1.0,0.04812,False,5,,,
+Plain U-Net,hippocampus_205,bias_field,held,,1.0,,,1.0,0.057119,False,5,,,
+Plain U-Net,hippocampus_210,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Plain U-Net,hippocampus_212,bias_field,held,,1.0,,,1.0,0.039434,False,5,,,
+Plain U-Net,hippocampus_217,bias_field,held,,1.0,,,1.0,0.103742,False,5,,,
+Plain U-Net,hippocampus_242,bias_field,held,,1.0,,,1.0,0.107899,False,5,,,
+Plain U-Net,hippocampus_248,bias_field,held,,1.0,,,1.0,0.066146,False,5,,,
+Plain U-Net,hippocampus_253,bias_field,held,,1.0,,,1.0,0.068978,False,5,,,
+Plain U-Net,hippocampus_257,bias_field,held,,1.0,,,1.0,0.016013,False,5,,,
+Plain U-Net,hippocampus_261,bias_field,held,,1.0,,,1.0,0.111301,False,5,,,
+Plain U-Net,hippocampus_269,bias_field,held,,1.0,,,1.0,0.064336,False,5,,,
+Plain U-Net,hippocampus_274,bias_field,held,,1.0,,,1.0,0.034725,False,5,,,
+Plain U-Net,hippocampus_277,bias_field,held,,1.0,,,1.0,0.027352,False,5,,,
+Plain U-Net,hippocampus_286,bias_field,held,,1.0,,,1.0,0.046986,False,5,,,
+Plain U-Net,hippocampus_292,bias_field,held,,1.0,,,1.0,0.090991,False,5,,,
+Plain U-Net,hippocampus_294,bias_field,held,,1.0,,,1.0,0.064508,False,5,,,
+Plain U-Net,hippocampus_314,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Plain U-Net,hippocampus_340,bias_field,held,,1.0,,,1.0,0.018627,False,5,,,
+Plain U-Net,hippocampus_345,bias_field,held,,1.0,,,1.0,0.042993,False,5,,,
+Plain U-Net,hippocampus_361,bias_field,held,,1.0,,,1.0,0.014617,False,5,,,
+Plain U-Net,hippocampus_366,bias_field,held,,1.0,,,1.0,0.063711,False,5,,,
+Plain U-Net,hippocampus_370,bias_field,held,,1.0,,,1.0,0.014651,False,5,,,
+Plain U-Net,hippocampus_380,bias_field,held,,1.0,,,1.0,0.043449,False,5,,,
+Plain U-Net,hippocampus_001,resolution,broke,0.775,0.75,0.775,1.0,1.0,0.420601,False,26,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_006,resolution,broke,0.65,0.625,0.65,0.666667,1.0,0.439019,False,26,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_011,resolution,broke,0.95,0.925,0.95,1.0,0.95,0.356461,False,26,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_044,resolution,broke,0.425,0.4,,0.333333,0.8,0.79105,False,21,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_048,resolution,broke,0.375,0.35,0.375,0.666667,1.0,0.892761,False,16,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_053,resolution,broke,0.775,0.75,0.775,1.0,1.0,0.43785,False,19,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_056,resolution,broke,0.625,0.6,0.625,1.0,0.8,0.419506,False,22,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_060,resolution,broke,0.35,0.325,0.6,1.0,0.6,0.799188,False,16,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_065,resolution,broke,0.475,0.45,0.475,0.666667,1.0,0.742564,False,18,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_070,resolution,broke,0.5,0.475,0.8,1.0,1.0,0.824502,False,17,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_074,resolution,broke,0.425,0.4,0.425,0.666667,0.8,0.751199,False,14,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_077,resolution,broke,0.65,0.625,0.65,1.0,1.0,0.498761,False,24,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_109,resolution,broke,0.475,0.45,,0.333333,1.0,0.664811,False,24,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_114,resolution,broke,0.425,0.4,0.45,1.0,1.0,0.634107,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_127,resolution,held,,1.0,,,0.9,0.197076,False,9,,,
+Plain U-Net,hippocampus_130,resolution,broke,0.65,0.625,0.65,1.0,1.0,0.421102,False,22,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_133,resolution,broke,0.55,0.525,0.8,1.0,0.8,0.748946,False,23,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_138,resolution,broke,0.6,0.575,0.6,1.0,0.8,0.37581,False,22,displaced,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_148,resolution,broke,0.9,0.875,0.9,1.0,0.9,0.318732,False,26,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_152,resolution,broke,0.475,0.45,0.475,0.666667,1.0,0.597565,False,22,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_154,resolution,broke,0.475,0.45,,0.333333,0.8,0.693398,False,18,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_160,resolution,broke,0.525,0.5,0.525,0.666667,0.8,0.27885,False,15,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_180,resolution,broke,0.7,0.675,0.7,1.0,1.0,0.383825,False,19,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_181,resolution,broke,0.8,0.775,0.8,1.0,0.8,0.266591,False,23,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_184,resolution,broke,0.95,0.925,0.95,1.0,0.95,0.430422,False,26,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_188,resolution,broke,0.7,0.675,0.7,0.666667,1.0,0.491323,False,26,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_195,resolution,broke,1.0,0.975,1.0,1.0,1.0,0.266072,False,26,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_197,resolution,broke,0.4,0.375,0.4,0.666667,0.8,0.89208,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_205,resolution,broke,0.5,0.475,,0.333333,0.8,0.488991,False,22,displaced,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_210,resolution,broke,0.65,0.625,0.65,1.0,1.0,0.389291,False,22,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_212,resolution,broke,0.65,0.625,0.65,1.0,1.0,0.408307,False,22,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_217,resolution,broke,0.725,0.7,0.725,0.666667,1.0,0.529443,False,19,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_242,resolution,broke,0.975,0.95,0.975,1.0,0.975,0.333438,False,26,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_248,resolution,broke,0.6,0.575,0.6,1.0,1.0,0.536445,False,14,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_253,resolution,broke,0.675,0.65,0.675,1.0,1.0,0.468898,False,23,displaced,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_257,resolution,broke,0.65,0.625,,0.333333,0.65,0.539545,False,30,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_261,resolution,broke,0.75,0.725,0.75,1.0,1.0,0.503487,False,26,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_269,resolution,broke,0.325,0.3,,0.333333,0.8,0.750203,False,18,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_274,resolution,broke,0.85,0.825,0.85,1.0,0.85,0.321017,False,26,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_277,resolution,broke,0.625,0.6,0.625,0.666667,0.8,0.502608,False,24,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_286,resolution,broke,0.6,0.575,0.6,1.0,1.0,0.674477,False,19,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_292,resolution,broke,0.325,0.3,0.325,0.666667,0.8,0.670891,False,17,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_294,resolution,broke,0.575,0.55,0.575,0.666667,1.0,0.607082,False,20,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_314,resolution,broke,0.9,0.875,0.9,1.0,0.9,0.394459,False,26,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_340,resolution,broke,0.875,0.85,0.875,1.0,0.875,0.383452,False,26,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_345,resolution,broke,0.6,0.575,0.6,1.0,0.8,0.473887,False,20,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_361,resolution,broke,0.775,0.75,0.775,1.0,1.0,0.331569,False,18,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_366,resolution,broke,0.45,0.425,,0.333333,1.0,0.555915,False,18,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_370,resolution,broke,0.425,0.4,,0.333333,1.0,0.701732,False,20,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_380,resolution,broke,0.55,0.525,0.55,0.666667,0.8,0.726922,False,16,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_001,noise,broke,0.475,0.45,0.475,0.666667,1.0,0.77886,False,12,displaced,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_006,noise,broke,0.5,0.475,0.5,0.666667,1.0,0.838152,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_011,noise,broke,0.5,0.475,0.6,1.0,1.0,0.869175,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_044,noise,broke,0.55,0.525,0.55,0.666667,1.0,0.823382,False,12,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_048,noise,broke,0.5,0.475,0.5,1.0,1.0,0.878062,False,14,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_053,noise,broke,0.55,0.525,0.55,0.666667,1.0,0.77,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_056,noise,broke,0.45,0.425,0.5,1.0,1.0,0.90019,False,15,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_060,noise,broke,0.45,0.425,0.45,1.0,1.0,0.901576,False,14,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_065,noise,broke,0.45,0.425,0.5,1.0,1.0,0.794212,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_070,noise,broke,0.4,0.375,0.4,0.666667,1.0,0.685675,False,10,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_074,noise,broke,0.575,0.55,0.8,1.0,1.0,0.845059,False,16,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_077,noise,broke,0.5,0.475,0.5,1.0,1.0,0.758467,False,11,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_109,noise,broke,0.625,0.6,0.625,1.0,1.0,0.67823,False,14,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_114,noise,broke,0.325,0.3,0.35,0.666667,1.0,0.789955,False,12,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_127,noise,broke,0.375,0.35,0.375,0.666667,1.0,0.846465,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_130,noise,broke,0.525,0.5,0.55,1.0,1.0,0.753415,False,15,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_133,noise,broke,0.525,0.5,0.525,1.0,1.0,0.756846,False,13,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_138,noise,broke,0.5,0.475,0.5,0.666667,1.0,0.783467,False,10,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_148,noise,broke,0.5,0.475,0.5,0.666667,1.0,0.862202,False,11,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_152,noise,broke,0.525,0.5,0.525,0.666667,1.0,0.803958,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_154,noise,broke,0.55,0.525,0.55,1.0,1.0,0.92675,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_160,noise,broke,0.475,0.45,0.475,1.0,1.0,0.837735,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_180,noise,broke,0.5,0.475,0.5,1.0,1.0,0.750436,False,11,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_181,noise,broke,0.55,0.525,0.55,1.0,1.0,0.861156,False,12,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_184,noise,broke,0.525,0.5,0.525,0.666667,1.0,0.724717,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_188,noise,broke,0.475,0.45,0.6,1.0,1.0,0.849595,False,18,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_195,noise,broke,0.475,0.45,0.5,1.0,1.0,0.800152,False,14,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_197,noise,broke,0.5,0.475,0.5,0.666667,1.0,0.83399,False,11,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_205,noise,broke,0.425,0.4,0.5,1.0,1.0,0.744471,False,16,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_210,noise,broke,0.575,0.55,0.575,1.0,1.0,0.807811,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_212,noise,broke,0.45,0.425,0.5,1.0,1.0,0.870409,False,13,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_217,noise,broke,0.4,0.375,0.4,0.666667,1.0,0.850243,False,11,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_242,noise,broke,0.425,0.4,0.425,0.666667,1.0,0.870547,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_248,noise,broke,0.675,0.65,0.675,0.666667,1.0,0.558465,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_253,noise,broke,0.4,0.375,0.4,1.0,1.0,0.818131,False,11,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_257,noise,broke,0.55,0.525,0.55,0.666667,1.0,0.692871,False,12,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_261,noise,broke,0.425,0.4,0.425,1.0,1.0,0.60732,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_269,noise,broke,0.55,0.525,0.55,1.0,1.0,0.776143,False,12,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_274,noise,broke,0.625,0.6,0.7,0.666667,1.0,0.609519,False,18,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_277,noise,broke,0.45,0.425,0.45,0.666667,1.0,0.85525,False,12,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_286,noise,broke,0.55,0.525,0.6,1.0,1.0,0.733133,False,13,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_292,noise,broke,0.5,0.475,0.5,1.0,1.0,0.839627,False,12,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_294,noise,broke,0.5,0.475,0.6,1.0,1.0,0.771196,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_314,noise,broke,0.5,0.475,0.5,0.666667,1.0,0.791652,False,12,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_340,noise,broke,0.525,0.5,0.55,1.0,1.0,0.830497,False,14,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_345,noise,broke,0.425,0.4,0.5,0.666667,1.0,0.836682,False,17,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_361,noise,broke,0.45,0.425,0.5,1.0,1.0,0.797819,False,15,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_366,noise,broke,0.55,0.525,0.55,0.666667,1.0,0.770933,False,11,fragmented,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_370,noise,broke,0.575,0.55,0.6,0.666667,1.0,0.66233,False,12,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_380,noise,broke,0.5,0.475,0.5,1.0,1.0,0.77894,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_001,rotation,broke,0.775,0.75,0.775,1.0,1.0,0.265598,False,13,fragmented,Posterior hippocampus,central
+Plain U-Net,hippocampus_006,rotation,broke,0.75,0.725,0.75,1.0,1.0,0.597263,False,11,shrunk,Anterior hippocampus,inferior
+Plain U-Net,hippocampus_011,rotation,broke,0.625,0.6,0.625,0.666667,1.0,0.649408,False,14,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_044,rotation,broke,0.875,0.85,0.875,1.0,1.0,0.499864,False,16,shrunk,Posterior hippocampus,left
+Plain U-Net,hippocampus_048,rotation,broke,0.475,0.45,,0.333333,1.0,0.840331,False,18,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_053,rotation,broke,0.525,0.5,0.525,0.666667,1.0,0.860436,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_056,rotation,broke,0.775,0.75,0.775,1.0,1.0,0.519155,False,13,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_060,rotation,broke,0.525,0.5,0.55,0.666667,1.0,0.848783,False,14,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_065,rotation,broke,0.5,0.475,0.6,0.666667,1.0,0.564044,False,12,displaced,Anterior hippocampus,right anterior
+Plain U-Net,hippocampus_070,rotation,broke,0.675,0.65,0.675,0.666667,1.0,0.547796,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_074,rotation,broke,0.55,0.525,0.55,0.666667,1.0,0.83572,False,13,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_077,rotation,broke,0.7,0.675,0.7,0.666667,1.0,0.542866,False,10,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_109,rotation,held,,1.0,,,1.0,0.150259,False,5,,,
+Plain U-Net,hippocampus_114,rotation,broke,0.675,0.65,0.675,0.666667,1.0,0.532397,False,14,shrunk,Anterior hippocampus,inferior
+Plain U-Net,hippocampus_127,rotation,broke,0.425,0.4,0.425,0.666667,1.0,0.829324,False,16,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_130,rotation,broke,0.525,0.5,,0.333333,1.0,0.716209,False,19,shrunk,Anterior hippocampus,left
+Plain U-Net,hippocampus_133,rotation,broke,0.8,0.775,0.8,0.666667,1.0,0.281561,False,10,displaced,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_138,rotation,broke,0.675,0.65,0.675,1.0,1.0,0.710721,False,12,displaced,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_148,rotation,broke,0.75,0.725,0.75,1.0,1.0,0.549678,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_152,rotation,broke,0.5,0.475,0.5,1.0,1.0,0.525059,False,10,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_154,rotation,broke,0.9,0.875,0.9,1.0,1.0,0.285694,False,10,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_160,rotation,broke,0.525,0.5,0.525,0.666667,1.0,0.558527,False,13,displaced,Posterior hippocampus,central
+Plain U-Net,hippocampus_180,rotation,broke,0.675,0.65,0.675,1.0,1.0,0.752594,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_181,rotation,broke,0.475,0.45,0.6,0.666667,0.8,0.613575,False,17,displaced,Posterior hippocampus,central
+Plain U-Net,hippocampus_184,rotation,broke,0.6,0.575,0.8,1.0,1.0,0.797127,False,13,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_188,rotation,broke,0.65,0.625,0.65,1.0,1.0,0.579819,False,11,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_195,rotation,broke,0.6,0.575,0.6,0.666667,1.0,0.580281,False,10,shrunk,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_197,rotation,broke,0.625,0.6,0.625,1.0,1.0,0.661546,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_205,rotation,broke,0.725,0.7,0.725,0.666667,1.0,0.480972,False,13,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_210,rotation,broke,0.675,0.65,0.675,1.0,1.0,0.655574,False,14,shrunk,Anterior hippocampus,inferior
+Plain U-Net,hippocampus_212,rotation,broke,0.925,0.9,0.925,1.0,1.0,0.373332,False,16,hallucinated,Anterior hippocampus,posterior
+Plain U-Net,hippocampus_217,rotation,broke,0.35,0.325,0.6,1.0,1.0,0.724137,False,16,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_242,rotation,broke,0.65,0.625,0.65,1.0,1.0,0.503248,False,12,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_248,rotation,broke,0.8,0.775,0.8,0.666667,1.0,0.41025,False,12,shrunk,Anterior hippocampus,inferior
+Plain U-Net,hippocampus_253,rotation,broke,0.475,0.45,0.475,0.666667,1.0,0.675374,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_257,rotation,held,,1.0,,,1.0,0.132801,False,5,,,
+Plain U-Net,hippocampus_261,rotation,broke,0.65,0.625,0.65,0.666667,1.0,0.551675,False,12,fragmented,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_269,rotation,broke,0.675,0.65,0.675,1.0,1.0,0.503088,False,12,shrunk,Anterior hippocampus,inferior
+Plain U-Net,hippocampus_274,rotation,broke,0.45,0.425,0.45,1.0,1.0,0.816047,False,13,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_277,rotation,broke,0.75,0.725,0.75,0.666667,1.0,0.613779,False,12,shrunk,Anterior hippocampus,right anterior
+Plain U-Net,hippocampus_286,rotation,broke,0.45,0.425,0.45,0.666667,1.0,0.825968,False,15,shrunk,Anterior hippocampus,central
+Plain U-Net,hippocampus_292,rotation,broke,0.5,0.475,0.5,0.666667,1.0,0.615746,False,11,displaced,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_294,rotation,broke,0.625,0.6,0.625,0.666667,1.0,0.805435,False,16,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_314,rotation,broke,0.575,0.55,0.575,0.666667,1.0,0.590952,False,11,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_340,rotation,broke,0.75,0.725,0.75,0.666667,1.0,0.570446,False,10,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_345,rotation,broke,0.425,0.4,0.5,0.666667,1.0,0.812755,False,17,shrunk,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_361,rotation,broke,0.725,0.7,0.725,0.666667,1.0,0.539054,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_366,rotation,broke,0.825,0.8,0.825,1.0,1.0,0.519012,False,15,shrunk,Posterior hippocampus,central
+Plain U-Net,hippocampus_370,rotation,broke,0.6,0.575,0.6,0.666667,1.0,0.718822,False,10,shrunk,Anterior hippocampus,inferior
+Plain U-Net,hippocampus_380,rotation,broke,1.0,0.975,1.0,1.0,1.0,0.220801,False,14,shrunk,Anterior hippocampus,right inferior
+Plain U-Net,hippocampus_001,contrast,held,,1.0,,,1.0,0.01002,False,5,,,
+Plain U-Net,hippocampus_006,contrast,held,,1.0,,,1.0,0.023282,False,5,,,
+Plain U-Net,hippocampus_011,contrast,held,,1.0,,,1.0,0.040013,False,5,,,
+Plain U-Net,hippocampus_044,contrast,held,,1.0,,,1.0,0.001941,False,5,,,
+Plain U-Net,hippocampus_048,contrast,broke,0.9,0.875,,0.333333,1.0,0.52272,False,20,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_053,contrast,broke,0.725,0.7,0.725,1.0,1.0,0.894044,False,16,hallucinated,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_056,contrast,broke,0.5,0.475,0.5,1.0,0.8,0.899273,False,14,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_060,contrast,held,,1.0,,,1.0,0.02044,False,5,,,
+Plain U-Net,hippocampus_065,contrast,held,,1.0,,,1.0,0.121867,False,5,,,
+Plain U-Net,hippocampus_070,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Plain U-Net,hippocampus_074,contrast,held,,1.0,,,1.0,0.008995,False,5,,,
+Plain U-Net,hippocampus_077,contrast,held,,1.0,,,1.0,0.0297,False,5,,,
+Plain U-Net,hippocampus_109,contrast,held,,1.0,,,1.0,0.045867,False,5,,,
+Plain U-Net,hippocampus_114,contrast,held,,1.0,,,1.0,0.055791,False,5,,,
+Plain U-Net,hippocampus_127,contrast,held,,1.0,,,1.0,0.010646,False,5,,,
+Plain U-Net,hippocampus_130,contrast,held,,1.0,,,1.0,0.002756,False,5,,,
+Plain U-Net,hippocampus_133,contrast,broke,0.975,0.95,0.975,0.666667,1.0,0.282772,False,12,fragmented,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_138,contrast,broke,0.9,0.875,,0.333333,1.0,0.370549,False,13,displaced,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_148,contrast,broke,0.875,0.85,0.875,0.666667,1.0,0.278162,False,10,displaced,Posterior hippocampus,posterior
+Plain U-Net,hippocampus_152,contrast,held,,1.0,,,1.0,0.027178,False,5,,,
+Plain U-Net,hippocampus_154,contrast,broke,0.85,0.825,,0.333333,1.0,0.393563,False,15,fragmented,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_160,contrast,broke,0.7,0.675,0.7,0.666667,1.0,0.845564,False,17,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_180,contrast,broke,0.925,0.9,0.925,0.666667,1.0,0.265887,False,10,hallucinated,Anterior hippocampus,central
+Plain U-Net,hippocampus_181,contrast,held,,1.0,,,1.0,0.02014,False,5,,,
+Plain U-Net,hippocampus_184,contrast,held,,1.0,,,1.0,0.017935,False,5,,,
+Plain U-Net,hippocampus_188,contrast,held,,1.0,,,1.0,0.002222,False,5,,,
+Plain U-Net,hippocampus_195,contrast,held,,1.0,,,1.0,0.062561,False,5,,,
+Plain U-Net,hippocampus_197,contrast,held,,1.0,,,1.0,0.032884,False,5,,,
+Plain U-Net,hippocampus_205,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Plain U-Net,hippocampus_210,contrast,held,,1.0,,,1.0,0.020078,False,5,,,
+Plain U-Net,hippocampus_212,contrast,broke,0.65,0.625,,0.333333,1.0,0.846719,False,19,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_217,contrast,held,,1.0,,,0.8,0.120268,False,5,,,
+Plain U-Net,hippocampus_242,contrast,broke,0.925,0.9,0.925,0.666667,1.0,0.262286,False,12,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_248,contrast,held,,1.0,,,1.0,0.179543,False,5,,,
+Plain U-Net,hippocampus_253,contrast,broke,0.875,0.85,0.875,0.666667,1.0,0.76939,False,24,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_257,contrast,held,,1.0,,,1.0,0.057373,False,5,,,
+Plain U-Net,hippocampus_261,contrast,held,,1.0,,,1.0,0.160136,False,5,,,
+Plain U-Net,hippocampus_269,contrast,held,,1.0,,,1.0,0.021242,False,5,,,
+Plain U-Net,hippocampus_274,contrast,broke,0.6,0.575,0.6,1.0,0.8,0.854473,False,13,fragmented,Anterior hippocampus,anterior inferior
+Plain U-Net,hippocampus_277,contrast,held,,1.0,,,1.0,0.032978,False,5,,,
+Plain U-Net,hippocampus_286,contrast,broke,1.0,0.975,1.0,0.666667,1.0,0.205263,False,11,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_292,contrast,broke,0.775,0.75,0.775,1.0,1.0,0.781542,False,13,shrunk,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_294,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Plain U-Net,hippocampus_314,contrast,held,,1.0,,,0.4,0.00041,False,5,,,
+Plain U-Net,hippocampus_340,contrast,held,,1.0,,,1.0,0.149224,False,5,,,
+Plain U-Net,hippocampus_345,contrast,broke,0.975,0.95,0.975,1.0,1.0,0.257844,False,12,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_361,contrast,broke,0.625,0.6,0.625,0.666667,0.8,0.775133,False,16,hallucinated,Anterior hippocampus,right anterior
+Plain U-Net,hippocampus_366,contrast,broke,0.775,0.75,0.775,0.666667,1.0,0.84029,False,15,fragmented,Anterior hippocampus,anterior
+Plain U-Net,hippocampus_370,contrast,held,,1.0,,,1.0,0.007121,False,5,,,
+Plain U-Net,hippocampus_380,contrast,broke,0.825,0.8,0.825,0.666667,1.0,0.701497,False,24,fragmented,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_001,motion,held,,1.0,,,0.2,0.075918,False,5,,,
+Hardened U-Net,hippocampus_006,motion,held,,1.0,,,0.4,0.019621,False,5,,,
+Hardened U-Net,hippocampus_011,motion,held,,1.0,,,0.2,0.041798,False,5,,,
+Hardened U-Net,hippocampus_044,motion,held,,1.0,,,0.4,0.052748,False,5,,,
+Hardened U-Net,hippocampus_048,motion,held,,1.0,,,0.8,0.104758,False,5,,,
+Hardened U-Net,hippocampus_053,motion,held,,1.0,,,0.2,0.077461,False,5,,,
+Hardened U-Net,hippocampus_056,motion,held,,1.0,,,0.6,0.045202,False,5,,,
+Hardened U-Net,hippocampus_060,motion,held,,1.0,,,0.4,0.061109,False,5,,,
+Hardened U-Net,hippocampus_065,motion,held,,1.0,,,0.8,0.023732,False,5,,,
+Hardened U-Net,hippocampus_070,motion,held,,1.0,,,1.0,0.137665,False,5,,,
+Hardened U-Net,hippocampus_074,motion,held,,1.0,,,0.8,0.031652,False,5,,,
+Hardened U-Net,hippocampus_077,motion,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_109,motion,held,,1.0,,,0.2,0.076335,False,5,,,
+Hardened U-Net,hippocampus_114,motion,held,,1.0,,,0.4,0.022652,False,5,,,
+Hardened U-Net,hippocampus_127,motion,held,,1.0,,,1.0,0.034317,False,5,,,
+Hardened U-Net,hippocampus_130,motion,held,,1.0,,,0.6,0.087222,False,5,,,
+Hardened U-Net,hippocampus_133,motion,held,,1.0,,,0.8,0.101403,False,5,,,
+Hardened U-Net,hippocampus_138,motion,held,,1.0,,,0.2,0.102747,False,5,,,
+Hardened U-Net,hippocampus_148,motion,held,,1.0,,,0.2,0.083373,False,5,,,
+Hardened U-Net,hippocampus_152,motion,held,,1.0,,,0.2,0.027273,False,5,,,
+Hardened U-Net,hippocampus_154,motion,held,,1.0,,,0.4,0.055208,False,5,,,
+Hardened U-Net,hippocampus_160,motion,held,,1.0,,,1.0,0.026995,False,5,,,
+Hardened U-Net,hippocampus_180,motion,held,,1.0,,,0.9,0.155118,False,9,,,
+Hardened U-Net,hippocampus_181,motion,held,,1.0,,,1.0,0.036604,False,5,,,
+Hardened U-Net,hippocampus_184,motion,held,,1.0,,,0.2,0.06576,False,5,,,
+Hardened U-Net,hippocampus_188,motion,held,,1.0,,,0.4,0.155386,False,5,,,
+Hardened U-Net,hippocampus_195,motion,held,,1.0,,,0.2,0.08741,False,5,,,
+Hardened U-Net,hippocampus_197,motion,held,,1.0,,,0.8,0.067116,False,5,,,
+Hardened U-Net,hippocampus_205,motion,held,,1.0,,,0.6,0.121584,False,5,,,
+Hardened U-Net,hippocampus_210,motion,held,,1.0,,,0.6,0.043196,False,5,,,
+Hardened U-Net,hippocampus_212,motion,held,,1.0,,,0.4,0.062445,False,5,,,
+Hardened U-Net,hippocampus_217,motion,held,,1.0,,,0.2,0.086254,False,5,,,
+Hardened U-Net,hippocampus_242,motion,broke,0.225,0.2,,0.333333,0.3,0.246415,True,16,displaced,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_248,motion,held,,1.0,,,1.0,0.019989,False,5,,,
+Hardened U-Net,hippocampus_253,motion,held,,1.0,,,0.2,0.007624,False,5,,,
+Hardened U-Net,hippocampus_257,motion,held,,1.0,,,0.6,0.064933,False,5,,,
+Hardened U-Net,hippocampus_261,motion,held,,1.0,,,0.6,0.008916,False,5,,,
+Hardened U-Net,hippocampus_269,motion,held,,1.0,,,0.2,0.04203,False,5,,,
+Hardened U-Net,hippocampus_274,motion,held,,1.0,,,0.2,0.112504,False,5,,,
+Hardened U-Net,hippocampus_277,motion,held,,1.0,,,0.2,0.042557,False,5,,,
+Hardened U-Net,hippocampus_286,motion,held,,1.0,,,0.2,0.032862,False,5,,,
+Hardened U-Net,hippocampus_292,motion,held,,1.0,,,0.6,0.086569,False,5,,,
+Hardened U-Net,hippocampus_294,motion,held,,1.0,,,0.6,0.07156,False,5,,,
+Hardened U-Net,hippocampus_314,motion,held,,1.0,,,0.8,0.050862,False,5,,,
+Hardened U-Net,hippocampus_340,motion,held,,1.0,,,0.4,0.016996,False,5,,,
+Hardened U-Net,hippocampus_345,motion,held,,1.0,,,1.0,0.057269,False,5,,,
+Hardened U-Net,hippocampus_361,motion,held,,1.0,,,0.2,0.044702,False,5,,,
+Hardened U-Net,hippocampus_366,motion,held,,1.0,,,0.2,0.008944,False,5,,,
+Hardened U-Net,hippocampus_370,motion,broke,0.225,0.2,,0.333333,0.3,0.317273,True,17,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_380,motion,held,,1.0,,,0.2,0.028552,False,5,,,
+Hardened U-Net,hippocampus_001,ghosting,held,,1.0,,,1.0,0.199096,False,5,,,
+Hardened U-Net,hippocampus_006,ghosting,broke,0.925,0.9,,0.333333,1.0,0.360602,False,18,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_011,ghosting,held,,1.0,,,1.0,0.011931,False,5,,,
+Hardened U-Net,hippocampus_044,ghosting,held,,1.0,,,1.0,0.025125,False,5,,,
+Hardened U-Net,hippocampus_048,ghosting,broke,0.9,0.875,0.9,0.666667,1.0,0.464444,False,14,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_053,ghosting,broke,0.775,0.75,1.0,1.0,1.0,0.522331,False,14,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_056,ghosting,broke,0.95,0.925,0.95,0.666667,1.0,0.28593,False,10,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_060,ghosting,held,,1.0,,,1.0,0.09588,False,5,,,
+Hardened U-Net,hippocampus_065,ghosting,broke,0.8,0.775,1.0,0.666667,1.0,0.712625,False,15,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_070,ghosting,held,,1.0,,,1.0,0.091692,False,5,,,
+Hardened U-Net,hippocampus_074,ghosting,held,,1.0,,,1.0,0.112605,False,5,,,
+Hardened U-Net,hippocampus_077,ghosting,held,,1.0,,,1.0,0.02744,False,5,,,
+Hardened U-Net,hippocampus_109,ghosting,held,,1.0,,,1.0,0.071849,False,5,,,
+Hardened U-Net,hippocampus_114,ghosting,held,,1.0,,,1.0,0.003017,False,5,,,
+Hardened U-Net,hippocampus_127,ghosting,broke,0.975,0.95,,0.333333,1.0,0.295731,False,17,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_130,ghosting,broke,0.975,0.95,0.975,0.666667,1.0,0.275054,False,16,displaced,Posterior hippocampus,central
+Hardened U-Net,hippocampus_133,ghosting,held,,1.0,,,1.0,0.088437,False,5,,,
+Hardened U-Net,hippocampus_138,ghosting,held,,1.0,,,1.0,0.041217,False,5,,,
+Hardened U-Net,hippocampus_148,ghosting,held,,1.0,,,1.0,0.061067,False,5,,,
+Hardened U-Net,hippocampus_152,ghosting,held,,1.0,,,1.0,0.103622,False,5,,,
+Hardened U-Net,hippocampus_154,ghosting,held,,1.0,,,1.0,0.054813,False,5,,,
+Hardened U-Net,hippocampus_160,ghosting,held,,1.0,,,1.0,0.051102,False,5,,,
+Hardened U-Net,hippocampus_180,ghosting,held,,1.0,,,1.0,0.176296,False,5,,,
+Hardened U-Net,hippocampus_181,ghosting,held,,1.0,,,1.0,0.072556,False,5,,,
+Hardened U-Net,hippocampus_184,ghosting,held,,1.0,,,1.0,0.030273,False,5,,,
+Hardened U-Net,hippocampus_188,ghosting,held,,1.0,,,1.0,0.084974,False,5,,,
+Hardened U-Net,hippocampus_195,ghosting,broke,0.925,0.9,0.925,0.666667,1.0,0.387851,False,17,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_197,ghosting,held,,1.0,,,1.0,0.108328,False,5,,,
+Hardened U-Net,hippocampus_205,ghosting,held,,1.0,,,1.0,0.105188,False,5,,,
+Hardened U-Net,hippocampus_210,ghosting,held,,1.0,,,1.0,0.099417,False,5,,,
+Hardened U-Net,hippocampus_212,ghosting,held,,1.0,,,1.0,0.081759,False,5,,,
+Hardened U-Net,hippocampus_217,ghosting,held,,1.0,,,1.0,0.197214,False,5,,,
+Hardened U-Net,hippocampus_242,ghosting,held,,1.0,,,1.0,0.048018,False,5,,,
+Hardened U-Net,hippocampus_248,ghosting,held,,1.0,,,1.0,0.056114,False,5,,,
+Hardened U-Net,hippocampus_253,ghosting,broke,1.0,0.975,,0.333333,1.0,0.225734,False,10,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_257,ghosting,held,,1.0,,,1.0,0.015369,False,5,,,
+Hardened U-Net,hippocampus_261,ghosting,held,,1.0,,,1.0,0.074434,False,5,,,
+Hardened U-Net,hippocampus_269,ghosting,broke,0.975,0.95,0.975,0.666667,1.0,0.292826,False,15,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_274,ghosting,broke,0.95,0.925,0.95,1.0,1.0,0.498098,False,24,displaced,Anterior hippocampus,anterior inferior
+Hardened U-Net,hippocampus_277,ghosting,broke,0.75,0.725,1.0,0.666667,1.0,0.668254,False,18,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_286,ghosting,held,,1.0,,,1.0,0.046885,False,5,,,
+Hardened U-Net,hippocampus_292,ghosting,broke,0.875,0.85,0.875,0.666667,1.0,0.350565,False,10,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_294,ghosting,held,,1.0,,,1.0,0.003979,False,5,,,
+Hardened U-Net,hippocampus_314,ghosting,held,,1.0,,,1.0,0.017931,False,5,,,
+Hardened U-Net,hippocampus_340,ghosting,held,,1.0,,,1.0,0.02769,False,5,,,
+Hardened U-Net,hippocampus_345,ghosting,broke,1.0,0.975,,0.333333,1.0,0.209732,False,10,shrunk,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_361,ghosting,held,,1.0,,,1.0,0.175056,False,5,,,
+Hardened U-Net,hippocampus_366,ghosting,held,,1.0,,,1.0,0.087085,False,5,,,
+Hardened U-Net,hippocampus_370,ghosting,broke,0.95,0.925,0.95,0.666667,1.0,0.351281,False,15,shrunk,Anterior hippocampus,anterior inferior
+Hardened U-Net,hippocampus_380,ghosting,held,,1.0,,,1.0,0.064607,False,5,,,
+Hardened U-Net,hippocampus_001,spike,held,,1.0,,,1.0,0.167663,False,5,,,
+Hardened U-Net,hippocampus_006,spike,held,,1.0,,,1.0,0.041176,False,5,,,
+Hardened U-Net,hippocampus_011,spike,held,,1.0,,,1.0,0.065908,False,5,,,
+Hardened U-Net,hippocampus_044,spike,held,,1.0,,,1.0,0.035898,False,5,,,
+Hardened U-Net,hippocampus_048,spike,held,,1.0,,,1.0,0.115845,False,5,,,
+Hardened U-Net,hippocampus_053,spike,held,,1.0,,,1.0,0.072943,False,5,,,
+Hardened U-Net,hippocampus_056,spike,held,,1.0,,,1.0,0.157476,False,5,,,
+Hardened U-Net,hippocampus_060,spike,held,,1.0,,,1.0,0.067196,False,5,,,
+Hardened U-Net,hippocampus_065,spike,held,,1.0,,,1.0,0.099625,False,5,,,
+Hardened U-Net,hippocampus_070,spike,broke,0.7,0.675,0.7,0.666667,1.0,0.343873,False,10,fragmented,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_074,spike,held,,1.0,,,0.4,0.034567,False,5,,,
+Hardened U-Net,hippocampus_077,spike,held,,1.0,,,1.0,0.058328,False,5,,,
+Hardened U-Net,hippocampus_109,spike,held,,1.0,,,1.0,0.085453,False,5,,,
+Hardened U-Net,hippocampus_114,spike,held,,1.0,,,0.8,0.023376,False,5,,,
+Hardened U-Net,hippocampus_127,spike,held,,1.0,,,1.0,0.084745,False,5,,,
+Hardened U-Net,hippocampus_130,spike,held,,1.0,,,1.0,0.09204,False,5,,,
+Hardened U-Net,hippocampus_133,spike,broke,0.825,0.8,0.825,0.666667,1.0,0.226551,False,13,shrunk,Anterior hippocampus,central
+Hardened U-Net,hippocampus_138,spike,held,,1.0,,,1.0,0.052038,False,5,,,
+Hardened U-Net,hippocampus_148,spike,held,,1.0,,,1.0,0.050237,False,5,,,
+Hardened U-Net,hippocampus_152,spike,held,,1.0,,,1.0,0.110345,False,5,,,
+Hardened U-Net,hippocampus_154,spike,held,,1.0,,,1.0,0.082896,False,5,,,
+Hardened U-Net,hippocampus_160,spike,held,,1.0,,,1.0,0.192667,False,8,,,
+Hardened U-Net,hippocampus_180,spike,held,,1.0,,,1.0,0.042149,False,5,,,
+Hardened U-Net,hippocampus_181,spike,held,,1.0,,,1.0,0.074977,False,5,,,
+Hardened U-Net,hippocampus_184,spike,held,,1.0,,,1.0,0.057588,False,5,,,
+Hardened U-Net,hippocampus_188,spike,held,,1.0,,,1.0,0.082459,False,5,,,
+Hardened U-Net,hippocampus_195,spike,held,,1.0,,,1.0,0.128361,False,5,,,
+Hardened U-Net,hippocampus_197,spike,held,,1.0,,,1.0,0.079501,False,5,,,
+Hardened U-Net,hippocampus_205,spike,held,,1.0,,,1.0,0.095875,False,5,,,
+Hardened U-Net,hippocampus_210,spike,held,,1.0,,,1.0,0.186802,False,6,,,
+Hardened U-Net,hippocampus_212,spike,held,,1.0,,,1.0,0.044863,False,5,,,
+Hardened U-Net,hippocampus_217,spike,held,,1.0,,,1.0,0.146184,False,5,,,
+Hardened U-Net,hippocampus_242,spike,held,,1.0,,,1.0,0.100041,False,5,,,
+Hardened U-Net,hippocampus_248,spike,held,,1.0,,,1.0,0.183181,False,5,,,
+Hardened U-Net,hippocampus_253,spike,held,,1.0,,,1.0,0.084042,False,5,,,
+Hardened U-Net,hippocampus_257,spike,held,,1.0,,,0.6,0.036762,False,5,,,
+Hardened U-Net,hippocampus_261,spike,held,,1.0,,,1.0,0.18784,False,5,,,
+Hardened U-Net,hippocampus_269,spike,held,,1.0,,,1.0,0.106097,False,5,,,
+Hardened U-Net,hippocampus_274,spike,held,,1.0,,,1.0,0.189232,False,5,,,
+Hardened U-Net,hippocampus_277,spike,held,,1.0,,,1.0,0.126524,False,5,,,
+Hardened U-Net,hippocampus_286,spike,broke,0.85,0.825,,0.333333,1.0,0.238498,False,14,displaced,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_292,spike,broke,0.525,0.5,,0.333333,1.0,0.463038,False,14,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_294,spike,held,,1.0,,,1.0,0.082272,False,5,,,
+Hardened U-Net,hippocampus_314,spike,held,,1.0,,,1.0,0.057575,False,5,,,
+Hardened U-Net,hippocampus_340,spike,held,,1.0,,,1.0,0.014295,False,5,,,
+Hardened U-Net,hippocampus_345,spike,broke,0.6,0.575,,0.333333,1.0,0.313878,False,14,shrunk,Posterior hippocampus,central
+Hardened U-Net,hippocampus_361,spike,held,,1.0,,,1.0,0.067714,False,5,,,
+Hardened U-Net,hippocampus_366,spike,held,,1.0,,,1.0,0.081069,False,5,,,
+Hardened U-Net,hippocampus_370,spike,held,,1.0,,,1.0,0.048286,False,5,,,
+Hardened U-Net,hippocampus_380,spike,broke,0.6,0.575,,0.333333,1.0,0.729336,False,14,fragmented,Posterior hippocampus,central
+Hardened U-Net,hippocampus_001,bias_field,held,,1.0,,,1.0,0.015152,False,5,,,
+Hardened U-Net,hippocampus_006,bias_field,held,,1.0,,,1.0,0.022339,False,5,,,
+Hardened U-Net,hippocampus_011,bias_field,held,,1.0,,,1.0,0.0067,False,5,,,
+Hardened U-Net,hippocampus_044,bias_field,held,,1.0,,,1.0,0.00671,False,5,,,
+Hardened U-Net,hippocampus_048,bias_field,held,,1.0,,,1.0,0.003063,False,5,,,
+Hardened U-Net,hippocampus_053,bias_field,held,,1.0,,,0.8,0.006803,False,5,,,
+Hardened U-Net,hippocampus_056,bias_field,held,,1.0,,,1.0,0.002506,False,5,,,
+Hardened U-Net,hippocampus_060,bias_field,held,,1.0,,,1.0,0.009274,False,5,,,
+Hardened U-Net,hippocampus_065,bias_field,held,,1.0,,,1.0,0.007689,False,5,,,
+Hardened U-Net,hippocampus_070,bias_field,held,,1.0,,,1.0,0.044062,False,5,,,
+Hardened U-Net,hippocampus_074,bias_field,held,,1.0,,,1.0,0.009765,False,5,,,
+Hardened U-Net,hippocampus_077,bias_field,held,,1.0,,,0.4,0.000991,False,5,,,
+Hardened U-Net,hippocampus_109,bias_field,held,,1.0,,,0.4,0.006364,False,5,,,
+Hardened U-Net,hippocampus_114,bias_field,held,,1.0,,,1.0,0.025723,False,5,,,
+Hardened U-Net,hippocampus_127,bias_field,held,,1.0,,,1.0,0.021993,False,5,,,
+Hardened U-Net,hippocampus_130,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_133,bias_field,held,,1.0,,,1.0,0.016495,False,5,,,
+Hardened U-Net,hippocampus_138,bias_field,held,,1.0,,,1.0,0.049414,False,5,,,
+Hardened U-Net,hippocampus_148,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_152,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_154,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_160,bias_field,held,,1.0,,,1.0,0.015883,False,5,,,
+Hardened U-Net,hippocampus_180,bias_field,held,,1.0,,,1.0,0.026695,False,5,,,
+Hardened U-Net,hippocampus_181,bias_field,held,,1.0,,,1.0,0.004303,False,5,,,
+Hardened U-Net,hippocampus_184,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_188,bias_field,held,,1.0,,,1.0,0.006198,False,5,,,
+Hardened U-Net,hippocampus_195,bias_field,held,,1.0,,,1.0,0.0301,False,5,,,
+Hardened U-Net,hippocampus_197,bias_field,held,,1.0,,,1.0,0.009658,False,5,,,
+Hardened U-Net,hippocampus_205,bias_field,held,,1.0,,,0.2,0.000762,False,5,,,
+Hardened U-Net,hippocampus_210,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_212,bias_field,held,,1.0,,,1.0,0.023814,False,5,,,
+Hardened U-Net,hippocampus_217,bias_field,held,,1.0,,,1.0,0.005224,False,5,,,
+Hardened U-Net,hippocampus_242,bias_field,held,,1.0,,,1.0,0.006269,False,5,,,
+Hardened U-Net,hippocampus_248,bias_field,held,,1.0,,,1.0,0.02316,False,5,,,
+Hardened U-Net,hippocampus_253,bias_field,held,,1.0,,,0.4,0.00052,False,5,,,
+Hardened U-Net,hippocampus_257,bias_field,held,,1.0,,,1.0,0.009085,False,5,,,
+Hardened U-Net,hippocampus_261,bias_field,held,,1.0,,,1.0,0.017935,False,5,,,
+Hardened U-Net,hippocampus_269,bias_field,held,,1.0,,,1.0,0.005666,False,5,,,
+Hardened U-Net,hippocampus_274,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_277,bias_field,held,,1.0,,,1.0,0.010282,False,5,,,
+Hardened U-Net,hippocampus_286,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_292,bias_field,held,,1.0,,,1.0,0.019819,False,5,,,
+Hardened U-Net,hippocampus_294,bias_field,held,,1.0,,,1.0,0.016811,False,5,,,
+Hardened U-Net,hippocampus_314,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_340,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_345,bias_field,held,,1.0,,,1.0,0.01366,False,5,,,
+Hardened U-Net,hippocampus_361,bias_field,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_366,bias_field,held,,1.0,,,1.0,0.001149,False,5,,,
+Hardened U-Net,hippocampus_370,bias_field,held,,1.0,,,1.0,0.002449,False,5,,,
+Hardened U-Net,hippocampus_380,bias_field,held,,1.0,,,1.0,0.009883,False,5,,,
+Hardened U-Net,hippocampus_001,resolution,broke,0.95,0.925,0.95,0.666667,0.95,0.220626,False,25,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_006,resolution,held,,1.0,,,1.0,0.059971,False,5,,,
+Hardened U-Net,hippocampus_011,resolution,held,,1.0,,,1.0,0.109238,False,5,,,
+Hardened U-Net,hippocampus_044,resolution,held,,1.0,,,0.8,0.130053,False,5,,,
+Hardened U-Net,hippocampus_048,resolution,broke,0.7,0.675,0.7,0.666667,0.7,0.237159,True,22,displaced,Posterior hippocampus,central
+Hardened U-Net,hippocampus_053,resolution,held,,1.0,,,1.0,0.178098,False,5,,,
+Hardened U-Net,hippocampus_056,resolution,held,,1.0,,,1.0,0.144536,False,5,,,
+Hardened U-Net,hippocampus_060,resolution,broke,0.75,0.725,1.0,1.0,0.75,0.218996,False,20,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_065,resolution,held,,1.0,,,1.0,0.171085,False,5,,,
+Hardened U-Net,hippocampus_070,resolution,broke,0.925,0.9,,0.333333,0.925,0.259643,False,30,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_074,resolution,broke,0.8,0.775,0.8,0.666667,0.8,0.22904,False,19,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_077,resolution,held,,1.0,,,1.0,0.104891,False,5,,,
+Hardened U-Net,hippocampus_109,resolution,held,,1.0,,,1.0,0.137393,False,5,,,
+Hardened U-Net,hippocampus_114,resolution,held,,1.0,,,1.0,0.135199,False,5,,,
+Hardened U-Net,hippocampus_127,resolution,held,,1.0,,,0.8,0.063929,False,5,,,
+Hardened U-Net,hippocampus_130,resolution,held,,1.0,,,1.0,0.179534,False,5,,,
+Hardened U-Net,hippocampus_133,resolution,held,,1.0,,,0.8,0.139455,False,5,,,
+Hardened U-Net,hippocampus_138,resolution,held,,1.0,,,0.8,0.160068,False,5,,,
+Hardened U-Net,hippocampus_148,resolution,broke,0.9,0.875,0.9,0.666667,0.9,0.234372,False,26,displaced,Anterior hippocampus,central
+Hardened U-Net,hippocampus_152,resolution,held,,1.0,,,1.0,0.108824,False,5,,,
+Hardened U-Net,hippocampus_154,resolution,broke,0.8,0.775,,0.333333,0.8,0.20244,False,24,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_160,resolution,held,,1.0,,,0.8,0.089537,False,5,,,
+Hardened U-Net,hippocampus_180,resolution,broke,0.85,0.825,0.9,1.0,0.85,0.226955,False,28,displaced,Anterior hippocampus,anterior
+Hardened U-Net,hippocampus_181,resolution,held,,1.0,,,0.8,0.115121,False,5,,,
+Hardened U-Net,hippocampus_184,resolution,held,,1.0,,,1.0,0.159395,False,5,,,
+Hardened U-Net,hippocampus_188,resolution,held,,1.0,,,1.0,0.118951,False,5,,,
+Hardened U-Net,hippocampus_195,resolution,held,,1.0,,,1.0,0.121866,False,5,,,
+Hardened U-Net,hippocampus_197,resolution,held,,1.0,,,0.8,0.140678,False,5,,,
+Hardened U-Net,hippocampus_205,resolution,held,,1.0,,,0.8,0.075631,False,5,,,
+Hardened U-Net,hippocampus_210,resolution,held,,1.0,,,1.0,0.166427,False,5,,,
+Hardened U-Net,hippocampus_212,resolution,held,,1.0,,,1.0,0.122725,False,5,,,
+Hardened U-Net,hippocampus_217,resolution,held,,1.0,,,1.0,0.120573,False,5,,,
+Hardened U-Net,hippocampus_242,resolution,held,,1.0,,,1.0,0.097521,False,5,,,
+Hardened U-Net,hippocampus_248,resolution,held,,1.0,,,1.0,0.078865,False,5,,,
+Hardened U-Net,hippocampus_253,resolution,held,,1.0,,,0.8,0.119556,False,5,,,
+Hardened U-Net,hippocampus_257,resolution,held,,1.0,,,1.0,0.09361,False,5,,,
+Hardened U-Net,hippocampus_261,resolution,held,,1.0,,,0.6,0.056835,False,5,,,
+Hardened U-Net,hippocampus_269,resolution,held,,1.0,,,1.0,0.157359,False,5,,,
+Hardened U-Net,hippocampus_274,resolution,held,,1.0,,,1.0,0.085612,False,5,,,
+Hardened U-Net,hippocampus_277,resolution,held,,1.0,,,0.8,0.111689,False,5,,,
+Hardened U-Net,hippocampus_286,resolution,held,,1.0,,,1.0,0.169865,False,5,,,
+Hardened U-Net,hippocampus_292,resolution,broke,0.8,0.775,0.8,0.666667,0.8,0.218266,False,19,displaced,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_294,resolution,held,,1.0,,,1.0,0.199626,False,5,,,
+Hardened U-Net,hippocampus_314,resolution,held,,1.0,,,1.0,0.051865,False,5,,,
+Hardened U-Net,hippocampus_340,resolution,held,,1.0,,,1.0,0.117302,False,5,,,
+Hardened U-Net,hippocampus_345,resolution,held,,1.0,,,0.8,0.069141,False,5,,,
+Hardened U-Net,hippocampus_361,resolution,held,,1.0,,,1.0,0.075867,False,5,,,
+Hardened U-Net,hippocampus_366,resolution,held,,1.0,,,1.0,0.136619,False,5,,,
+Hardened U-Net,hippocampus_370,resolution,held,,1.0,,,1.0,0.181309,False,5,,,
+Hardened U-Net,hippocampus_380,resolution,broke,0.8,0.775,0.8,0.666667,0.8,0.207987,False,22,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_001,noise,held,,1.0,,,1.0,0.102937,False,5,,,
+Hardened U-Net,hippocampus_006,noise,held,,1.0,,,1.0,0.044552,False,5,,,
+Hardened U-Net,hippocampus_011,noise,held,,1.0,,,1.0,0.115679,False,5,,,
+Hardened U-Net,hippocampus_044,noise,held,,1.0,,,1.0,0.042775,False,5,,,
+Hardened U-Net,hippocampus_048,noise,held,,1.0,,,1.0,0.157056,False,5,,,
+Hardened U-Net,hippocampus_053,noise,held,,1.0,,,1.0,0.065776,False,5,,,
+Hardened U-Net,hippocampus_056,noise,held,,1.0,,,1.0,0.089914,False,5,,,
+Hardened U-Net,hippocampus_060,noise,held,,1.0,,,1.0,0.150892,False,5,,,
+Hardened U-Net,hippocampus_065,noise,held,,1.0,,,1.0,0.059041,False,5,,,
+Hardened U-Net,hippocampus_070,noise,held,,1.0,,,1.0,0.097434,False,5,,,
+Hardened U-Net,hippocampus_074,noise,held,,1.0,,,1.0,0.060668,False,5,,,
+Hardened U-Net,hippocampus_077,noise,held,,1.0,,,1.0,0.06433,False,5,,,
+Hardened U-Net,hippocampus_109,noise,held,,1.0,,,1.0,0.102635,False,5,,,
+Hardened U-Net,hippocampus_114,noise,held,,1.0,,,1.0,0.094703,False,5,,,
+Hardened U-Net,hippocampus_127,noise,held,,1.0,,,1.0,0.097584,False,5,,,
+Hardened U-Net,hippocampus_130,noise,held,,1.0,,,1.0,0.096485,False,5,,,
+Hardened U-Net,hippocampus_133,noise,held,,1.0,,,1.0,0.122042,False,5,,,
+Hardened U-Net,hippocampus_138,noise,held,,1.0,,,1.0,0.065304,False,5,,,
+Hardened U-Net,hippocampus_148,noise,held,,1.0,,,1.0,0.061059,False,5,,,
+Hardened U-Net,hippocampus_152,noise,held,,1.0,,,1.0,0.111448,False,5,,,
+Hardened U-Net,hippocampus_154,noise,held,,1.0,,,1.0,0.097452,False,5,,,
+Hardened U-Net,hippocampus_160,noise,held,,1.0,,,1.0,0.139142,False,5,,,
+Hardened U-Net,hippocampus_180,noise,held,,1.0,,,1.0,0.118769,False,5,,,
+Hardened U-Net,hippocampus_181,noise,held,,1.0,,,1.0,0.071283,False,5,,,
+Hardened U-Net,hippocampus_184,noise,held,,1.0,,,1.0,0.102377,False,5,,,
+Hardened U-Net,hippocampus_188,noise,held,,1.0,,,1.0,0.122192,False,5,,,
+Hardened U-Net,hippocampus_195,noise,held,,1.0,,,1.0,0.118314,False,5,,,
+Hardened U-Net,hippocampus_197,noise,held,,1.0,,,1.0,0.080238,False,5,,,
+Hardened U-Net,hippocampus_205,noise,held,,1.0,,,1.0,0.075418,False,5,,,
+Hardened U-Net,hippocampus_210,noise,held,,1.0,,,1.0,0.066677,False,5,,,
+Hardened U-Net,hippocampus_212,noise,held,,1.0,,,1.0,0.093423,False,5,,,
+Hardened U-Net,hippocampus_217,noise,held,,1.0,,,1.0,0.087476,False,5,,,
+Hardened U-Net,hippocampus_242,noise,held,,1.0,,,1.0,0.114898,False,5,,,
+Hardened U-Net,hippocampus_248,noise,held,,1.0,,,1.0,0.016732,False,5,,,
+Hardened U-Net,hippocampus_253,noise,held,,1.0,,,1.0,0.073126,False,5,,,
+Hardened U-Net,hippocampus_257,noise,held,,1.0,,,1.0,0.062823,False,5,,,
+Hardened U-Net,hippocampus_261,noise,held,,1.0,,,1.0,0.141815,False,5,,,
+Hardened U-Net,hippocampus_269,noise,held,,1.0,,,1.0,0.052643,False,5,,,
+Hardened U-Net,hippocampus_274,noise,held,,1.0,,,1.0,0.059422,False,5,,,
+Hardened U-Net,hippocampus_277,noise,held,,1.0,,,1.0,0.083106,False,5,,,
+Hardened U-Net,hippocampus_286,noise,held,,1.0,,,1.0,0.098697,False,5,,,
+Hardened U-Net,hippocampus_292,noise,held,,1.0,,,1.0,0.086785,False,5,,,
+Hardened U-Net,hippocampus_294,noise,held,,1.0,,,1.0,0.10081,False,5,,,
+Hardened U-Net,hippocampus_314,noise,held,,1.0,,,1.0,0.057409,False,5,,,
+Hardened U-Net,hippocampus_340,noise,held,,1.0,,,1.0,0.041317,False,5,,,
+Hardened U-Net,hippocampus_345,noise,held,,1.0,,,1.0,0.106004,False,5,,,
+Hardened U-Net,hippocampus_361,noise,held,,1.0,,,1.0,0.019998,False,5,,,
+Hardened U-Net,hippocampus_366,noise,held,,1.0,,,1.0,0.039214,False,5,,,
+Hardened U-Net,hippocampus_370,noise,held,,1.0,,,0.8,0.021508,False,5,,,
+Hardened U-Net,hippocampus_380,noise,held,,1.0,,,1.0,0.064368,False,5,,,
+Hardened U-Net,hippocampus_001,rotation,broke,1.0,0.975,,0.333333,1.0,0.207986,False,10,shrunk,Posterior hippocampus,central
+Hardened U-Net,hippocampus_006,rotation,held,,1.0,,,1.0,0.064502,False,5,,,
+Hardened U-Net,hippocampus_011,rotation,held,,1.0,,,1.0,0.103198,False,5,,,
+Hardened U-Net,hippocampus_044,rotation,held,,1.0,,,1.0,0.093194,False,5,,,
+Hardened U-Net,hippocampus_048,rotation,broke,0.95,0.925,0.95,0.666667,1.0,0.257527,False,11,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_053,rotation,held,,1.0,,,1.0,0.127127,False,5,,,
+Hardened U-Net,hippocampus_056,rotation,held,,1.0,,,1.0,0.062736,False,5,,,
+Hardened U-Net,hippocampus_060,rotation,held,,1.0,,,1.0,0.164058,False,5,,,
+Hardened U-Net,hippocampus_065,rotation,held,,1.0,,,1.0,0.095389,False,5,,,
+Hardened U-Net,hippocampus_070,rotation,held,,1.0,,,1.0,0.120462,False,5,,,
+Hardened U-Net,hippocampus_074,rotation,held,,1.0,,,1.0,0.187659,False,5,,,
+Hardened U-Net,hippocampus_077,rotation,held,,1.0,,,1.0,0.129143,False,5,,,
+Hardened U-Net,hippocampus_109,rotation,held,,1.0,,,1.0,0.173816,False,5,,,
+Hardened U-Net,hippocampus_114,rotation,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_127,rotation,held,,1.0,,,0.8,0.109475,False,5,,,
+Hardened U-Net,hippocampus_130,rotation,held,,1.0,,,1.0,0.181085,False,5,,,
+Hardened U-Net,hippocampus_133,rotation,held,,1.0,,,1.0,0.121402,False,5,,,
+Hardened U-Net,hippocampus_138,rotation,held,,1.0,,,1.0,0.124337,False,5,,,
+Hardened U-Net,hippocampus_148,rotation,held,,1.0,,,1.0,0.073763,False,5,,,
+Hardened U-Net,hippocampus_152,rotation,held,,1.0,,,1.0,0.108201,False,5,,,
+Hardened U-Net,hippocampus_154,rotation,held,,1.0,,,0.8,0.050486,False,5,,,
+Hardened U-Net,hippocampus_160,rotation,held,,1.0,,,1.0,0.129875,False,5,,,
+Hardened U-Net,hippocampus_180,rotation,held,,1.0,,,1.0,0.107012,False,5,,,
+Hardened U-Net,hippocampus_181,rotation,held,,1.0,,,1.0,0.099797,False,5,,,
+Hardened U-Net,hippocampus_184,rotation,held,,1.0,,,1.0,0.129002,False,5,,,
+Hardened U-Net,hippocampus_188,rotation,held,,1.0,,,1.0,0.1067,False,5,,,
+Hardened U-Net,hippocampus_195,rotation,held,,1.0,,,1.0,0.118059,False,5,,,
+Hardened U-Net,hippocampus_197,rotation,held,,1.0,,,1.0,0.083346,False,5,,,
+Hardened U-Net,hippocampus_205,rotation,held,,1.0,,,1.0,0.167541,False,5,,,
+Hardened U-Net,hippocampus_210,rotation,held,,1.0,,,1.0,0.130188,False,5,,,
+Hardened U-Net,hippocampus_212,rotation,held,,1.0,,,1.0,0.10248,False,5,,,
+Hardened U-Net,hippocampus_217,rotation,broke,0.975,0.95,0.975,0.666667,1.0,0.273966,False,14,hallucinated,Posterior hippocampus,anterior
+Hardened U-Net,hippocampus_242,rotation,held,,1.0,,,1.0,0.09307,False,5,,,
+Hardened U-Net,hippocampus_248,rotation,held,,1.0,,,1.0,0.050505,False,5,,,
+Hardened U-Net,hippocampus_253,rotation,held,,1.0,,,1.0,0.126009,False,5,,,
+Hardened U-Net,hippocampus_257,rotation,held,,1.0,,,0.4,0.025629,False,5,,,
+Hardened U-Net,hippocampus_261,rotation,held,,1.0,,,1.0,0.030031,False,5,,,
+Hardened U-Net,hippocampus_269,rotation,held,,1.0,,,1.0,0.123078,False,5,,,
+Hardened U-Net,hippocampus_274,rotation,held,,1.0,,,1.0,0.148149,False,5,,,
+Hardened U-Net,hippocampus_277,rotation,held,,1.0,,,1.0,0.099527,False,5,,,
+Hardened U-Net,hippocampus_286,rotation,held,,1.0,,,1.0,0.078188,False,5,,,
+Hardened U-Net,hippocampus_292,rotation,held,,1.0,,,0.4,0.098345,False,5,,,
+Hardened U-Net,hippocampus_294,rotation,held,,1.0,,,1.0,0.095063,False,5,,,
+Hardened U-Net,hippocampus_314,rotation,held,,1.0,,,1.0,0.064527,False,5,,,
+Hardened U-Net,hippocampus_340,rotation,held,,1.0,,,1.0,0.026546,False,5,,,
+Hardened U-Net,hippocampus_345,rotation,held,,1.0,,,1.0,0.055856,False,5,,,
+Hardened U-Net,hippocampus_361,rotation,held,,1.0,,,1.0,0.036724,False,5,,,
+Hardened U-Net,hippocampus_366,rotation,held,,1.0,,,1.0,0.08317,False,5,,,
+Hardened U-Net,hippocampus_370,rotation,held,,1.0,,,1.0,0.077182,False,5,,,
+Hardened U-Net,hippocampus_380,rotation,held,,1.0,,,1.0,0.136067,False,5,,,
+Hardened U-Net,hippocampus_001,contrast,held,,1.0,,,1.0,0.004058,False,5,,,
+Hardened U-Net,hippocampus_006,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_011,contrast,held,,1.0,,,1.0,0.006084,False,5,,,
+Hardened U-Net,hippocampus_044,contrast,held,,1.0,,,0.8,0.004616,False,5,,,
+Hardened U-Net,hippocampus_048,contrast,held,,1.0,,,1.0,0.137942,False,5,,,
+Hardened U-Net,hippocampus_053,contrast,held,,1.0,,,1.0,0.114998,False,5,,,
+Hardened U-Net,hippocampus_056,contrast,broke,0.85,0.825,0.85,1.0,1.0,0.686921,False,25,fragmented,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_060,contrast,held,,1.0,,,1.0,0.00609,False,5,,,
+Hardened U-Net,hippocampus_065,contrast,held,,1.0,,,1.0,0.013133,False,5,,,
+Hardened U-Net,hippocampus_070,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_074,contrast,held,,1.0,,,1.0,0.001999,False,5,,,
+Hardened U-Net,hippocampus_077,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_109,contrast,held,,1.0,,,1.0,0.003439,False,5,,,
+Hardened U-Net,hippocampus_114,contrast,held,,1.0,,,1.0,0.004494,False,5,,,
+Hardened U-Net,hippocampus_127,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_130,contrast,held,,1.0,,,0.4,0.003096,False,5,,,
+Hardened U-Net,hippocampus_133,contrast,held,,1.0,,,1.0,0.042532,False,5,,,
+Hardened U-Net,hippocampus_138,contrast,held,,1.0,,,1.0,0.065671,False,5,,,
+Hardened U-Net,hippocampus_148,contrast,held,,1.0,,,1.0,0.035672,False,5,,,
+Hardened U-Net,hippocampus_152,contrast,held,,1.0,,,1.0,0.00846,False,5,,,
+Hardened U-Net,hippocampus_154,contrast,held,,1.0,,,1.0,0.035755,False,5,,,
+Hardened U-Net,hippocampus_160,contrast,broke,0.975,0.95,0.975,0.666667,1.0,0.230193,False,10,shrunk,Posterior hippocampus,central
+Hardened U-Net,hippocampus_180,contrast,held,,1.0,,,1.0,0.057062,False,5,,,
+Hardened U-Net,hippocampus_181,contrast,held,,1.0,,,1.0,0.001478,False,5,,,
+Hardened U-Net,hippocampus_184,contrast,held,,1.0,,,1.0,0.000608,False,5,,,
+Hardened U-Net,hippocampus_188,contrast,held,,1.0,,,1.0,0.00191,False,5,,,
+Hardened U-Net,hippocampus_195,contrast,held,,1.0,,,0.4,0.003782,False,5,,,
+Hardened U-Net,hippocampus_197,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_205,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_210,contrast,held,,1.0,,,1.0,0.005815,False,5,,,
+Hardened U-Net,hippocampus_212,contrast,held,,1.0,,,1.0,0.154339,False,5,,,
+Hardened U-Net,hippocampus_217,contrast,held,,1.0,,,1.0,0.077572,False,5,,,
+Hardened U-Net,hippocampus_242,contrast,held,,1.0,,,1.0,0.041342,False,5,,,
+Hardened U-Net,hippocampus_248,contrast,held,,1.0,,,1.0,0.019558,False,5,,,
+Hardened U-Net,hippocampus_253,contrast,held,,1.0,,,1.0,0.063014,False,5,,,
+Hardened U-Net,hippocampus_257,contrast,held,,1.0,,,1.0,0.027025,False,5,,,
+Hardened U-Net,hippocampus_261,contrast,held,,1.0,,,1.0,0.007321,False,5,,,
+Hardened U-Net,hippocampus_269,contrast,held,,1.0,,,0.6,5.1e-05,False,5,,,
+Hardened U-Net,hippocampus_274,contrast,broke,1.0,0.975,1.0,1.0,1.0,0.285265,False,23,shrunk,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_277,contrast,held,,1.0,,,0.8,0.011973,False,5,,,
+Hardened U-Net,hippocampus_286,contrast,held,,1.0,,,1.0,0.049501,False,5,,,
+Hardened U-Net,hippocampus_292,contrast,held,,1.0,,,1.0,0.0864,False,5,,,
+Hardened U-Net,hippocampus_294,contrast,held,,1.0,,,0.0,0.0,False,5,,,
+Hardened U-Net,hippocampus_314,contrast,held,,1.0,,,1.0,0.010369,False,5,,,
+Hardened U-Net,hippocampus_340,contrast,held,,1.0,,,1.0,0.003143,False,5,,,
+Hardened U-Net,hippocampus_345,contrast,held,,1.0,,,1.0,0.043274,False,5,,,
+Hardened U-Net,hippocampus_361,contrast,broke,0.975,0.95,0.975,0.666667,1.0,0.377431,False,25,fragmented,Posterior hippocampus,posterior
+Hardened U-Net,hippocampus_366,contrast,held,,1.0,,,1.0,0.074464,False,5,,,
+Hardened U-Net,hippocampus_370,contrast,held,,1.0,,,1.0,0.004616,False,5,,,
+Hardened U-Net,hippocampus_380,contrast,held,,1.0,,,1.0,0.087527,False,5,,,

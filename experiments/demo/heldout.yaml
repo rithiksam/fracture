@@ -1,0 +1,16 @@
+# Did training on Fracture's recipe help? Both demo networks on 50 patients nothing else has used.
+name: Hippocampus, held out
+task:
+  type: segmentation
+  regions: {Anterior hippocampus: 1, Posterior hippocampus: 2}
+  surface_tolerance_mm: 1.0
+profile: mri
+models:
+  - {id: Plain U-Net, loader: "build.py:packaged", args: {name: plain}}
+  - {id: Hardened U-Net, loader: "build.py:packaged", args: {name: hardened}}
+dataset: {loader: "build.py:HeldOut"}
+failure: {metric: dice_drop, threshold: 0.2}
+artifacts: [motion, ghosting, spike, bias_field, resolution, noise, rotation, contrast]
+batch_size: 16
+seed: 42
+output: results

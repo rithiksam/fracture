@@ -1,0 +1,1282 @@
+{
+ "name": "Hippocampus, held out",
+ "created": "2026-12-20T16:56:53-0500",
+ "seconds": 169.8,
+ "seed": 42,
+ "task": "segmentation",
+ "regions": [
+  "Anterior hippocampus",
+  "Posterior hippocampus"
+ ],
+ "classes": null,
+ "labeled": true,
+ "criterion": {
+  "metric": "dice_drop",
+  "threshold": 0.2,
+  "title": "Dice lost",
+  "against": "ground truth"
+ },
+ "min_baseline": 0.5,
+ "search": {
+  "strategy": "AdaptiveSearch",
+  "coarse": 5,
+  "resolution": 0.025,
+  "verify": 2,
+  "budget": 24,
+  "caution": 1.0
+ },
+ "modality": "mri",
+ "artifacts": [
+  {
+   "name": "motion",
+   "title": "Motion",
+   "quantity": "head movement",
+   "unit": "mm",
+   "maximum": 12.0,
+   "spatial": false,
+   "ticks": [
+    "0 mm",
+    "1.2 mm",
+    "2.4 mm",
+    "3.6 mm",
+    "4.8 mm",
+    "6 mm",
+    "7.2 mm",
+    "8.4 mm",
+    "9.6 mm",
+    "10.8 mm",
+    "12 mm"
+   ]
+  },
+  {
+   "name": "ghosting",
+   "title": "Ghosting",
+   "quantity": "ghost intensity",
+   "unit": "",
+   "maximum": 2.0,
+   "spatial": false,
+   "ticks": [
+    "0",
+    "0.2",
+    "0.4",
+    "0.6",
+    "0.8",
+    "1",
+    "1.2",
+    "1.4",
+    "1.6",
+    "1.8",
+    "2"
+   ]
+  },
+  {
+   "name": "spike",
+   "title": "Spike",
+   "quantity": "k-space spike height",
+   "unit": "\u00d7 peak",
+   "maximum": 1.5,
+   "spatial": false,
+   "ticks": [
+    "0\u00d7 peak",
+    "0.15\u00d7 peak",
+    "0.3\u00d7 peak",
+    "0.45\u00d7 peak",
+    "0.6\u00d7 peak",
+    "0.75\u00d7 peak",
+    "0.9\u00d7 peak",
+    "1.05\u00d7 peak",
+    "1.2\u00d7 peak",
+    "1.35\u00d7 peak",
+    "1.5\u00d7 peak"
+   ]
+  },
+  {
+   "name": "bias_field",
+   "title": "Bias field",
+   "quantity": "brightest \u00f7 darkest",
+   "unit": "\u00d7",
+   "maximum": 2.4,
+   "spatial": false,
+   "ticks": [
+    "1\u00d7",
+    "1.3\u00d7",
+    "1.6\u00d7",
+    "2.1\u00d7",
+    "2.6\u00d7",
+    "3.3\u00d7",
+    "4.2\u00d7",
+    "5.4\u00d7",
+    "6.8\u00d7",
+    "8.7\u00d7",
+    "11\u00d7"
+   ]
+  },
+  {
+   "name": "resolution",
+   "title": "Resolution loss",
+   "quantity": "slice thickness",
+   "unit": "mm",
+   "maximum": 12.0,
+   "spatial": false,
+   "ticks": [
+    "0 mm",
+    "1.2 mm",
+    "2.4 mm",
+    "3.6 mm",
+    "4.8 mm",
+    "6 mm",
+    "7.2 mm",
+    "8.4 mm",
+    "9.6 mm",
+    "11 mm",
+    "12 mm"
+   ]
+  },
+  {
+   "name": "noise",
+   "title": "Noise",
+   "quantity": "noise \u00f7 signal",
+   "unit": "%",
+   "maximum": 0.5,
+   "spatial": false,
+   "ticks": [
+    "0%",
+    "5%",
+    "10%",
+    "15%",
+    "20%",
+    "25%",
+    "30%",
+    "35%",
+    "40%",
+    "45%",
+    "50%"
+   ]
+  },
+  {
+   "name": "rotation",
+   "title": "Head rotation",
+   "quantity": "head tilt",
+   "unit": "\u00b0",
+   "maximum": 60.0,
+   "spatial": true,
+   "ticks": [
+    "0\u00b0",
+    "6\u00b0",
+    "12\u00b0",
+    "18\u00b0",
+    "24\u00b0",
+    "30\u00b0",
+    "36\u00b0",
+    "42\u00b0",
+    "48\u00b0",
+    "54\u00b0",
+    "60\u00b0"
+   ]
+  },
+  {
+   "name": "contrast",
+   "title": "Contrast shift",
+   "quantity": "gamma",
+   "unit": "",
+   "maximum": 1.6,
+   "spatial": false,
+   "ticks": [
+    "\u03b3 1 or 1",
+    "\u03b3 0.85 or 1.2",
+    "\u03b3 0.73 or 1.4",
+    "\u03b3 0.62 or 1.6",
+    "\u03b3 0.53 or 1.9",
+    "\u03b3 0.45 or 2.2",
+    "\u03b3 0.38 or 2.6",
+    "\u03b3 0.33 or 3.1",
+    "\u03b3 0.28 or 3.6",
+    "\u03b3 0.24 or 4.2",
+    "\u03b3 0.2 or 5"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "Plain U-Net",
+   "kind": "OnnxModel",
+   "fingerprint": "f6b1cbca5932b7e1670abba4",
+   "preprocess": "zscore_nonzero",
+   "activation": "softmax"
+  },
+  {
+   "id": "Hardened U-Net",
+   "kind": "OnnxModel",
+   "fingerprint": "a71c0c8c81e1651327691a13",
+   "preprocess": "zscore_nonzero",
+   "activation": "softmax"
+  }
+ ],
+ "samples": {
+  "hippocampus_001": {
+   "hash": "d52426ef1b453ea830de02f0",
+   "shape": [
+    35,
+    51,
+    35
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.324,
+    1.624
+   ]
+  },
+  "hippocampus_006": {
+   "hash": "43ea63120ff4ea5f018946f7",
+   "shape": [
+    35,
+    52,
+    34
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.314,
+    1.949
+   ]
+  },
+  "hippocampus_011": {
+   "hash": "119d51e9fba44d51cce0e0a6",
+   "shape": [
+    36,
+    50,
+    31
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.912,
+    1.544
+   ]
+  },
+  "hippocampus_044": {
+   "hash": "e4b4279cbbfcb482db3ec318",
+   "shape": [
+    38,
+    48,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.692,
+    1.528
+   ]
+  },
+  "hippocampus_048": {
+   "hash": "d6d0b34a045b2a9b23e91619",
+   "shape": [
+    38,
+    52,
+    29
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.957,
+    1.315
+   ]
+  },
+  "hippocampus_053": {
+   "hash": "76860abfb301aaed97f6aae4",
+   "shape": [
+    37,
+    51,
+    35
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.65,
+    1.869
+   ]
+  },
+  "hippocampus_056": {
+   "hash": "2de149950eecaf3044148341",
+   "shape": [
+    41,
+    47,
+    42
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.965,
+    1.768
+   ]
+  },
+  "hippocampus_060": {
+   "hash": "5ab2011d559fdbe03a4f8b6e",
+   "shape": [
+    39,
+    52,
+    31
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.726,
+    1.683
+   ]
+  },
+  "hippocampus_065": {
+   "hash": "d1a93cda5d446ed619313cca",
+   "shape": [
+    39,
+    52,
+    37
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.73,
+    1.92
+   ]
+  },
+  "hippocampus_070": {
+   "hash": "2d9cf59cbeb7c06ee15938f3",
+   "shape": [
+    37,
+    50,
+    38
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.895,
+    1.555
+   ]
+  },
+  "hippocampus_074": {
+   "hash": "c3fdc4eefb111e9f36a86881",
+   "shape": [
+    37,
+    47,
+    42
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.438,
+    1.562
+   ]
+  },
+  "hippocampus_077": {
+   "hash": "a7968155411e1bf249d99ce1",
+   "shape": [
+    35,
+    47,
+    45
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.984,
+    1.734
+   ]
+  },
+  "hippocampus_109": {
+   "hash": "a46f7ae4c816f8e714580daa",
+   "shape": [
+    36,
+    49,
+    36
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.589,
+    1.63
+   ]
+  },
+  "hippocampus_114": {
+   "hash": "5b65b6ac8a901e9616e20a08",
+   "shape": [
+    38,
+    50,
+    39
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.459,
+    1.245
+   ]
+  },
+  "hippocampus_127": {
+   "hash": "2beb253a126868d4f5a3dfa8",
+   "shape": [
+    38,
+    55,
+    31
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.094,
+    1.655
+   ]
+  },
+  "hippocampus_130": {
+   "hash": "18946ba21c9e5177c7942da2",
+   "shape": [
+    35,
+    49,
+    40
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.705,
+    1.58
+   ]
+  },
+  "hippocampus_133": {
+   "hash": "1eb1a53bf9781f80abff9969",
+   "shape": [
+    39,
+    41,
+    42
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.899,
+    1.51
+   ]
+  },
+  "hippocampus_138": {
+   "hash": "0264cd8458badc82ce238181",
+   "shape": [
+    32,
+    46,
+    42
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.171,
+    1.363
+   ]
+  },
+  "hippocampus_148": {
+   "hash": "e8a5eac16a1ce478cafe34bd",
+   "shape": [
+    34,
+    48,
+    32
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.689,
+    1.256
+   ]
+  },
+  "hippocampus_152": {
+   "hash": "470b6b83d449bfc4453f0354",
+   "shape": [
+    36,
+    53,
+    37
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.121,
+    1.873
+   ]
+  },
+  "hippocampus_154": {
+   "hash": "fa214d4972853592fd1e70ed",
+   "shape": [
+    35,
+    46,
+    42
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.599,
+    1.658
+   ]
+  },
+  "hippocampus_160": {
+   "hash": "18514d98c3f7ba8d86d02dbf",
+   "shape": [
+    34,
+    51,
+    26
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.682,
+    1.464
+   ]
+  },
+  "hippocampus_180": {
+   "hash": "fa23b79ded6e97fda12683ed",
+   "shape": [
+    37,
+    45,
+    36
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.397,
+    1.281
+   ]
+  },
+  "hippocampus_181": {
+   "hash": "991ab832ef3f88786eb52832",
+   "shape": [
+    33,
+    49,
+    40
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.963,
+    1.729
+   ]
+  },
+  "hippocampus_184": {
+   "hash": "75abc63d85aca5d0dd0e9e63",
+   "shape": [
+    37,
+    51,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.948,
+    1.657
+   ]
+  },
+  "hippocampus_188": {
+   "hash": "a69951193412cf576dbe55c8",
+   "shape": [
+    37,
+    54,
+    36
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.446,
+    1.928
+   ]
+  },
+  "hippocampus_195": {
+   "hash": "0e138e7b80cc3e12086c6e0f",
+   "shape": [
+    33,
+    53,
+    28
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.831,
+    1.83
+   ]
+  },
+  "hippocampus_197": {
+   "hash": "cdc8f65bb001d531be615dc7",
+   "shape": [
+    38,
+    51,
+    31
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.784,
+    1.593
+   ]
+  },
+  "hippocampus_205": {
+   "hash": "5681c03b58778f6ca20fc5f3",
+   "shape": [
+    32,
+    47,
+    32
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.314,
+    1.39
+   ]
+  },
+  "hippocampus_210": {
+   "hash": "e4415351ef5d87064a51a290",
+   "shape": [
+    34,
+    48,
+    40
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.641,
+    1.354
+   ]
+  },
+  "hippocampus_212": {
+   "hash": "eeed802c2030e34a032ab9ed",
+   "shape": [
+    35,
+    56,
+    34
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.746,
+    1.836
+   ]
+  },
+  "hippocampus_217": {
+   "hash": "d716f1cb42abcc84a24e476a",
+   "shape": [
+    38,
+    53,
+    27
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.02,
+    1.082
+   ]
+  },
+  "hippocampus_242": {
+   "hash": "d0e6345c4e04df655cd9c4e3",
+   "shape": [
+    38,
+    52,
+    34
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.477,
+    1.906
+   ]
+  },
+  "hippocampus_248": {
+   "hash": "126ace0817492d9cec994731",
+   "shape": [
+    36,
+    50,
+    38
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.887,
+    1.551
+   ]
+  },
+  "hippocampus_253": {
+   "hash": "82a667fc081fd73c63b4d55e",
+   "shape": [
+    34,
+    51,
+    31
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.343,
+    1.48
+   ]
+  },
+  "hippocampus_257": {
+   "hash": "57a7cc2296b8c5ffc0c808a5",
+   "shape": [
+    34,
+    51,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.188,
+    1.675
+   ]
+  },
+  "hippocampus_261": {
+   "hash": "8880a1d6e28d2aa43c3a836e",
+   "shape": [
+    36,
+    58,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.399,
+    1.672
+   ]
+  },
+  "hippocampus_269": {
+   "hash": "444cacacad5bde81aa215d1b",
+   "shape": [
+    35,
+    49,
+    37
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.725,
+    1.714
+   ]
+  },
+  "hippocampus_274": {
+   "hash": "9cd4ff3dc7cf1a14bf512adf",
+   "shape": [
+    35,
+    40,
+    40
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.491,
+    1.174
+   ]
+  },
+  "hippocampus_277": {
+   "hash": "966848a0d0a4d6971597a79c",
+   "shape": [
+    33,
+    59,
+    29
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.695,
+    1.609
+   ]
+  },
+  "hippocampus_286": {
+   "hash": "b2aa548b37270712fc8a1008",
+   "shape": [
+    37,
+    45,
+    46
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.562,
+    1.61
+   ]
+  },
+  "hippocampus_292": {
+   "hash": "fcb1392d1a91aa8ecf3ca230",
+   "shape": [
+    38,
+    52,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.911,
+    1.568
+   ]
+  },
+  "hippocampus_294": {
+   "hash": "1a6c81d16200dd215d9fd85c",
+   "shape": [
+    35,
+    44,
+    44
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.746,
+    1.502
+   ]
+  },
+  "hippocampus_314": {
+   "hash": "464440e4d10fb830fc092942",
+   "shape": [
+    37,
+    53,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.697,
+    1.246
+   ]
+  },
+  "hippocampus_340": {
+   "hash": "1d77ac0c562cdb18945b7923",
+   "shape": [
+    35,
+    46,
+    38
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.592,
+    1.618
+   ]
+  },
+  "hippocampus_345": {
+   "hash": "083030a800c260c578a0647e",
+   "shape": [
+    32,
+    49,
+    30
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.685,
+    1.295
+   ]
+  },
+  "hippocampus_361": {
+   "hash": "6c17bf6e4ff63ba306aa650a",
+   "shape": [
+    36,
+    50,
+    33
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.733,
+    1.372
+   ]
+  },
+  "hippocampus_366": {
+   "hash": "fcf93198d7c2710e6fd00169",
+   "shape": [
+    37,
+    47,
+    34
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    2.482,
+    1.497
+   ]
+  },
+  "hippocampus_370": {
+   "hash": "d5f871af71937960d607dffd",
+   "shape": [
+    35,
+    50,
+    36
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.597,
+    1.801
+   ]
+  },
+  "hippocampus_380": {
+   "hash": "5e687318ccc70d45c877d5cd",
+   "shape": [
+    35,
+    46,
+    42
+   ],
+   "spacing": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "channels": [
+    "MRI"
+   ],
+   "region_ml": [
+    1.73,
+    1.705
+   ]
+  }
+ },
+ "environment": {
+  "python": "3.12.2",
+  "system": "Darwin arm64",
+  "packages": {
+   "fracture-ai": "0.1.0",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "torch": "2.15.0",
+   "torchio": "1.2.1",
+   "monai": "1.6.2",
+   "onnxruntime": "1.32.0",
+   "nibabel": "5.5.0",
+   "SimpleITK": "2.6.0"
+  },
+  "commit": null
+ },
+ "config": {
+  "name": "Hippocampus, held out",
+  "task": {
+   "type": "segmentation",
+   "regions": {
+    "Anterior hippocampus": 1,
+    "Posterior hippocampus": 2
+   },
+   "surface_tolerance_mm": 1.0
+  },
+  "profile": "mri",
+  "models": [
+   {
+    "id": "Plain U-Net",
+    "loader": "build.py:packaged",
+    "args": {
+     "name": "plain"
+    }
+   },
+   {
+    "id": "Hardened U-Net",
+    "loader": "build.py:packaged",
+    "args": {
+     "name": "hardened"
+    }
+   }
+  ],
+  "dataset": {
+   "loader": "build.py:HeldOut"
+  },
+  "failure": {
+   "metric": "dice_drop",
+   "threshold": 0.2
+  },
+  "artifacts": [
+   "motion",
+   "ghosting",
+   "spike",
+   "bias_field",
+   "resolution",
+   "noise",
+   "rotation",
+   "contrast"
+  ],
+  "batch_size": 16,
+  "seed": 42,
+  "output": "results"
+ },
+ "config_root": ".."
+}

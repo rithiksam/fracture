@@ -1,0 +1,34 @@
+# Three ImageNet classifiers on photographs none of them was trained on.
+#
+#   curl -O https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz
+#   mkdir -p ~/.cache/fracture/datasets && tar xzf imagenette2-320.tgz -C ~/.cache/fracture/datasets
+#
+# Imagenette mixes ImageNet's training and validation images. The pattern keeps the latter.
+name: ImageNet classifiers
+task: {type: classification}
+profile: image
+models:
+  - {id: ResNet-50, loader: "torchvision.models:get_model", args: {name: resnet50, weights: DEFAULT}}
+  - {id: ConvNeXt-T, loader: "torchvision.models:get_model", args: {name: convnext_tiny, weights: DEFAULT}}
+  - {id: MobileNetV3, loader: "torchvision.models:get_model", args: {name: mobilenet_v3_large, weights: DEFAULT}}
+dataset:
+  loader: "fracture.datasets:ImageFolder"
+  args:
+    root: ~/.cache/fracture/datasets/imagenette2-320/val
+    pattern: "ILSVRC2012_val_*"
+    limit: 10
+    classes:
+      n01440764: 0     # tench
+      n02102040: 217   # English springer
+      n02979186: 482   # cassette player
+      n03000684: 491   # chain saw
+      n03028079: 497   # church
+      n03394916: 566   # French horn
+      n03417042: 569   # garbage truck
+      n03425413: 571   # gas pump
+      n03445777: 574   # golf ball
+      n03888257: 701   # parachute
+failure: {metric: label_flip, threshold: 0.5}
+batch_size: 32
+seed: 42
+output: results

@@ -1,0 +1,137 @@
+model,sample,artifact,reason
+U-Net,BRATS_024,motion,baseline below minimum
+U-Net,BRATS_024,ghosting,baseline below minimum
+U-Net,BRATS_024,spike,baseline below minimum
+U-Net,BRATS_024,bias_field,baseline below minimum
+U-Net,BRATS_024,resolution,baseline below minimum
+U-Net,BRATS_024,noise,baseline below minimum
+U-Net,BRATS_024,missing_modality,baseline below minimum
+U-Net,BRATS_024,misregistration,baseline below minimum
+U-Net,BRATS_077,motion,baseline below minimum
+U-Net,BRATS_077,ghosting,baseline below minimum
+U-Net,BRATS_077,spike,baseline below minimum
+U-Net,BRATS_077,bias_field,baseline below minimum
+U-Net,BRATS_077,resolution,baseline below minimum
+U-Net,BRATS_077,noise,baseline below minimum
+U-Net,BRATS_077,missing_modality,baseline below minimum
+U-Net,BRATS_077,misregistration,baseline below minimum
+Hardened U-Net,BRATS_077,motion,baseline below minimum
+Hardened U-Net,BRATS_077,ghosting,baseline below minimum
+Hardened U-Net,BRATS_077,spike,baseline below minimum
+Hardened U-Net,BRATS_077,bias_field,baseline below minimum
+Hardened U-Net,BRATS_077,resolution,baseline below minimum
+Hardened U-Net,BRATS_077,noise,baseline below minimum
+Hardened U-Net,BRATS_077,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_077,misregistration,baseline below minimum
+U-Net,BRATS_130,motion,baseline below minimum
+U-Net,BRATS_130,ghosting,baseline below minimum
+U-Net,BRATS_130,spike,baseline below minimum
+U-Net,BRATS_130,bias_field,baseline below minimum
+U-Net,BRATS_130,resolution,baseline below minimum
+U-Net,BRATS_130,noise,baseline below minimum
+U-Net,BRATS_130,missing_modality,baseline below minimum
+U-Net,BRATS_130,misregistration,baseline below minimum
+Hardened U-Net,BRATS_130,motion,baseline below minimum
+Hardened U-Net,BRATS_130,ghosting,baseline below minimum
+Hardened U-Net,BRATS_130,spike,baseline below minimum
+Hardened U-Net,BRATS_130,bias_field,baseline below minimum
+Hardened U-Net,BRATS_130,resolution,baseline below minimum
+Hardened U-Net,BRATS_130,noise,baseline below minimum
+Hardened U-Net,BRATS_130,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_130,misregistration,baseline below minimum
+U-Net,BRATS_161,motion,baseline below minimum
+U-Net,BRATS_161,ghosting,baseline below minimum
+U-Net,BRATS_161,spike,baseline below minimum
+U-Net,BRATS_161,bias_field,baseline below minimum
+U-Net,BRATS_161,resolution,baseline below minimum
+U-Net,BRATS_161,noise,baseline below minimum
+U-Net,BRATS_161,missing_modality,baseline below minimum
+U-Net,BRATS_161,misregistration,baseline below minimum
+Hardened U-Net,BRATS_161,motion,baseline below minimum
+Hardened U-Net,BRATS_161,ghosting,baseline below minimum
+Hardened U-Net,BRATS_161,spike,baseline below minimum
+Hardened U-Net,BRATS_161,bias_field,baseline below minimum
+Hardened U-Net,BRATS_161,resolution,baseline below minimum
+Hardened U-Net,BRATS_161,noise,baseline below minimum
+Hardened U-Net,BRATS_161,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_161,misregistration,baseline below minimum
+U-Net,BRATS_297,motion,baseline below minimum
+U-Net,BRATS_297,ghosting,baseline below minimum
+U-Net,BRATS_297,spike,baseline below minimum
+U-Net,BRATS_297,bias_field,baseline below minimum
+U-Net,BRATS_297,resolution,baseline below minimum
+U-Net,BRATS_297,noise,baseline below minimum
+U-Net,BRATS_297,missing_modality,baseline below minimum
+U-Net,BRATS_297,misregistration,baseline below minimum
+Hardened U-Net,BRATS_297,motion,baseline below minimum
+Hardened U-Net,BRATS_297,ghosting,baseline below minimum
+Hardened U-Net,BRATS_297,spike,baseline below minimum
+Hardened U-Net,BRATS_297,bias_field,baseline below minimum
+Hardened U-Net,BRATS_297,resolution,baseline below minimum
+Hardened U-Net,BRATS_297,noise,baseline below minimum
+Hardened U-Net,BRATS_297,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_297,misregistration,baseline below minimum
+U-Net,BRATS_338,motion,baseline below minimum
+U-Net,BRATS_338,ghosting,baseline below minimum
+U-Net,BRATS_338,spike,baseline below minimum
+U-Net,BRATS_338,bias_field,baseline below minimum
+U-Net,BRATS_338,resolution,baseline below minimum
+U-Net,BRATS_338,noise,baseline below minimum
+U-Net,BRATS_338,missing_modality,baseline below minimum
+U-Net,BRATS_338,misregistration,baseline below minimum
+U-Net,BRATS_340,motion,baseline below minimum
+U-Net,BRATS_340,ghosting,baseline below minimum
+U-Net,BRATS_340,spike,baseline below minimum
+U-Net,BRATS_340,bias_field,baseline below minimum
+U-Net,BRATS_340,resolution,baseline below minimum
+U-Net,BRATS_340,noise,baseline below minimum
+U-Net,BRATS_340,missing_modality,baseline below minimum
+U-Net,BRATS_340,misregistration,baseline below minimum
+Hardened U-Net,BRATS_338,motion,baseline below minimum
+Hardened U-Net,BRATS_338,ghosting,baseline below minimum
+Hardened U-Net,BRATS_338,spike,baseline below minimum
+Hardened U-Net,BRATS_338,bias_field,baseline below minimum
+Hardened U-Net,BRATS_338,resolution,baseline below minimum
+Hardened U-Net,BRATS_338,noise,baseline below minimum
+Hardened U-Net,BRATS_338,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_338,misregistration,baseline below minimum
+Hardened U-Net,BRATS_340,motion,baseline below minimum
+Hardened U-Net,BRATS_340,ghosting,baseline below minimum
+Hardened U-Net,BRATS_340,spike,baseline below minimum
+Hardened U-Net,BRATS_340,bias_field,baseline below minimum
+Hardened U-Net,BRATS_340,resolution,baseline below minimum
+Hardened U-Net,BRATS_340,noise,baseline below minimum
+Hardened U-Net,BRATS_340,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_340,misregistration,baseline below minimum
+U-Net,BRATS_353,motion,baseline below minimum
+U-Net,BRATS_353,ghosting,baseline below minimum
+U-Net,BRATS_353,spike,baseline below minimum
+U-Net,BRATS_353,bias_field,baseline below minimum
+U-Net,BRATS_353,resolution,baseline below minimum
+U-Net,BRATS_353,noise,baseline below minimum
+U-Net,BRATS_353,missing_modality,baseline below minimum
+U-Net,BRATS_353,misregistration,baseline below minimum
+Hardened U-Net,BRATS_353,motion,baseline below minimum
+Hardened U-Net,BRATS_353,ghosting,baseline below minimum
+Hardened U-Net,BRATS_353,spike,baseline below minimum
+Hardened U-Net,BRATS_353,bias_field,baseline below minimum
+Hardened U-Net,BRATS_353,resolution,baseline below minimum
+Hardened U-Net,BRATS_353,noise,baseline below minimum
+Hardened U-Net,BRATS_353,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_353,misregistration,baseline below minimum
+U-Net,BRATS_373,motion,baseline below minimum
+U-Net,BRATS_373,ghosting,baseline below minimum
+U-Net,BRATS_373,spike,baseline below minimum
+U-Net,BRATS_373,bias_field,baseline below minimum
+U-Net,BRATS_373,resolution,baseline below minimum
+U-Net,BRATS_373,noise,baseline below minimum
+U-Net,BRATS_373,missing_modality,baseline below minimum
+U-Net,BRATS_373,misregistration,baseline below minimum
+Hardened U-Net,BRATS_373,motion,baseline below minimum
+Hardened U-Net,BRATS_373,ghosting,baseline below minimum
+Hardened U-Net,BRATS_373,spike,baseline below minimum
+Hardened U-Net,BRATS_373,bias_field,baseline below minimum
+Hardened U-Net,BRATS_373,resolution,baseline below minimum
+Hardened U-Net,BRATS_373,noise,baseline below minimum
+Hardened U-Net,BRATS_373,missing_modality,baseline below minimum
+Hardened U-Net,BRATS_373,misregistration,baseline below minimum

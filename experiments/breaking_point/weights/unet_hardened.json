@@ -1,0 +1,27 @@
+{
+ "architecture": "unet",
+ "steps": 2400,
+ "batch": 2,
+ "recipe": "recipe.yaml",
+ "minutes": 28.5,
+ "history": [
+  {
+   "step": 800,
+   "Whole tumor": 0.7665,
+   "Tumor core": 0.6018,
+   "Enhancing tumor": 0.4968
+  },
+  {
+   "step": 1600,
+   "Whole tumor": 0.7596,
+   "Tumor core": 0.6095,
+   "Enhancing tumor": 0.5095
+  },
+  {
+   "step": 2400,
+   "Whole tumor": 0.755,
+   "Tumor core": 0.6105,
+   "Enhancing tumor": 0.5272
+  }
+ ]
+}

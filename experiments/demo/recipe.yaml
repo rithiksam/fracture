@@ -1,0 +1,27 @@
+modality: mri
+weights:
+  motion: 0.0336
+  ghosting: 0.0972
+  spike: 0.314
+  resolution: 0.1341
+  noise: 0.2188
+  rotation: 0.1665
+  contrast: 0.0357
+ceilings:
+  motion: 1.0
+  ghosting: 1.0
+  spike: 0.5063
+  resolution: 1.0
+  noise: 0.825
+  rotation: 0.9938
+  contrast: 1.0
+maxima:
+  motion: 12.0
+  ghosting: 2.0
+  spike: 1.5
+  resolution: 12.0
+  noise: 0.5
+  rotation: 60.0
+  contrast: 1.6
+probability: 0.5
+source: hippocampus-search / plain

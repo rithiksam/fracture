@@ -1,0 +1,25 @@
+# Did the recipe work? 44 scans used for nothing else: not training, not the recipe, not the headline.
+name: Hardening check
+task:
+  type: segmentation
+  output: regions
+  regions:
+    Whole tumor: [1, 2, 3]
+    Tumor core: [2, 3]
+    Enhancing tumor: [3]
+profile: mri
+models:
+  - {id: U-Net, loader: "models.py:load", args: {architecture: unet, weights: weights/unet.pt}}
+  - {id: Hardened U-Net, loader: "models.py:load", args: {architecture: unet, weights: weights/unet_hardened.pt}}
+dataset:
+  loader: "data.py:Split"
+  args: {part: confirm}
+failure:
+  metric: dice_drop
+  threshold: 0.2
+artifacts: [motion, ghosting, spike, bias_field, resolution, noise, missing_modality, misregistration]
+search: {strategy: adaptive, resolution: 0.025, verify: 2}
+min_baseline: 0.5
+batch_size: 4
+seed: 42
+output: confirm

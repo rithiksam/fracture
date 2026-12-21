@@ -1,0 +1,26 @@
+# The headline experiment: 100 held-out scans, three architectures, eight artifacts.
+name: The breaking point of brain tumor segmentation
+task:
+  type: segmentation
+  output: regions
+  regions:
+    Whole tumor: [1, 2, 3]
+    Tumor core: [2, 3]
+    Enhancing tumor: [3]
+profile: mri
+models:
+  - {id: U-Net, loader: "models.py:load", args: {architecture: unet, weights: weights/unet.pt}}
+  - {id: SegResNet, loader: "models.py:load", args: {architecture: segresnet, weights: weights/segresnet.pt}}
+  - {id: Swin-UNETR, loader: "models.py:load", args: {architecture: swinunetr, weights: weights/swinunetr.pt}}
+dataset:
+  loader: "data.py:Split"
+  args: {part: heldout}
+failure:
+  metric: dice_drop
+  threshold: 0.2
+artifacts: [motion, ghosting, spike, bias_field, resolution, noise, missing_modality, misregistration]
+search: {strategy: adaptive, resolution: 0.025, verify: 2}
+min_baseline: 0.5
+batch_size: 4
+seed: 42
+output: heldout

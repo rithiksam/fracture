@@ -1,0 +1,715 @@
+{
+ "architectures": {
+  "severity_survived": {
+   "bias_field": {
+    "SegResNet": 0.929,
+    "Swin-UNETR": 0.934,
+    "U-Net": 0.902
+   },
+   "ghosting": {
+    "SegResNet": 0.825,
+    "Swin-UNETR": 0.795,
+    "U-Net": 0.798
+   },
+   "misregistration": {
+    "SegResNet": 0.831,
+    "Swin-UNETR": 0.82,
+    "U-Net": 0.857
+   },
+   "missing_modality": {
+    "SegResNet": 0.742,
+    "Swin-UNETR": 0.818,
+    "U-Net": 0.808
+   },
+   "motion": {
+    "SegResNet": 1.0,
+    "Swin-UNETR": 1.0,
+    "U-Net": 1.0
+   },
+   "noise": {
+    "SegResNet": 0.692,
+    "Swin-UNETR": 0.73,
+    "U-Net": 0.748
+   },
+   "resolution": {
+    "SegResNet": 0.953,
+    "Swin-UNETR": 0.987,
+    "U-Net": 0.952
+   },
+   "spike": {
+    "SegResNet": 0.903,
+    "Swin-UNETR": 0.901,
+    "U-Net": 0.949
+   }
+  },
+  "broke_share": {
+   "bias_field": {
+    "SegResNet": 0.256,
+    "Swin-UNETR": 0.22,
+    "U-Net": 0.321
+   },
+   "ghosting": {
+    "SegResNet": 0.651,
+    "Swin-UNETR": 0.714,
+    "U-Net": 0.655
+   },
+   "misregistration": {
+    "SegResNet": 0.43,
+    "Swin-UNETR": 0.396,
+    "U-Net": 0.357
+   },
+   "missing_modality": {
+    "SegResNet": 0.581,
+    "Swin-UNETR": 0.429,
+    "U-Net": 0.488
+   },
+   "motion": {
+    "SegResNet": 0.0,
+    "Swin-UNETR": 0.0,
+    "U-Net": 0.0
+   },
+   "noise": {
+    "SegResNet": 0.965,
+    "Swin-UNETR": 0.879,
+    "U-Net": 0.845
+   },
+   "resolution": {
+    "SegResNet": 0.151,
+    "Swin-UNETR": 0.121,
+    "U-Net": 0.226
+   },
+   "spike": {
+    "SegResNet": 0.349,
+    "Swin-UNETR": 0.319,
+    "U-Net": 0.202
+   }
+  },
+  "motion_comparisons": [
+   {
+    "artifact": "motion",
+    "a": "U-Net",
+    "b": "SegResNet",
+    "cases": 83,
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0,
+    "p_adjusted": 1.0
+   },
+   {
+    "artifact": "motion",
+    "a": "U-Net",
+    "b": "Swin-UNETR",
+    "cases": 84,
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0,
+    "p_adjusted": 1.0
+   },
+   {
+    "artifact": "motion",
+    "a": "SegResNet",
+    "b": "Swin-UNETR",
+    "cases": 86,
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0,
+    "p_adjusted": 1.0
+   }
+  ],
+  "significant_comparisons": 4,
+  "comparisons": 24
+ },
+ "clean_dice": {
+  "SegResNet": {
+   "dice": 0.707,
+   "dice:Whole tumor": 0.789,
+   "dice:Tumor core": 0.696,
+   "dice:Enhancing tumor": 0.632
+  },
+  "Swin-UNETR": {
+   "dice": 0.713,
+   "dice:Whole tumor": 0.805,
+   "dice:Tumor core": 0.688,
+   "dice:Enhancing tumor": 0.642
+  },
+  "U-Net": {
+   "dice": 0.678,
+   "dice:Whole tumor": 0.757,
+   "dice:Tumor core": 0.66,
+   "dice:Enhancing tumor": 0.615
+  }
+ },
+ "usable_scans": {
+  "SegResNet": 86,
+  "Swin-UNETR": 91,
+  "U-Net": 84
+ },
+ "structure_size": {
+  "dice": {
+   "Whole tumor": {
+    "scans": 90,
+    "median_ml": 80.3,
+    "survived_by_size": {
+     "smallest": 0.873,
+     "middle": 0.905,
+     "largest": 0.935
+    },
+    "spearman": 0.389,
+    "spearman_95": [
+     0.218,
+     0.531
+    ],
+    "spearman_p": 0.00015
+   },
+   "Tumor core": {
+    "scans": 89,
+    "median_ml": 27.8,
+    "survived_by_size": {
+     "smallest": 0.825,
+     "middle": 0.872,
+     "largest": 0.924
+    },
+    "spearman": 0.478,
+    "spearman_95": [
+     0.293,
+     0.625
+    ],
+    "spearman_p": 2.2e-06
+   },
+   "Enhancing tumor": {
+    "scans": 77,
+    "median_ml": 12.0,
+    "survived_by_size": {
+     "smallest": 0.784,
+     "middle": 0.843,
+     "largest": 0.869
+    },
+    "spearman": 0.423,
+    "spearman_95": [
+     0.2,
+     0.643
+    ],
+    "spearman_p": 0.00013
+   }
+  },
+  "surface_dice": {
+   "Whole tumor": {
+    "scans": 90,
+    "median_ml": 80.3,
+    "survived_by_size": {
+     "smallest": 0.84,
+     "middle": 0.834,
+     "largest": 0.866
+    },
+    "spearman": 0.103,
+    "spearman_95": [
+     -0.08,
+     0.299
+    ],
+    "spearman_p": 0.33
+   },
+   "Tumor core": {
+    "scans": 89,
+    "median_ml": 27.8,
+    "survived_by_size": {
+     "smallest": 0.792,
+     "middle": 0.819,
+     "largest": 0.869
+    },
+    "spearman": 0.413,
+    "spearman_95": [
+     0.214,
+     0.576
+    ],
+    "spearman_p": 5.7e-05
+   },
+   "Enhancing tumor": {
+    "scans": 77,
+    "median_ml": 12.0,
+    "survived_by_size": {
+     "smallest": 0.783,
+     "middle": 0.826,
+     "largest": 0.866
+    },
+    "spearman": 0.394,
+    "spearman_95": [
+     0.167,
+     0.616
+    ],
+    "spearman_p": 0.00039
+   }
+  }
+ },
+ "confidence": {
+  "U-Net": {
+   "failures": 984,
+   "silent_share": 0.742,
+   "silent_by_artifact": {
+    "bias_field": 0.636,
+    "ghosting": 0.507,
+    "misregistration": 0.766,
+    "missing_modality": 0.718,
+    "noise": 1.0,
+    "resolution": 0.961,
+    "spike": 0.415
+   },
+   "median_confidence_clean": 0.932,
+   "median_confidence_failed": 0.915,
+   "detects_failures_auroc": 0.598,
+   "auroc_95": [
+    0.55,
+    0.641
+   ],
+   "auroc_by_artifact": {
+    "bias_field": 0.795,
+    "ghosting": 0.834,
+    "misregistration": 0.646,
+    "missing_modality": 0.641,
+    "motion": NaN,
+    "noise": 0.214,
+    "resolution": 0.689,
+    "spike": 0.869
+   }
+  },
+  "SegResNet": {
+   "failures": 1141,
+   "silent_share": 0.85,
+   "silent_by_artifact": {
+    "bias_field": 0.76,
+    "ghosting": 0.677,
+    "misregistration": 0.875,
+    "missing_modality": 0.959,
+    "noise": 0.997,
+    "resolution": 1.0,
+    "spike": 0.417
+   },
+   "median_confidence_clean": 0.929,
+   "median_confidence_failed": 0.92,
+   "detects_failures_auroc": 0.445,
+   "auroc_95": [
+    0.402,
+    0.482
+   ],
+   "auroc_by_artifact": {
+    "bias_field": 0.668,
+    "ghosting": 0.771,
+    "misregistration": 0.536,
+    "missing_modality": 0.321,
+    "motion": NaN,
+    "noise": 0.102,
+    "resolution": 0.65,
+    "spike": 0.764
+   }
+  },
+  "Swin-UNETR": {
+   "failures": 1096,
+   "silent_share": 0.714,
+   "silent_by_artifact": {
+    "bias_field": 0.676,
+    "ghosting": 0.524,
+    "misregistration": 0.749,
+    "missing_modality": 0.738,
+    "noise": 0.98,
+    "resolution": 1.0,
+    "spike": 0.288
+   },
+   "median_confidence_clean": 0.917,
+   "median_confidence_failed": 0.899,
+   "detects_failures_auroc": 0.582,
+   "auroc_95": [
+    0.536,
+    0.626
+   ],
+   "auroc_by_artifact": {
+    "bias_field": 0.713,
+    "ghosting": 0.829,
+    "misregistration": 0.663,
+    "missing_modality": 0.531,
+    "motion": NaN,
+    "noise": 0.177,
+    "resolution": 0.565,
+    "spike": 0.822
+   }
+  }
+ },
+ "missing_sequences": {
+  "cases": {
+   "FLAIR": 22,
+   "T1Gd": 25,
+   "T1w": 18,
+   "T2w": 26
+  },
+  "broke_share": {
+   "FLAIR": {
+    "SegResNet": 1.0,
+    "Swin-UNETR": 0.545,
+    "U-Net": 0.8
+   },
+   "T1Gd": {
+    "SegResNet": 0.88,
+    "Swin-UNETR": 0.76,
+    "U-Net": 0.75
+   },
+   "T1w": {
+    "SegResNet": 0.0,
+    "Swin-UNETR": 0.167,
+    "U-Net": 0.0
+   },
+   "T2w": {
+    "SegResNet": 0.308,
+    "Swin-UNETR": 0.192,
+    "U-Net": 0.32
+   }
+  },
+  "severity_survived": {
+   "FLAIR": {
+    "SegResNet": 0.605,
+    "Swin-UNETR": 0.836,
+    "U-Net": 0.815
+   },
+   "T1Gd": {
+    "SegResNet": 0.604,
+    "Swin-UNETR": 0.652,
+    "U-Net": 0.65
+   },
+   "T1w": {
+    "SegResNet": 1.0,
+    "Swin-UNETR": 0.961,
+    "U-Net": 1.0
+   },
+   "T2w": {
+    "SegResNet": 0.904,
+    "Swin-UNETR": 0.919,
+    "U-Net": 0.888
+   }
+  }
+ },
+ "motion_damage": {
+  "0.1": {
+   "median": 0.006,
+   "p90": 0.022,
+   "max": 0.129
+  },
+  "0.2": {
+   "median": 0.011,
+   "p90": 0.04,
+   "max": 0.16
+  },
+  "0.3": {
+   "median": 0.015,
+   "p90": 0.05,
+   "max": 0.178
+  },
+  "0.4": {
+   "median": 0.017,
+   "p90": 0.059,
+   "max": 0.187
+  },
+  "0.5": {
+   "median": 0.019,
+   "p90": 0.067,
+   "max": 0.191
+  },
+  "0.6": {
+   "median": 0.022,
+   "p90": 0.072,
+   "max": 0.182
+  },
+  "0.7": {
+   "median": 0.021,
+   "p90": 0.075,
+   "max": 0.173
+  },
+  "0.8": {
+   "median": 0.022,
+   "p90": 0.076,
+   "max": 0.168
+  },
+  "0.9": {
+   "median": 0.022,
+   "p90": 0.079,
+   "max": 0.171
+  },
+  "1.0": {
+   "median": 0.022,
+   "p90": 0.079,
+   "max": 0.17
+  }
+ },
+ "adaptive_against_grid": {
+  "searches": 2088,
+  "adaptive_later_than_grid": 2,
+  "grid_missed_a_failure": 1,
+  "adaptive_missed_a_failure": 2,
+  "adaptive_inferences": 17287,
+  "grid_inferences": 20880
+ },
+ "search_study": {
+  "levels": 40,
+  "searches": 296,
+  "broke": 120,
+  "not_monotonic": 2,
+  "methods": {
+   "grid of 40": {
+    "inferences": 40.0,
+    "exact": 1.0,
+    "mean_error": 0.0,
+    "worst_error": 0.0,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 1.0,
+    "saving": 0.0
+   },
+   "grid of 5": {
+    "inferences": 5.0,
+    "exact": 0.6588,
+    "mean_error": 0.0888,
+    "worst_error": 0.175,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 0.0,
+    "saving": 0.875
+   },
+   "grid of 10": {
+    "inferences": 10.0,
+    "exact": 0.7399,
+    "mean_error": 0.0354,
+    "worst_error": 0.075,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 0.0,
+    "saving": 0.75
+   },
+   "bisection": {
+    "inferences": 3.1689,
+    "exact": 0.9932,
+    "mean_error": 0.0027,
+    "worst_error": 0.275,
+    "missed": 1,
+    "searches": 296,
+    "exact_when_not_monotonic": 0.0,
+    "saving": 0.9208
+   },
+   "adaptive, caution 0": {
+    "inferences": 6.2162,
+    "exact": 0.9966,
+    "mean_error": 0.0004,
+    "worst_error": 0.05,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 0.5,
+    "saving": 0.8446
+   },
+   "adaptive, caution 0.25": {
+    "inferences": 6.2399,
+    "exact": 0.9966,
+    "mean_error": 0.0004,
+    "worst_error": 0.05,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 0.5,
+    "saving": 0.844
+   },
+   "adaptive, caution 0.5": {
+    "inferences": 6.3243,
+    "exact": 1.0,
+    "mean_error": 0.0,
+    "worst_error": 0.0,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 1.0,
+    "saving": 0.8419
+   },
+   "adaptive, caution 0.75": {
+    "inferences": 6.5101,
+    "exact": 1.0,
+    "mean_error": 0.0,
+    "worst_error": 0.0,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 1.0,
+    "saving": 0.8372
+   },
+   "adaptive, caution 1": {
+    "inferences": 6.8311,
+    "exact": 1.0,
+    "mean_error": 0.0,
+    "worst_error": 0.0,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 1.0,
+    "saving": 0.8292
+   },
+   "adaptive, caution 1.5": {
+    "inferences": 7.7095,
+    "exact": 1.0,
+    "mean_error": 0.0,
+    "worst_error": 0.0,
+    "missed": 0,
+    "searches": 296,
+    "exact_when_not_monotonic": 1.0,
+    "saving": 0.8073
+   }
+  }
+ },
+ "hardening": {
+  "clean_dice": {
+   "Hardened U-Net": {
+    "dice": 0.624,
+    "dice:Whole tumor": 0.734,
+    "dice:Tumor core": 0.577,
+    "dice:Enhancing tumor": 0.547
+   },
+   "U-Net": {
+    "dice": 0.651,
+    "dice:Whole tumor": 0.751,
+    "dice:Tumor core": 0.597,
+    "dice:Enhancing tumor": 0.594
+   }
+  },
+  "clean_dice_change": {
+   "scans": 44,
+   "mean": -0.0264,
+   "mean_95": [
+    -0.036,
+    -0.016
+   ],
+   "scans_worse": 36
+  },
+  "failures": {
+   "Hardened U-Net": 33,
+   "U-Net": 98
+  },
+  "searches": {
+   "Hardened U-Net": 288,
+   "U-Net": 280
+  },
+  "severity_survived": {
+   "bias_field": {
+    "Hardened U-Net": 0.992,
+    "U-Net": 0.928
+   },
+   "ghosting": {
+    "Hardened U-Net": 0.926,
+    "U-Net": 0.809
+   },
+   "misregistration": {
+    "Hardened U-Net": 0.853,
+    "U-Net": 0.814
+   },
+   "missing_modality": {
+    "Hardened U-Net": 0.892,
+    "U-Net": 0.778
+   },
+   "motion": {
+    "Hardened U-Net": 1.0,
+    "U-Net": 1.0
+   },
+   "noise": {
+    "Hardened U-Net": 1.0,
+    "U-Net": 0.76
+   },
+   "resolution": {
+    "Hardened U-Net": 0.986,
+    "U-Net": 0.949
+   },
+   "spike": {
+    "Hardened U-Net": 0.99,
+    "U-Net": 0.971
+   }
+  },
+  "comparison": [
+   {
+    "artifact": "motion",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "p": 1.0,
+    "p_adjusted": 1.0
+   },
+   {
+    "artifact": "ghosting",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.1157,
+    "low": -0.1643,
+    "high": -0.0693,
+    "p": 0.0,
+    "p_adjusted": 0.0004
+   },
+   {
+    "artifact": "spike",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.0193,
+    "low": -0.0471,
+    "high": 0.0021,
+    "p": 0.2501,
+    "p_adjusted": 0.5002
+   },
+   {
+    "artifact": "bias_field",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.0643,
+    "low": -0.1136,
+    "high": -0.0221,
+    "p": 0.0083,
+    "p_adjusted": 0.0498
+   },
+   {
+    "artifact": "resolution",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.0371,
+    "low": -0.0743,
+    "high": -0.0086,
+    "p": 0.0306,
+    "p_adjusted": 0.1226
+   },
+   {
+    "artifact": "noise",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.24,
+    "low": -0.305,
+    "high": -0.1786,
+    "p": 0.0,
+    "p_adjusted": 0.0004
+   },
+   {
+    "artifact": "missing_modality",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.1107,
+    "low": -0.2,
+    "high": -0.0293,
+    "p": 0.0154,
+    "p_adjusted": 0.0772
+   },
+   {
+    "artifact": "misregistration",
+    "a": "U-Net",
+    "b": "Hardened U-Net",
+    "cases": 35,
+    "difference": -0.035,
+    "low": -0.0814,
+    "high": -0.0021,
+    "p": 0.0843,
+    "p_adjusted": 0.253
+   }
+  ]
+ }
+}

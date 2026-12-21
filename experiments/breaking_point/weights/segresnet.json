@@ -1,0 +1,27 @@
+{
+ "architecture": "segresnet",
+ "steps": 2400,
+ "batch": 2,
+ "recipe": null,
+ "minutes": 44.7,
+ "history": [
+  {
+   "step": 800,
+   "Whole tumor": 0.721,
+   "Tumor core": 0.581,
+   "Enhancing tumor": 0.4762
+  },
+  {
+   "step": 1600,
+   "Whole tumor": 0.8015,
+   "Tumor core": 0.6187,
+   "Enhancing tumor": 0.5444
+  },
+  {
+   "step": 2400,
+   "Whole tumor": 0.81,
+   "Tumor core": 0.6387,
+   "Enhancing tumor": 0.5617
+  }
+ ]
+}
