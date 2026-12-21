@@ -20,7 +20,7 @@ We trained U-Net, SegResNet and Swin-UNETR the same way on brain tumor MRI from 
 Segmentation Decathlon. Then Fracture searched for the breaking point of each, under eight
 artifacts, on 100 patients that none of them had seen: 2,088 searches and 17,287 inferences.
 
-![The enhancing tumor of one patient as U-Net segments it, clean and with 24% noise](docs/figures/brain_3d.png)
+![The enhancing tumor of one patient as U-Net segments it, clean and with 24% noise](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/brain_3d.png)
 
 SegResNet scores second best on clean scans and is the least robust. Swin-UNETR survives 1.5
 points more of the severity range (95% interval 0.2 to 2.7). The largest single gap is a missing
@@ -32,7 +32,7 @@ than a correct one.
 
 Training on the failures cut the U-Net's broken searches from 98 to 33 on 44 more unseen patients,
 and cost 0.026 of clean Dice. Simulated head motion up to 12 mm broke nothing, which says more
-about the simulator than about the networks. The [experiment page](experiments/breaking_point)
+about the simulator than about the networks. The [experiment page](https://github.com/rithiksam/fracture/tree/main/experiments/breaking_point)
 explains that, covers structure size and the cost of the search, and describes a problem with the
 dataset: its 484 volumes come from 293 brains, and 94 pairs are the same scan with different
 labels.
@@ -49,17 +49,17 @@ tested both on 50 patients that neither the networks nor the search had seen.
 | Searches that found a failure | 270 of 400 | 40 of 400 |
 | Severity an average case survives | 71% | 98% |
 
-![Share of cases still intact as severity rises, for eight artifacts](docs/figures/hippocampus_model_comparison.svg)
+![Share of cases still intact as severity rises, for eight artifacts](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/hippocampus_model_comparison.svg)
 
 The difference in severity survived is 27.5 points (95% interval 25.9 to 29.0, same 50 patients).
 Both networks are tested on the same kinds of simulated artifact that the recipe trains on, so
 this shows that the loop works, not that the network is ready for a scanner it has never met. The
-[experiment page](experiments/demo) has the steps and how patients were kept apart.
+[experiment page](https://github.com/rithiksam/fracture/tree/main/experiments/demo) has the steps and how patients were kept apart.
 
 The plain network also shows why confidence is a poor alarm. As its damage approaches total, its
 confidence climbs back to normal:
 
-![Confidence against Dice lost for both networks](docs/figures/hippocampus_silent_failures.svg)
+![Confidence against Dice lost for both networks](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/hippocampus_silent_failures.svg)
 
 ## Which part of the scan did it?
 
@@ -68,7 +68,7 @@ the image until it has a small region whose damage still causes the failure, and
 whose repair undoes it. No block of either can be dropped. Here, cleaning the right 1% of the
 tissue cuts the Dice lost from 0.220 to 0.120, and the case passes again.
 
-![The smallest damage that causes a failure and the smallest repair that undoes it](docs/figures/hippocampus_localize.png)
+![The smallest damage that causes a failure and the smallest repair that undoes it](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/hippocampus_localize.png)
 
 ## Harmless alone, not together
 
@@ -76,7 +76,7 @@ Real scans rarely have one problem at a time. Fracture takes two artifacts, each
 severity the network survives, and applies both. The hardened network shrugs off nearly everything
 above, yet a spike and noise together break it on all six demo scans:
 
-![Share of cases broken by pairs of artifacts](docs/figures/hippocampus_compound.svg)
+![Share of cases broken by pairs of artifacts](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/hippocampus_compound.svg)
 
 ## Not only scans
 
@@ -85,7 +85,7 @@ that none of them was trained on. Blurring by 1.2% of the image width is enough 
 MobileNetV3's correct answers. ConvNeXt-T survives 9.9 points more of the severity range than
 MobileNetV3 (95% interval 7.7 to 12.2, the 66 photos both get right).
 
-![Share of photos still classified correctly as severity rises](docs/figures/classifiers_model_comparison.svg)
+![Share of photos still classified correctly as severity rises](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/classifiers_model_comparison.svg)
 
 ## Use it on your model
 
@@ -111,7 +111,7 @@ fracture scan --config experiment.yaml
 fracture serve --results ./results
 ```
 
-See [examples](examples) and the [configuration reference](docs/configuration.md).
+See [examples](https://github.com/rithiksam/fracture/tree/main/examples) and the [configuration reference](https://github.com/rithiksam/fracture/blob/main/docs/configuration.md).
 
 ## What you can ask
 
@@ -150,8 +150,8 @@ fails.
 - **No ground truth, no accuracy claims.** Without labels, Fracture measures disagreement with the
   clean prediction and says so everywhere.
 
-The details and the statistics are in [docs/method.md](docs/method.md). To add an artifact, see
-[docs/extending.md](docs/extending.md).
+The details and the statistics are in [docs/method.md](https://github.com/rithiksam/fracture/blob/main/docs/method.md). To add an artifact, see
+[docs/extending.md](https://github.com/rithiksam/fracture/blob/main/docs/extending.md).
 
 ## Limits
 

@@ -40,6 +40,11 @@ dependencies = [
   "uvicorn>=0.29",
 ]
 
+[project.urls]
+Homepage = "https://github.com/rithiksam/fracture"
+Source = "https://github.com/rithiksam/fracture"
+Issues = "https://github.com/rithiksam/fracture/issues"
+
 [project.optional-dependencies]
 # MONAI 1.6 imports torch.jit.interface, which torch 2.16 removed.
 monai = ["monai>=1.4", "torch<2.16"]
