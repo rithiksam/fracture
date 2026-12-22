@@ -49,6 +49,21 @@ adapter gives the same labels as FastSurfer's command line.
   the median simulated visible damage reaches the 90th percentile of the real "more motion"
   scans. This uses images only.
 
+### Changed before any network saw a moving or simulated scan
+
+The range rule found no level. Two movements never look as damaged as real nodding: over
+the first 40 people the median visible damage rises to 0.0091 at 2.2 mm and then levels off,
+at 0.0109 by 6 mm. That is the median of the real "some motion" scans (0.011). The real
+"more motion" scans have a median of 0.022 and a 90th percentile of 0.041. More amplitude
+cannot close the gap, because with two movements the block of k-space that holds the
+center, a third of it, always comes from a head in its first position.
+
+MR-ART's participants nodded 5 times in "some motion" and 10 times in "more motion".
+Fracture's motion now takes a number of movements. Measured on the first 6 people, the
+median visible damage with ten is 0.017 at 1 mm, 0.027 at 2 mm, 0.039 at 4 mm and 0.051
+at 8 mm, so the rule gives 6 mm. The sweep uses ten movements at 0.5, 1, 2, 4 and 6 mm,
+denser at the low end, where most real scans fall. Nothing else changed.
+
 ## What checking against real scans changed before any network ran
 
 The sidecars say every scan is a sagittal 3D MPRAGE from a Siemens Prisma with in-plane phase

@@ -1,0 +1,33 @@
+# FastSurfer on the still scans of the first 40 study subjects, under simulated head motion
+# with ten movements, at 0.5, 1, 2, 4 and 6 mm. README.md says how these were chosen.
+name: FastSurfer under simulated head motion
+task:
+  type: segmentation
+  output: labels
+  regions:
+    Cortex: [1]
+    White matter: [2]
+    Hippocampus: [3]
+    Amygdala: [4]
+    Thalamus: [5]
+    Caudate: [6]
+    Putamen: [7]
+    Pallidum: [8]
+    Lateral ventricles: [9]
+    Cerebellum: [10]
+    Brainstem: [11]
+profile: mri
+models:
+  - {id: FastSurfer, loader: "fastsurfer.py:load"}
+dataset:
+  loader: "data.py:Still"
+  args: {limit: 40}
+failure:
+  metric: dice_drop
+  threshold: 0.05
+artifacts: {motion: {maximum: 6, movements: 10}}
+search: {strategy: exhaustive, levels: [0.083333, 0.166667, 0.333333, 0.666667, 1]}
+batch_size: 1
+workers: 2  # a full-size scan with simulated motion briefly needs about 0.6 GB
+seed: 42
+output: simulated
