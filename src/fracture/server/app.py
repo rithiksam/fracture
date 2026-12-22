@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from ..results import Results
 from . import payloads
 
-_KINDS = {"image": "image", "codes": "codes"}
+_KINDS = ("image", "codes", "surface")
 
 
 def slug(name: str) -> str:
@@ -85,11 +85,13 @@ def create_app(results: dict[str, Results]) -> FastAPI:
         return ladder(name, key)["ladder"]
 
     @app.get("/data/{name}/specimens/{key}/{kind}.nii.gz")
-    def volume(name: str, key: str, kind: str) -> Response:
+    def specimen_volume(name: str, key: str, kind: str) -> Response:
         if kind not in _KINDS:
-            raise HTTPException(404, "Volumes are called image and codes")
+            raise HTTPException(404, "Volumes are called image, codes and surface")
+        if not (volume := ladder(name, key)[kind]):
+            raise HTTPException(404, "This image has no air around it, so there is no surface")
         # Identity encoding: the body is already a .nii.gz file, not a compressed response.
-        return Response(ladder(name, key)[kind], media_type="application/octet-stream", headers={"Content-Encoding": "identity"})  # fmt: skip
+        return Response(volume, media_type="application/octet-stream", headers={"Content-Encoding": "identity"})  # fmt: skip
 
     films: dict[tuple[str, str], bytes] = {}
     drawing = Lock()

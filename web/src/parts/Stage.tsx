@@ -1,10 +1,31 @@
 import { Suspense, lazy, useState } from "react";
 import { type Artifact, type Ladder, specimenUrl, useData } from "../data";
+import { BrainViewer } from "./BrainViewer";
 import { CODE_LEGEND } from "./legend";
 import { SeverityTrack } from "./SeverityTrack";
-import type { View } from "./FilmViewer";
 
 const FilmViewer = lazy(() => import("./FilmViewer"));
+
+type View = "cut" | "glass" | "slices";
+const VIEWS: [View, string][] = [["cut", "Cut open"], ["glass", "Glass"], ["slices", "Slices"]];
+
+export const describe = (ladder: Ladder, index: number, artifact: Artifact) => {
+  const step = ladder.steps[index]!;
+  return `${ladder.channel} scan of ${ladder.sample} with ${artifact.title.toLowerCase()} at ${step.label}. ${ladder.region} prediction by ${ladder.model} is ${step.failed ? "broken" : "intact"}.`;
+};
+
+export function Legend({ ladder }: { ladder: Ladder }) {
+  return (
+    <ul className="codes" aria-label={`Colors, for ${ladder.region}`}>
+      {CODE_LEGEND.map(([name, color]) => (
+        <li key={name}>
+          <i style={{ background: color }} />
+          {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 interface Props {
   run: string;
@@ -13,15 +34,14 @@ interface Props {
   /** Severity to open at; the viewer snaps to the nearest step. */
   start: number;
   onStep?: (ladder: Ladder, index: number) => void;
-  initialView?: View;
   film?: string;
 }
 
-/** Viewer, legend and severity track: one instrument, used on the overview and case pages. */
-export function Stage({ run, specimen, artifact, start, onStep, initialView = "planes", film }: Props) {
+/** Viewer, legend and severity track of one case. */
+export function Stage({ run, specimen, artifact, start, onStep, film }: Props) {
   const { data: ladder, error } = useData<Ladder>(specimenUrl(run, specimen, "ladder.json"));
   const [chosen, setChosen] = useState<number | null>(null);
-  const [view, setView] = useState<View>(initialView);
+  const [view, setView] = useState<View>("cut");
 
   if (error || !ladder) {
     return (
@@ -35,36 +55,31 @@ export function Stage({ run, specimen, artifact, start, onStep, initialView = "p
   }
   const opening = ladder.steps.findIndex((s) => s.severity >= start - 1e-6);
   const index = chosen ?? (opening < 0 ? ladder.steps.length - 1 : opening);
-  const step = ladder.steps[index]!;
   const change = (next: number) => {
     setChosen(next);
     onStep?.(ladder, next);
   };
-  const label = `${ladder.channel} scan of ${ladder.sample} with ${artifact.title.toLowerCase()} at ${step.label}. ${ladder.region} prediction by ${ladder.model} is ${step.failed ? "broken" : "intact"}.`;
+  const shared = { run, specimen, ladder, index, label: describe(ladder, index, artifact) };
   return (
     <div className="stage">
-      <Suspense fallback={<div className="film" data-state="waiting" />}>
-        <FilmViewer run={run} specimen={specimen} ladder={ladder} index={index} view={view} label={label} />
-      </Suspense>
+      {view === "slices" ? (
+        <Suspense fallback={<div className="film" data-state="waiting" />}>
+          <FilmViewer {...shared} />
+        </Suspense>
+      ) : (
+        <BrainViewer {...shared} glass={view === "glass"} ground="#14161B" />
+      )}
       <div className="stage-tools">
-        <ul className="codes" aria-label={`Colors, for ${ladder.region}`}>
-          {CODE_LEGEND.map(([name, color]) => (
-            <li key={name}>
-              <i style={{ background: color }} />
-              {name}
-            </li>
-          ))}
-        </ul>
+        <Legend ladder={ladder} />
         <div className="views" role="group" aria-label="View">
-          <button type="button" aria-pressed={view === "planes"} onClick={() => setView("planes")}>
-            Slices
-          </button>
-          <button type="button" aria-pressed={view === "head"} onClick={() => setView("head")}>
-            3D
-          </button>
+          {VIEWS.map(([name, title]) => (
+            <button key={name} type="button" aria-pressed={view === name} onClick={() => setView(name)}>
+              {title}
+            </button>
+          ))}
         </div>
       </div>
-      <SeverityTrack steps={ladder.steps} index={index} onChange={change} quantity={artifact.quantity} onFilm />
+      <SeverityTrack steps={ladder.steps} index={index} onChange={change} quantity={artifact.quantity} />
     </div>
   );
 }

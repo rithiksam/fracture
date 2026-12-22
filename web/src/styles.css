@@ -172,25 +172,88 @@ select {
 }
 
 /* Overview ----------------------------------------------------------------------------- */
-.hero {
+/* The opening scene fills the window. Words and controls lie over the picture, which has no frame. */
+.theater {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(300px, 5fr) 8fr;
-  gap: clamp(24px, 4vw, 64px);
-  align-items: end;
-  padding: clamp(16px, 3vw, 40px) 0 0 var(--gutter);
+  grid-template: 1fr auto / minmax(0, 1fr);
+  height: clamp(600px, calc(100svh - 64px), 980px);
+  overflow: hidden;
 }
-.hero-words {
+.theater .film {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+.theater-words {
+  position: relative;
+  align-self: center;
   display: grid;
-  gap: 22px;
-  padding-bottom: clamp(16px, 5vw, 72px);
+  gap: 20px;
+  width: min(29rem, 38vw);
+  margin-left: var(--gutter);
+  pointer-events: none;
+}
+.theater-words h1 {
+  font-size: clamp(2rem, 1rem + 2.35vw, 3.3rem);
+}
+.theater-words p {
+  color: var(--quiet);
+}
+.theater-note {
+  position: absolute;
+  inset: 45% 14% auto auto;
+  color: var(--quiet);
+}
+.gauges {
+  display: flex;
+  gap: 36px;
+  margin-top: 8px;
+}
+.gauges div {
+  display: flex;
+  flex-direction: column;
+}
+.gauges dd {
+  font-size: 2.9rem;
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+.gauges dd.broken {
+  color: var(--break);
+}
+.gauges dt {
+  color: var(--quiet);
+  font-size: 0.92rem;
+}
+.theater-desk {
+  position: relative;
+  padding: 0 calc(var(--gutter) - 24px) 10px;
+  background: linear-gradient(transparent, var(--ground) 46%);
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.picks select {
+  padding: 4px 8px;
+  border-color: var(--edge);
+}
+.theater-more {
+  position: absolute;
+  top: 18px;
+  right: var(--gutter);
 }
 .plain-hero {
   display: grid;
   gap: 12px;
   padding: 48px var(--gutter);
-}
-.hero .stage {
-  border-radius: 6px 0 0 6px;
 }
 .warning {
   margin: 32px var(--gutter) 0;
@@ -406,6 +469,13 @@ td small {
 }
 .film[data-state="waiting"] canvas {
   opacity: 0;
+}
+.brain {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.brain:active {
+  cursor: grabbing;
 }
 .film-note {
   position: absolute;
@@ -733,15 +803,32 @@ pre {
 }
 
 @media (max-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-right: var(--gutter);
+  .theater {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
   }
-  .hero-words {
-    padding-bottom: 8px;
+  .theater .film {
+    position: relative;
+    order: 1;
+    height: min(96vw, 60svh);
   }
-  .hero .stage {
-    border-radius: 6px;
+  .theater-words {
+    width: auto;
+    margin: 16px var(--gutter) 0;
+    pointer-events: auto;
+  }
+  .theater-desk {
+    order: 2;
+    background: none;
+    padding-inline: 0;
+  }
+  .theater-more {
+    position: static;
+    order: 3;
+    margin: 4px var(--gutter) 0;
+    align-self: start;
   }
   .specimen-grid {
     grid-template-columns: minmax(0, 1fr);

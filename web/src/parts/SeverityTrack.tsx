@@ -6,7 +6,8 @@ interface Props {
   index: number;
   onChange: (index: number) => void;
   quantity: string;
-  onFilm?: boolean;
+  /** Plays from the start to this step once, unless someone takes over. */
+  playTo?: number | null;
 }
 
 const DROP = 11;
@@ -14,10 +15,16 @@ const HEIGHT = 64;
 const BASE = 34;
 
 /** A slider whose track is the result: it is knocked out of line wherever the model is broken. */
-export function SeverityTrack({ steps, index, onChange, quantity, onFilm }: Props) {
+export function SeverityTrack({ steps, index, onChange, quantity, playTo = null }: Props) {
   const frame = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(600);
-  const [playing, setPlaying] = useState(false);
+  /** The step to stop at while playing. */
+  const [until, setUntil] = useState<number | null>(null);
+  const playing = until !== null;
+
+  useEffect(() => {
+    if (playTo !== null) setUntil(playTo);
+  }, [playTo]);
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => entry && setWidth(entry.contentRect.width));
@@ -26,13 +33,13 @@ export function SeverityTrack({ steps, index, onChange, quantity, onFilm }: Prop
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    if (until === null) return;
     const timer = setTimeout(() => {
-      if (index >= steps.length - 1) setPlaying(false);
+      if (index >= until) setUntil(null);
       else onChange(index + 1);
     }, 170);
     return () => clearTimeout(timer);
-  }, [playing, index, steps.length, onChange]);
+  }, [until, index, onChange]);
 
   const x = (severity: number) => 8 + severity * (width - 16);
   // Consecutive steps with the same verdict form one piece of track.
@@ -57,20 +64,20 @@ export function SeverityTrack({ steps, index, onChange, quantity, onFilm }: Prop
     const next = event.key === "Home" ? 0 : event.key === "End" ? steps.length - 1 : jump ? index + jump : null;
     if (next === null) return;
     event.preventDefault();
-    setPlaying(false);
+    setUntil(null);
     onChange(Math.min(steps.length - 1, Math.max(0, next)));
   };
 
   const step = steps[index]!;
   const handle = { x: x(step.severity), y: BASE + (step.failed ? DROP : 0) };
   return (
-    <div className={onFilm ? "track on-film" : "track"}>
+    <div className="track">
       <button
         type="button"
         className="play"
         onClick={() => {
           if (!playing && index >= steps.length - 1) onChange(0);
-          setPlaying(!playing);
+          setUntil(playing ? null : steps.length - 1);
         }}
       >
         {playing ? "Pause" : "Play"}
@@ -88,7 +95,7 @@ export function SeverityTrack({ steps, index, onChange, quantity, onFilm }: Prop
         onKeyDown={move}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
-          setPlaying(false);
+          setUntil(null);
           pick(event);
         }}
         onPointerMove={(event) => event.buttons === 1 && pick(event)}

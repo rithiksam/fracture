@@ -1,4 +1,4 @@
-"""Fracture from Python, on the two networks and six MRI volumes that ship with the package."""
+"""Fracture from Python, on the two networks and four brain tumor scans that ship with the package."""
 
 from fracture import Fracture, SegmentationTask
 from fracture.datasets import demo_dataset
@@ -7,8 +7,10 @@ from fracture.profiles import MRIProfile
 
 lab = Fracture(
     model=[load("plain"), load("hardened")],  # or your own torch.nn.Module
-    task=SegmentationTask({"Anterior hippocampus": 1, "Posterior hippocampus": 2}),
-    profile=MRIProfile(["motion", "ghosting", "noise"]),
+    task=SegmentationTask(
+        {"Whole tumor": [1, 2, 3], "Tumor core": [2, 3], "Enhancing tumor": [3]}, output="regions"
+    ),
+    profile=MRIProfile(["noise", "ghosting", "missing_modality"]),
 )
 
 results = lab.scan(

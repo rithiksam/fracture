@@ -73,17 +73,17 @@ def _print_summary(results) -> None:
 @app.command()
 def demo(
     output: Annotated[Path, typer.Option("--output", "-o")] = Path("fracture-demo"),
-    cases: Annotated[int, typer.Option(help="MRI volumes to test, up to 6")] = 6,
+    cases: Annotated[int, typer.Option(help="Patients to test, up to 4")] = 4,
     serve: Annotated[bool, typer.Option(help="Open the Failure Atlas afterwards")] = True,
 ) -> None:
-    """Break two real networks on real MRI. No download, a minute or two on a laptop."""
+    """Break two brain tumor networks on real patients' MRI. No download, about a minute."""
     from .config import build_lab
     from .demo import DEMO_CONFIG
 
     config = json.loads(json.dumps(DEMO_CONFIG))
     config["dataset"]["args"] = {"limit": cases}
-    console.print("Two 3D U-Nets that outline the hippocampus. One was trained plainly, the other "
-                  "on augmentation that Fracture derived from the first one's failures.\n")  # fmt: skip
+    console.print("Two 3D U-Nets that outline brain tumors. One was trained plainly, the other on "
+                  "augmentation that Fracture derived from the first one's failures.\n")  # fmt: skip
     lab, dataset = build_lab(config, ".")
     results = lab.scan(
         dataset, config["failure"]["threshold"], seed=config["seed"], name=config["name"],

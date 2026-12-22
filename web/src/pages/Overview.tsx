@@ -1,31 +1,15 @@
-import { type Run, type Search, keyOf, modelColor, percent, sentence } from "../data";
+import { type Run, type Search, keyOf, modelColor, percent } from "../data";
 import { FragilityPanel } from "../parts/Charts";
-import { Stage } from "../parts/Stage";
+import { Theater } from "../parts/Theater";
 import { link } from "../route";
 
 export function Overview({ id, run, searches }: { id: string; run: Run; searches: Search[] }) {
   const hero = searches.find((s) => keyOf(s) === run.hero);
-  const artifact = hero && run.artifacts.find((a) => a.name === hero.artifact);
   const tested = run.artifacts.filter((a) => run.curves.some((c) => c.artifact === a.name));
   return (
     <main>
-      {hero && artifact ? (
-        <section className="hero">
-          <div className="hero-words">
-            <h1>{sentence(hero, artifact)}</h1>
-            <p>
-              {(run.failures - 1).toLocaleString()} more failures came out of {run.inferences.toLocaleString()} inferences on{" "}
-              {run.samples} {run.noun}s. Drag the track to break this {run.noun} yourself: it snaps where the model
-              does.
-            </p>
-            <p>
-              <a className="action" href={link(id, "atlas")}>
-                Open the failure atlas
-              </a>
-            </p>
-          </div>
-          <Stage run={id} specimen={run.hero!} artifact={artifact} start={0} initialView="head" />
-        </section>
+      {hero ? (
+        <Theater id={id} run={run} searches={searches} hero={hero} />
       ) : (
         <section className="plain-hero">
           <h1>{run.name}</h1>

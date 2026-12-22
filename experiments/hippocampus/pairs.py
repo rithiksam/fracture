@@ -1,6 +1,6 @@
 """Which hippocampus volumes come from the same patient? The dataset does not say.
 
-    python experiments/demo/pairs.py
+    python experiments/hippocampus/pairs.py
 
 If volumes 1 and 2 are the two sides of one head, they share a scanner and a brightness scale, and
 volumes 2 and 3 do not. Comparing the two kinds of neighbor settles it.

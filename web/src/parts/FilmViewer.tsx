@@ -1,16 +1,7 @@
 import { MULTIPLANAR_TYPE, Niivue, SHOW_RENDER, SLICE_TYPE } from "@niivue/niivue";
 import { useEffect, useRef, useState } from "react";
 import { type Ladder, specimenUrl } from "../data";
-
-export type View = "planes" | "head";
-
-/** Colors of the error codes written by the engine (see fracture/spatial.py). */
-export const CODE_COLORS = {
-  correct: "#1EDFDB",
-  lost: "#F66832",
-  invented: "#A78BFA",
-  before: "#8A8C93",
-} as const;
+import { CODE_COLORS } from "./legend";
 
 const channel = (offset: number) =>
   [
@@ -22,7 +13,6 @@ interface Props {
   specimen: string;
   ladder: Ladder;
   index: number;
-  view: View;
   label: string;
 }
 
@@ -30,7 +20,7 @@ interface Props {
  * The whole severity sweep is one 4D volume, so moving the slider is a texture update and not a
  * request.
  */
-export default function FilmViewer({ run, specimen, ladder, index, view, label }: Props) {
+export default function FilmViewer({ run, specimen, ladder, index, label }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const viewer = useRef<Niivue | null>(null);
   const latest = useRef(index);
@@ -50,7 +40,7 @@ export default function FilmViewer({ run, specimen, ladder, index, view, label }
       loadingText: "",
       dragAndDropEnabled: false,
       multiplanarLayout: MULTIPLANAR_TYPE.GRID,
-      multiplanarShowRender: SHOW_RENDER.ALWAYS,
+      multiplanarShowRender: SHOW_RENDER.NEVER,
       tileMargin: 8,
       clipPlaneColor: [0, 0, 0, 0],
     });
@@ -59,8 +49,6 @@ export default function FilmViewer({ run, specimen, ladder, index, view, label }
       await nv.attachToCanvas(canvas.current!);
       // Air is the color of the film and not pure black, so slices have no visible box.
       nv.addColormap("film", { R: [20, 21, 220], G: [22, 23, 219], B: [27, 28, 216], A: ladder.solid ? [0, 1, 9] : [0, 4, 128], I: [0, 1, 255] });
-      // In 3D the head is a backdrop, dim enough that the prediction stands out.
-      nv.addColormap("film-dim", { R: [20, 21, 104], G: [22, 23, 106], B: [27, 28, 112], A: [0, 4, 128], I: [0, 1, 255] });
       await nv.loadVolumes([
         { url: specimenUrl(run, specimen, "image.nii.gz"), colormap: "film", cal_min: 0, cal_max: 250 },
         { url: specimenUrl(run, specimen, "codes.nii.gz"), opacity: 0.85, cal_min: 0, cal_max: 5 },
@@ -75,6 +63,7 @@ export default function FilmViewer({ run, specimen, ladder, index, view, label }
         labels: ["", "", "", "", "", ""],
       });
       viewer.current = nv;
+      nv.setSliceType(SLICE_TYPE.MULTIPLANAR);
       nv.scene.crosshairPos = nv.mm2frac([...ladder.focus] as unknown as Parameters<typeof nv.mm2frac>[0]);
       for (const volume of nv.volumes) nv.setFrame4D(volume.id, latest.current);
       nv.updateGLVolume();
@@ -92,27 +81,6 @@ export default function FilmViewer({ run, specimen, ladder, index, view, label }
     if (!nv || state !== "ready") return;
     for (const volume of nv.volumes) nv.setFrame4D(volume.id, index);
   }, [index, state]);
-
-  useEffect(() => {
-    const nv = viewer.current;
-    if (!nv || state !== "ready") return;
-    if (view === "head") {
-      const azimuth = ladder.focus[0] > 0 ? 125 : 235;
-      nv.setSliceType(SLICE_TYPE.RENDER);
-      nv.setRenderAzimuthElevation(azimuth, 18);
-      // A whole head hides what is inside it: cut away the half facing the viewer. The cut
-      // applies to the scan only, so the prediction stays whole in front of the cut face.
-      if (!ladder.solid) {
-        nv.setClipPlane([0, (azimuth + 180) % 360, 18]);
-        nv.volumes[0]!.colormap = "film-dim";
-      }
-    } else {
-      nv.setSliceType(SLICE_TYPE.MULTIPLANAR);
-      nv.setClipPlane([2, 0, 0]); // no cut
-      nv.volumes[0]!.colormap = "film";
-    }
-    nv.updateGLVolume();
-  }, [view, state, ladder]);
 
   return (
     <div className="film" data-state={state === "ready" ? "ready" : "waiting"}>

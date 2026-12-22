@@ -82,10 +82,25 @@ def build() -> list[str]:
     return [p.name.split(".nii")[0] for p in images]
 
 
+def surface(name: str) -> tuple[np.ndarray, np.ndarray]:
+    """The cortex at the scanner's 1 mm, for the 3D view. The networks never see it."""
+    from fracture.anatomy import cortex
+
+    path = home() / "datasets" / "Task01_BrainTumour" / "imagesTr" / f"{name}.nii.gz"
+    image = nib.as_closest_canonical(nib.load(path))
+    data = np.asarray(image.dataobj, np.float32)
+    brain = (data > 0).any(-1)
+    box = tuple(slice(max(w.min() - 4, 0), w.max() + 5) for w in np.nonzero(brain))
+    affine = image.affine.copy()
+    affine[:3, 3] += affine[:3, :3] @ [side.start for side in box]
+    return cortex(data[(*box, 1)], brain[box]), affine
+
+
 def load(name: str) -> Sample:
     with np.load(CACHE / f"{name}.npz") as data:
         image, target = data["image"].astype(np.float32), data["target"].astype(np.int16)
-        return Sample(name, image, target, data["affine"], CHANNELS)
+        meta = {"surface": lambda: surface(name)}
+        return Sample(name, image, target, data["affine"], CHANNELS, meta)
 
 
 def same_patient_groups(names: list[str], threshold: float) -> tuple[list[list[str]], np.ndarray]:

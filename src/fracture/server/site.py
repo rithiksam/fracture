@@ -73,6 +73,8 @@ def write_site(
             (place / "ladder.json").write_text(json.dumps(made["ladder"]))
             (place / "image.nii.gz").write_bytes(made["image"])
             (place / "codes.nii.gz").write_bytes(made["codes"])
+            if made["surface"]:
+                (place / "surface.nii.gz").write_bytes(made["surface"])
         wanted = results.failures if films is None else results.failures[:films]
         for number, case in enumerate(wanted, 1):
             path = target / "films" / f"{case['id']}.webp"

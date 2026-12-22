@@ -1,11 +1,12 @@
 # Does training on Fracture's recipe help?
 
-This experiment builds the two networks that ship with `fracture demo` and measures them on
-patients that nothing else has used.
+This experiment builds two hippocampus networks, one of them hardened on Fracture's recipe, and
+measures them on patients that nothing else has used. They were the networks of `fracture demo`
+up to version 0.1; the demo now uses the brain tumor networks of `../breaking_point`.
 
 ```
-python experiments/demo/build.py                  # train, search, harden, export
-fracture scan -c experiments/demo/heldout.yaml    # the result in the main README
+python experiments/hippocampus/build.py                  # train, search, harden, export
+fracture scan -c experiments/hippocampus/heldout.yaml    # the result below
 ```
 
 The data is Task04 of the [Medical Segmentation Decathlon](http://medicaldecathlon.com)

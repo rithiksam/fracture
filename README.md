@@ -11,8 +11,11 @@ pip install fracture-ai
 fracture demo
 ```
 
-The demo needs no download. It breaks two small networks on six real MRI volumes and opens the
-Failure Atlas in your browser.
+The demo needs no download. It breaks two brain tumor networks on the MRI of four real patients
+and opens the Failure Atlas in your browser. Cut the brain open, then drag the damage up and watch
+the network lose the tumor while it stays sure of itself.
+
+![The Failure Atlas: a real patient's brain cut open, with the tumor the network lost under noise in orange and what it still finds in teal](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/atlas_demo.png)
 
 ## Three tumor networks, pushed until they break
 
@@ -54,7 +57,7 @@ tested both on 50 patients that neither the networks nor the search had seen.
 The difference in severity survived is 27.5 points (95% interval 25.9 to 29.0, same 50 patients).
 Both networks are tested on the same kinds of simulated artifact that the recipe trains on, so
 this shows that the loop works, not that the network is ready for a scanner it has never met. The
-[experiment page](https://github.com/rithiksam/fracture/tree/main/experiments/demo) has the steps and how patients were kept apart.
+[experiment page](https://github.com/rithiksam/fracture/tree/main/experiments/hippocampus) has the steps and how patients were kept apart.
 
 The plain network also shows why confidence is a poor alarm. As its damage approaches total, its
 confidence climbs back to normal:
@@ -132,8 +135,9 @@ For each model, scan and artifact, Fracture looks for the lowest severity at whi
 fails.
 
 - **Artifacts are physical.** Motion in millimeters, noise relative to signal, missing sequences,
-  misregistration, ghosting, spikes, bias field, resolution loss. Built on TorchIO, with one
-  correction to its motion model.
+  misregistration, ghosting, spikes, bias field, resolution loss. Built on TorchIO, except
+  motion, which moves the head between the scanner's phase-encoding lines, as a real scanner
+  records it.
 - **The search adapts.** A coarse sweep, then refinement around the first failure and wherever a
   hidden failure could still fit. Models sometimes break, recover and break again, which plain
   bisection gets wrong: 16 of 831 broken cases did so in the brain tumor experiment. Checked

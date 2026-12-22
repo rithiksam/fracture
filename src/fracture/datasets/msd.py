@@ -8,10 +8,7 @@ import os
 import tarfile
 import urllib.request
 from collections.abc import Callable, Sequence
-from importlib import resources
 from pathlib import Path
-
-import numpy as np
 
 from ..types import Sample
 
@@ -105,17 +102,7 @@ class MSDDataset(Sequence[Sample]):
 
 
 def demo_dataset(limit: int | None = None) -> list[Sample]:
-    """Real hippocampus MRI crops shipped with the package, none seen by the demo models."""
-    with resources.files("fracture.assets").joinpath("demo.npz").open("rb") as handle:
-        data = np.load(handle)
-        ids = [str(i) for i in data["ids"]][:limit]
-        return [
-            Sample(
-                i,
-                data[f"{i}/image"].astype(np.float32)[None],
-                data[f"{i}/label"].astype(np.int16),
-                data[f"{i}/affine"],
-                ("T1w",),
-            )
-            for i in ids
-        ]
+    """The four brain tumor patients shipped with the package, unseen by the demo networks."""
+    from ..demo import patients
+
+    return patients(limit)

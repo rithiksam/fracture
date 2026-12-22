@@ -85,10 +85,35 @@ def test_web_app_and_figures_use_the_same_colors():
         pytest.skip("the web source is not part of the source distribution")
     models = (web / "data.ts").read_text()
     states = (web / "parts" / "legend.ts").read_text()
-    viewer = (web / "parts" / "FilmViewer.tsx").read_text()
     sheet = (web / "styles.css").read_text().lower()
     assert all(color in models for color in style.MODELS)
     for color in (style.CORRECT, style.LOST, style.INVENTED, style.ALWAYS_WRONG):
-        assert color in states and color in viewer
+        assert color in states
+    for viewer in ("FilmViewer.tsx", "BrainViewer.tsx"):  # both take the codes' colors from there
+        assert "CODE_COLORS" in (web / "parts" / viewer).read_text()
     for color in (style.PAPER, style.FILM, style.INK, style.HOLDS, style.BREAK):
         assert color.lower() in sheet
+
+
+def test_surface_comes_with_every_scan_that_has_air_around_it(client, results):
+    case = results.failures[0]
+    key = f"{case['model']}~{case['sample']}~{case['artifact']}"
+    raw = client.get(f"/data/toy-run/specimens/{key}/surface.nii.gz").content
+    surface = np.asarray(nib.Nifti1Image.from_bytes(gzip.decompress(raw)).dataobj)
+    image = client.get(f"/data/toy-run/specimens/{key}/image.nii.gz").content
+    shape = nib.Nifti1Image.from_bytes(gzip.decompress(image)).shape
+    assert surface.dtype == np.uint8 and surface.shape == shape[:3]
+    assert surface.max() > 128 > surface.min()  # the surface lies inside the volume
+
+
+def test_a_crop_with_no_air_has_no_surface():
+    from fracture.server.payloads import solid
+    from fracture.types import Sample
+
+    assert solid(Sample("crop", np.full((1, 8, 8, 8), 50.0, np.float32)))
+    assert not solid(
+        Sample(
+            "head",
+            np.pad(np.full((1, 4, 4, 4), 50.0, np.float32), ((0, 0), (2, 2), (2, 2), (2, 2))),
+        )
+    )

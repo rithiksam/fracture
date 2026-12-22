@@ -11,13 +11,14 @@ from typing import Any
 
 import numpy as np
 
-from .. import stats
+from .. import anatomy, stats
 from ..figures import showcase, slices, style
 from ..findings import breaking_rule, findings, noun, reach
 from ..replay import find_sample
 from ..results import Results, finite
 from ..spatial import error_map, worst_region
 from ..tasks import SegmentationTask
+from ..types import Sample
 
 #: Severity steps on the viewer's slider.
 STEPS = np.round(np.linspace(0, 1, 21), 4)
@@ -154,6 +155,13 @@ class Specimens:
         self.lock = Lock()
         meta = results.meta["criterion"]
         self.onset = {(r["model"], r["sample"], r["artifact"]): r["outcome"]["breaking_point"] for r in results.records}  # fmt: skip
+        #: The region the headline names: the one diagnosed at the breaking point.
+        self.named = {
+            (r["model"], r["sample"], r["artifact"]): found["region"]
+            for r in results.records
+            if (found := r["diagnoses"].get(str(r["outcome"]["breaking_point"])))
+            and "region" in found
+        }
         self.criterion = self.lab.task.criterion(meta["metric"], meta["threshold"], results.meta["labeled"])  # fmt: skip
         self.viewable = isinstance(self.lab.task, SegmentationTask) and self.dataset[0].is_volume
 
@@ -178,11 +186,13 @@ class Specimens:
         every = [perturbation.params(sample, s, seed) for s in levels]
         with ThreadPoolExecutor(lab.workers) as pool:
             images = list(pool.map(lambda sp: sample.image if sp[0] == 0 else perturbation.apply(sample, sp[1]), zip(levels, every, strict=True)))  # fmt: skip
-            predictions = lab.infer(model, images)
+            predictions = lab.infer(model, images, sample.affine)
             judged = list(pool.map(lambda pq: lab.judge(pq[0], baseline, sample, perturbation, pq[1], self.criterion), zip(predictions, every, strict=True)))  # fmt: skip
 
         worst = max(judged, key=lambda v: v["damage"])
-        region = worst_region(worst, baseline.scores, lab.task.regions)
+        region = self.named.get((model_id, sample_id, artifact))
+        if region not in lab.task.regions:
+            region = worst_region(worst, baseline.scores, lab.task.regions)
         index = list(lab.task.regions).index(region)
         channel = slices.display_channel(sample, every[-1])
         low, high = slices.window(sample.image[channel])
@@ -219,13 +229,36 @@ class Specimens:
                     "steps": steps, "shape": list(sample.shape),
                     "spacing": list(sample.spacing),
                     # A crop has no air around it, so in 3D it would hide what is inside.
-                    "solid": bool(np.any(sample.image != 0, axis=0).mean() > 0.8),
+                    "solid": solid(sample),
                     "focus": [float(x) for x in _centroid(middle, affine)],
                 }
             ),
             "image": _nifti(np.stack(frames, -1).astype(np.uint8), affine),
             "codes": _nifti(np.stack(codes, -1).astype(np.uint8), affine),
+            "surface": b"" if solid(sample) else _nifti(*surface(sample)),
         }  # fmt: skip
+
+
+def solid(sample: Sample) -> bool:
+    """Whether the image is a crop from inside the body, with no air around it."""
+    return bool(np.any(sample.image != 0, axis=0).mean() > 0.8)
+
+
+def surface(sample: Sample) -> tuple[np.ndarray, np.ndarray]:
+    """The brain surface for the 3D view, from the sharpest source the dataset offers.
+
+    A dataset may put ``(volume, affine)``, or a function that returns it, in ``meta["surface"]``.
+    """
+    given = sample.meta.get("surface")
+    if given is not None:
+        return given() if callable(given) else given
+    affine = sample.affine if sample.affine is not None else np.eye(4)
+    brain = np.any(sample.image != 0, axis=0)
+    for index, name in enumerate(sample.channels):
+        if name.lower() in ("t1", "t1w"):
+            voxel = float(np.mean(sample.spacing))
+            return anatomy.cortex(sample.image[index], brain, voxel), affine
+    return anatomy.outline(brain), affine
 
 
 def dim_lost(shown: np.ndarray, damaged: np.ndarray, clean: np.ndarray, dim: Any) -> np.ndarray:

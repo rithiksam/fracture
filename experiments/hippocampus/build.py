@@ -1,6 +1,6 @@
 """Train the two hippocampus models shipped with `fracture demo`, then package them.
 
-    python experiments/demo/build.py
+    python experiments/hippocampus/build.py
 
 1. Split the 260 labeled hippocampus volumes by patient. Each patient has a left and a right one,
    numbered one after the other (see pairs.py). The 90 patients with both sides labeled train the
@@ -13,7 +13,7 @@
 
 Then measure both on the 50 held-out patients:
 
-    fracture scan -c experiments/demo/heldout.yaml
+    fracture scan -c experiments/hippocampus/heldout.yaml
 """
 
 import argparse
@@ -34,7 +34,8 @@ from fracture.profiles import MRIProfile
 from fracture.types import Sample
 
 HERE = Path(__file__).parent
-ASSETS = Path(fracture.__file__).parent / "assets"
+#: The networks and volumes this builds. They shipped with `fracture demo` up to version 0.1.
+ASSETS = Path(__file__).parent / "assets"
 TASK = fracture.SegmentationTask({"Anterior": 1, "Posterior": 2}, surface_tolerance_mm=1.0)
 SHAPE = (40, 56, 40)
 # Single-sequence scans, so the two multi-sequence artifacts do not apply.
@@ -188,7 +189,7 @@ def main():
         "`demo.npz` holds six hippocampus volumes from Task04 of the Medical Segmentation\n"
         "Decathlon (Antonelli et al., Nature Communications 2022), redistributed unchanged under the\n"
         "same license, CC-BY-SA 4.0. The two ONNX models were trained on\n"
-        "other patients of that task by `experiments/demo/build.py`.\n"
+        "other patients of that task by `build.py`.\n"
     )
 
 
