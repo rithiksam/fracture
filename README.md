@@ -13,7 +13,8 @@ fracture demo
 
 The demo needs no download. It breaks two brain tumor networks on the MRI of four real patients
 and opens the Failure Atlas in your browser. Cut the brain open, then drag the damage up and watch
-the network lose the tumor while it stays sure of itself.
+the network lose the tumor while it stays sure of itself. Switch to the hardened network and, at
+the same noise, it still finds the whole tumor.
 
 ![The Failure Atlas: a real patient's brain cut open, with the tumor the network lost under noise in orange and what it still finds in teal](https://raw.githubusercontent.com/rithiksam/fracture/main/docs/figures/atlas_demo.png)
 

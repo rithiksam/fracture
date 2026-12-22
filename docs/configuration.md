@@ -33,6 +33,7 @@ min_baseline: 0.5
 batch_size: 4
 workers: 4                          # threads that damage images; fewer use less memory
 measures: {efc: "quality.py:efc"}   # functions of an image, recorded for every damaged image
+credit: "Scans from ..., CC-BY 4.0" # shown under the Failure Atlas, for data that asks for credit
 seed: 42
 output: results
 ```

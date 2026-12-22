@@ -73,6 +73,7 @@ def run_payload(results: Results) -> dict[str, Any]:
     return finite(
         {
             "name": meta["name"],
+            "credit": (meta.get("config") or {}).get("credit"),
             "created": meta["created"],
             "seconds": meta["seconds"],
             "task": meta["task"],

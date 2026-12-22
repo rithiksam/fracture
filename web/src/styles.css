@@ -854,3 +854,11 @@ pre {
     transition: none !important;
   }
 }
+
+.credit {
+  max-width: 78ch;
+  padding: 40px var(--gutter) 48px;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.5;
+}

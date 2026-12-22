@@ -85,6 +85,7 @@ export function App() {
       ) : (
         <Overview id={id} run={run.data} searches={atlas.data} />
       )}
+      {run.data?.credit && <footer className="credit">{run.data.credit}</footer>}
     </>
   );
 }

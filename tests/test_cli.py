@@ -39,6 +39,7 @@ models:
 dataset: {loader: "loaders.py:data"}
 artifacts: [noise, missing_modality, contrast]
 measures: {brightness: "loaders.py:brightness"}
+credit: Phantoms drawn by the tests, CC0
 output: out
 """
 
@@ -148,6 +149,7 @@ def test_static_site(project):
     assert (site / "index.html").exists()
     assert len(list(site.rglob("image.nii.gz"))) >= 2
     summary = json.loads((site / "data" / index["runs"][0]["id"] / "run.json").read_text())
+    assert summary["credit"] == "Phantoms drawn by the tests, CC0"
     hero = summary["hero"].split("~")
     # The opening scan is there for both networks, so the visitor can switch between them.
     assert {s.split("~")[0] for s in summary["specimens"] if s.split("~")[1:] == hero[1:]} == {

@@ -30,6 +30,8 @@ DEMO_CONFIG: dict[str, Any] = {
     "search": {"strategy": "adaptive"},
     "seed": 42,
     "batch_size": 4,
+    "credit": "The patients are from Task01 of the Medical Segmentation Decathlon (Antonelli et al., "
+              "Nature Communications 2022), which takes them from BraTS 2016 and 2017. CC-BY-SA 4.0.",
 }  # fmt: skip
 
 

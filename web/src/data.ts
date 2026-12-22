@@ -49,6 +49,7 @@ export interface Finding {
 
 export interface Run {
   name: string;
+  credit: string | null;
   task: string;
   regions: string[];
   labeled: boolean;

@@ -13,6 +13,7 @@
     seed: 42
     workers: 2                                  # threads that damage images; fewer use less memory
     measures: {efc: "quality.py:efc"}           # functions of each damaged image, recorded too
+    credit: "Scans from ..., CC-BY 4.0"        # shown under the Failure Atlas
 
 Paths are relative to the file. A loader is ``module:function`` or ``file.py:function``.
 """
@@ -33,7 +34,7 @@ from .engine import Fracture
 from .models import ModelAdapter, OnnxModel, TorchModel, as_adapter, import_object
 from .profiles import build_profile
 
-_KEYS = {"name", "task", "profile", "models", "dataset", "failure", "artifacts", "search", "seed", "batch_size", "workers", "measures", "min_baseline", "output"}  # fmt: skip
+_KEYS = {"name", "task", "profile", "models", "dataset", "failure", "artifacts", "search", "seed", "batch_size", "workers", "measures", "min_baseline", "credit", "output"}  # fmt: skip
 
 
 def load_config(path: str | Path) -> tuple[dict[str, Any], Path]:
