@@ -17,6 +17,10 @@ import nibabel as nib
 import numpy as np
 import pandas as pd
 
+# At the top, not inside Still: a config loads this file with its folder importable only
+# while the file itself runs.
+from fastsurfer import STRUCTURES
+
 from fracture.types import Sample
 
 ROOT = Path(os.environ.get("MR_ART", "~/.cache/fracture/mr-art")).expanduser()
@@ -96,8 +100,6 @@ class Still:
     """
 
     def __init__(self, limit: int | None = None, start: int = 0):
-        from fastsurfer import STRUCTURES
-
         self.groups = list(STRUCTURES.values())
         names = [s for s in subjects()[start:] if labels(s, "standard") is not None]
         self.names = names[:limit] if limit else names
