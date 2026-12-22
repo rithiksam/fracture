@@ -170,7 +170,7 @@ def localize(
                 else damaged
                 for s in part
             ]
-            for s, prediction in zip(part, lab.infer(model, images), strict=True):
+            for s, prediction in zip(part, lab.infer(model, images, sample.affine), strict=True):
                 cache[s] = lab.judge(prediction, baseline, sample, perturbation, params, criterion)[
                     "damage"
                 ]
@@ -307,10 +307,14 @@ def compound(
                     return b.apply(s.with_image(first[a.name]), q[b.name])
 
                 alone = {}
-                for p, prediction in zip(kinds, lab.infer(model, single), strict=True):
+                for p, prediction in zip(
+                    kinds, lab.infer(model, single, sample.affine), strict=True
+                ):
                     alone[p.name] = lab.judge(prediction, baseline, sample, p, params[p.name], criterion)["damage"]  # fmt: skip
                 images = list(pool.map(both, pairs))
-                for (a, b), prediction in zip(pairs, lab.infer(model, images), strict=True):
+                for (a, b), prediction in zip(
+                    pairs, lab.infer(model, images, sample.affine), strict=True
+                ):
                     if max(alone[a.name], alone[b.name]) > criterion.threshold:
                         continue
                     warped = a if a.spatial else b

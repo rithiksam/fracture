@@ -11,6 +11,8 @@
     artifacts: [motion, ghosting, noise]        # or {motion: 10} to set the maximum
     search: {strategy: adaptive, resolution: 0.025}
     seed: 42
+    workers: 2                                  # threads that damage images; fewer use less memory
+    measures: {efc: "quality.py:efc"}           # functions of each damaged image, recorded too
 
 Paths are relative to the file. A loader is ``module:function`` or ``file.py:function``.
 """
@@ -31,7 +33,7 @@ from .engine import Fracture
 from .models import ModelAdapter, OnnxModel, TorchModel, as_adapter, import_object
 from .profiles import build_profile
 
-_KEYS = {"name", "task", "profile", "models", "dataset", "failure", "artifacts", "search", "seed", "batch_size", "min_baseline", "output"}  # fmt: skip
+_KEYS = {"name", "task", "profile", "models", "dataset", "failure", "artifacts", "search", "seed", "batch_size", "workers", "measures", "min_baseline", "output"}  # fmt: skip
 
 
 def load_config(path: str | Path) -> tuple[dict[str, Any], Path]:
@@ -127,7 +129,16 @@ def build_lab(config: dict[str, Any], root: str | Path | None) -> tuple[Fracture
         dataset = NiftiDataset(root / spec["images"], labels, spec.get("channels", ()))
     else:
         raise ValueError("dataset needs either 'loader' or 'images'")
-    lab = Fracture(models, config["task"], profile, batch_size=config.get("batch_size", 4))
+    lab = Fracture(
+        models,
+        config["task"],
+        profile,
+        batch_size=config.get("batch_size", 4),
+        workers=config.get("workers"),
+        measures={
+            name: _resolve(target, root) for name, target in (config.get("measures") or {}).items()
+        },  # fmt: skip
+    )
     return lab, as_dataset(dataset)
 
 

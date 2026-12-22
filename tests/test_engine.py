@@ -285,3 +285,44 @@ def test_words_follow_the_direction_of_the_quantity():
     assert (
         breaking_rule({"metric": "label_flip"}) == "A case breaks when the predicted label changes."
     )
+
+
+def test_a_model_that_reads_affines_gets_the_one_of_each_image():
+    from fracture.models import ModelAdapter
+
+    seen = []
+
+    class Geometric(ModelAdapter):
+        uses_affine = True
+
+        def forward(self, batch, affines):
+            seen.extend(a[0, 0] for a in affines)
+            return threshold_segmenter(batch)
+
+    model = Geometric("geometric", activation="none")
+    lab = fracture.Fracture(model, fracture.SegmentationTask({"Tumor": 1}), "mri", batch_size=2)
+    a, b = phantom(0), phantom(1)
+    b.affine[0, 0] = 3.0
+    lab.infer(model, [a.image, b.image], [a.affine, b.affine])
+    assert seen == [2.0, 3.0]
+    with pytest.raises(ValueError, match="needs the affine"):
+        lab.infer(model, [a.image])
+
+
+def test_measures_are_recorded_and_change_nothing(dataset, task):
+    model = FunctionModel(threshold_segmenter, "a")
+    search = ExhaustiveSearch(levels=3)
+    plain = fracture.Fracture(model, task, "mri").scan(dataset, search=search, progress=False)
+    mean = fracture.Fracture(model, task, "mri", measures={"mean": lambda image: image.mean()})
+    measured = mean.scan(dataset, search=search, progress=False)
+    assert measured.breakpoints.equals(plain.breakpoints)
+    first = dataset[0]
+    assert measured.meta["samples"][first.id]["measure:mean"] == pytest.approx(first.image.mean())
+    rows = [row for record in measured.records for row in record["rows"]]
+    assert rows and all(isinstance(row["measure:mean"], float) for row in rows)
+    # A damaged image is measured as the model saw it.
+    record = next(r for r in measured.records if r["sample"] == first.id)
+    kind = mean.profile.perturbations[record["artifact"]]
+    row = record["rows"][-1]
+    image, _ = kind(first, row["severity"], seed=42)
+    assert row["measure:mean"] == pytest.approx(float(image.image.mean()), rel=1e-5)

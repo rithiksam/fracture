@@ -187,13 +187,29 @@ class AdaptiveSearch:
 
 @dataclass(frozen=True)
 class ExhaustiveSearch:
-    """Every level of a fixed grid: the conventional benchmark design."""
+    """Every level of a fixed grid: the conventional benchmark design.
 
-    levels: int = 10
+    ``levels`` is a count of evenly spaced severities, or the severities themselves.
+    """
+
+    levels: int | tuple[float, ...] = 10
     verify: int = 0
 
+    def __post_init__(self) -> None:
+        if isinstance(self.levels, int):
+            if self.levels < 1:
+                raise ValueError("levels must be at least 1")
+        else:
+            chosen = tuple(sorted(float(v) for v in self.levels))
+            if not chosen or chosen[0] <= 0 or chosen[-1] > 1:
+                raise ValueError("severity levels must lie in (0, 1]")
+            object.__setattr__(self, "levels", chosen)  # frozen: set once, while building
+
     def run(self, threshold: float) -> SearchGenerator:
-        levels = [_grid((i + 1) / self.levels) for i in range(self.levels)]
+        if isinstance(self.levels, int):
+            levels = [_grid((i + 1) / self.levels) for i in range(self.levels)]
+        else:
+            levels = [_grid(v) for v in self.levels]
         damages = yield [(s, 0) for s in levels]
         curve = {0.0: 0.0, **{s: damages[(s, 0)] for s in levels}}
         used = len(levels)

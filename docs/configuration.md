@@ -26,11 +26,13 @@ dataset:
   channels: [FLAIR, T1w, T1Gd, T2w]
 failure: {metric: dice_drop, threshold: 0.2}
 artifacts:                          # a list of names, or name: maximum
-  motion: 12
+  motion: {maximum: 12, movements: 2}
   noise: 0.5
 search: {strategy: adaptive, resolution: 0.025, verify: 2}
 min_baseline: 0.5
 batch_size: 4
+workers: 4                          # threads that damage images; fewer use less memory
+measures: {efc: "quality.py:efc"}   # functions of an image, recorded for every damaged image
 seed: 42
 output: results
 ```
@@ -68,11 +70,19 @@ PyTorch models run on the fastest device found. Set `FRACTURE_DEVICE=cpu` to cho
 Artifacts are applied to raw intensities, before the model's preprocessing, because that is where
 they happen on a scanner.
 
+A model that has to know where each voxel is in the scanner, such as one that resamples every
+scan to a standard grid first, sets `uses_affine = True` on its adapter. Its `forward` then
+receives the voxel-to-world matrix of each image along with the batch.
+
 ## Datasets
 
 A loader returns anything with `__len__` and `__getitem__` that yields a `fracture.Sample`, an
 `(image, target)` pair, or a dict with `image` and `label`. Images are `(C, *spatial)`. Give the
 object a `names` list to let `replay` find one case without reading every volume.
+
+If you know which array axis the scanner stepped through between shots (the phase-encoding
+axis), put it in `sample.meta["phase_axis"]`. Motion and ghosting then follow it. The scanner's
+DICOM header or a BIDS sidecar says which it is; `experiments/real_motion/data.py` reads it.
 
 ## Failure metrics
 
@@ -93,4 +103,4 @@ object a `names` list to let `replay` find one case without reading every volume
 | `verify` | Fresh random draws used to confirm a failure | 2 |
 | `caution` | How hard to look for failures below the first one found | 1.0 |
 | `budget` | Most inferences one search may use | 24 |
-| `levels` | Grid size for `exhaustive` | 10 |
+| `levels` | Grid size for `exhaustive`, or the severities themselves, such as `[0.1, 0.5, 1]` | 10 |

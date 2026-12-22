@@ -6,7 +6,7 @@ import hashlib
 import importlib
 import os
 from abc import ABC, abstractmethod
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -90,15 +90,26 @@ class ModelAdapter(ABC):
         #: Sample ids or content hashes seen in training; used to refuse leaky evaluations.
         self.trained_on = frozenset(trained_on or ())
 
+    #: True for a model that reads where each voxel is, such as one that reslices its input
+    #: as its first step. ``forward`` then also gets one voxel-to-world affine per item.
+    uses_affine: bool = False
+
     @abstractmethod
     def forward(self, batch: Array) -> Any: ...
 
-    def predict(self, batch: Array) -> list[Any]:
+    def predict(self, batch: Array, affines: Sequence[Array | None] | None = None) -> list[Any]:
         """Run a normalized ``(B, C, ...)`` batch; returns one raw output per item."""
         shape = batch.shape[2:]
         extra = [(-size) % self.divisor for size in shape]
         pads = [(0, 0), (0, 0), *[(e // 2, e - e // 2) for e in extra]]
-        raw = self.forward(np.pad(batch, pads) if any(extra) else batch)
+        if self.uses_affine:
+            if any(extra):
+                raise ValueError(f"{self.id} reads affines, so it cannot also pad its input")
+            if affines is None or len(affines) != len(batch) or any(a is None for a in affines):
+                raise ValueError(f"{self.id} needs the affine of every image it is given")
+            raw = self.forward(batch, [np.asarray(a, dtype=np.float64) for a in affines])
+        else:
+            raw = self.forward(np.pad(batch, pads) if any(extra) else batch)
         if isinstance(raw, list):
             return raw
         out = _ACTIVATIONS[self.activation](np.asarray(raw, dtype=np.float32))

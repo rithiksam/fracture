@@ -24,6 +24,9 @@ def model(name, gain=1.0):
 
 def data(count=6):
     return [phantom(i) for i in range(count)]
+
+def brightness(image):
+    return float(image.mean())
 """
 
 CONFIG = """
@@ -35,6 +38,7 @@ models:
   - {id: touchy, loader: "loaders.py:model", args: {name: touchy, gain: 1.3}}
 dataset: {loader: "loaders.py:data"}
 artifacts: [noise, missing_modality, contrast]
+measures: {brightness: "loaders.py:brightness"}
 output: out
 """
 
@@ -68,6 +72,13 @@ def test_scan_writes_everything(project):
         "failure_anatomy.png", "robustness_fingerprint.svg", "fracture_3d.png",
         "degradation.gif", "model_comparison.svg",
     } <= figures  # fmt: skip
+
+
+def test_measures_from_the_config_reach_the_evaluations(project):
+    import pandas as pd
+
+    table = pd.read_csv(project / "out" / "evaluations.csv")
+    assert "measure:brightness" in table and table["measure:brightness"].notna().all()
 
 
 def test_outputs_hold_no_machine_details(project):

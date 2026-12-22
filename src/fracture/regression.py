@@ -116,7 +116,7 @@ def run_suite(suite: dict[str, Any], lab: Fracture, dataset: Any, model: str | N
             baseline = lab.baseline(adapter, sample)
         perturbation = lab.profile.perturbations[case["artifact"]]
         image = perturbation.apply(sample, case["parameters"])
-        prediction = lab.infer(adapter, [image])[0]
+        prediction = lab.infer(adapter, [image], sample.affine)[0]
         values = lab.judge(
             prediction, baseline, sample, perturbation, case["parameters"], criterion
         )

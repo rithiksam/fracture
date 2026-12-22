@@ -77,7 +77,11 @@ class Fracture:
         profile: str | Profile = "image",
         batch_size: int = 4,
         workers: int | None = None,
+        measures: dict[str, Callable[[np.ndarray], float]] | None = None,
     ):
+        """``measures`` are functions of an image, such as an image quality index. Each is
+        recorded for the clean image of every sample and for every damaged image, as
+        ``measure:<name>``. They never change what the search does."""
         self.task = build_task(task)
         self.profile = build_profile(profile)
         models = list(model) if isinstance(model, (list, tuple)) else [model]
@@ -87,10 +91,21 @@ class Fracture:
             raise ValueError(f"Model ids must be unique, got {ids}")
         self.batch_size = batch_size
         self.workers = workers or min(10, os.cpu_count() or 4)
+        self.measures = dict(measures or {})
 
     # -- single steps, shared by scan, replay, the live server and the counterfactuals -----
-    def infer(self, model: ModelAdapter, images: Sequence[np.ndarray]) -> list[Prediction]:
-        """Normalize, batch and decode raw-intensity images. Shapes may differ between images."""
+    def infer(
+        self,
+        model: ModelAdapter,
+        images: Sequence[np.ndarray],
+        affine: np.ndarray | Sequence[np.ndarray | None] | None = None,
+    ) -> list[Prediction]:
+        """Normalize, batch and decode raw-intensity images. Shapes may differ between images.
+
+        ``affine`` is the voxel-to-world matrix of every image, or a list with one per image.
+        Only a model that reads geometry (``uses_affine``) needs it.
+        """
+        affines = list(affine) if isinstance(affine, (list, tuple)) else [affine] * len(images)
         out: list[Any] = [None] * len(images)
         by_shape: dict[tuple[int, ...], list[int]] = defaultdict(list)
         for index, image in enumerate(images):
@@ -98,14 +113,15 @@ class Fracture:
         for indices in by_shape.values():
             for chunk in _chunks(indices, self.batch_size):
                 batch = np.stack([model.preprocess(images[i]) for i in chunk])
-                for index, raw in zip(chunk, model.predict(batch), strict=True):
+                raws = model.predict(batch, [affines[i] for i in chunk])
+                for index, raw in zip(chunk, raws, strict=True):
                     out[index] = self.task.decode(raw)
         return out
 
     def baseline(
         self, model: ModelAdapter, sample: Sample, prediction: Prediction | None = None
     ) -> Baseline:
-        prediction = prediction or self.infer(model, [sample.image])[0]
+        prediction = prediction or self.infer(model, [sample.image], sample.affine)[0]
         truth = self.task.reference(sample)
         reference = prediction.value if truth is None else truth
         return Baseline(
@@ -203,6 +219,8 @@ class Fracture:
             "search": repr(strategy),
             "artifacts": {p.name: p.maximum for p in perturbations.values()},
         }
+        if self.measures:
+            fingerprint["measures"] = sorted(self.measures)
         log = _Journal(journal, fingerprint)
         report = _progress(progress, len(dataset) * len(self.models) * len(perturbations))
         samples_meta: dict[str, dict[str, Any]] = {}
@@ -214,10 +232,13 @@ class Fracture:
                 block = list(pool.map(dataset.__getitem__, range(start, min(start + window, len(dataset)))))  # fmt: skip
                 jobs: list[_Job] = []
                 for model in self.models:
-                    clean = self.infer(model, [s.image for s in block])
+                    clean = self.infer(model, [s.image for s in block], [s.affine for s in block])
                     bases = pool.map(lambda s, p, m=model: self.baseline(m, s, p), block, clean)
                     for sample, base in zip(block, bases, strict=True):
-                        samples_meta.setdefault(sample.id, _sample_meta(sample, base))
+                        if sample.id not in samples_meta:
+                            samples_meta[sample.id] = _sample_meta(sample, base) | self._measure(
+                                sample.image
+                            )
                         score = self.task.baseline_score(criterion.metric, base.scores)
                         usable = not labeled or (np.isfinite(score) and score >= min_baseline)
                         baselines.append(
@@ -294,7 +315,8 @@ class Fracture:
             def perturb(requests):
                 job, (severity, repeat) = requests[0]
                 params = job.perturbation.params(job.sample, severity, seed, repeat)
-                return requests, params, job.perturbation.apply(job.sample, params)
+                image = job.perturbation.apply(job.sample, params)
+                return requests, params, self._measure(image), image
 
             damages: dict[int, dict[Probe, float]] = defaultdict(dict)
             scoring = []
@@ -303,10 +325,10 @@ class Fracture:
             for chunk in _chunks(groups, 8 * self.batch_size):
                 ready = pool.map(perturb, chunk)
                 queues: dict[str, list] = defaultdict(list)
-                for requests, params, image in ready:
+                for requests, params, measured, image in ready:
                     for job, probe in requests:
                         queue = queues[job.model.id]
-                        queue.append((job, probe, params, image))
+                        queue.append((job, probe, params, measured, image))
                         if len(queue) == self.batch_size:
                             scoring.append(self._flush(queue, criterion, pool))
                             queues[job.model.id] = []
@@ -327,13 +349,18 @@ class Fracture:
                     report(1, job.model.id)
             active = waiting
 
+    def _measure(self, image: np.ndarray) -> dict[str, float]:
+        return {f"measure:{name}": float(measure(image)) for name, measure in self.measures.items()}
+
     def _flush(self, queue, criterion, pool):
         """One GPU batch; scoring is handed to the pool and returned as a lazy iterator."""
         model = queue[0][0].model
-        predictions = self.infer(model, [image for *_, image in queue])
+        predictions = self.infer(
+            model, [image for *_, image in queue], [job.sample.affine for job, *_ in queue]
+        )
 
         def score(item, prediction):
-            job, (severity, repeat), params, _ = item
+            job, (severity, repeat), params, measured, _ = item
             values = self.judge(
                 prediction, job.baseline, job.sample, job.perturbation, params, criterion
             )
@@ -350,6 +377,7 @@ class Fracture:
                     "label": job.perturbation.label(severity, params),
                     "failed": bool(failed),
                     **values,
+                    **measured,
                     "params": params,
                 }
             )

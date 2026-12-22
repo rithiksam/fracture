@@ -37,7 +37,7 @@ def replay(results: Results, case: dict[str, Any], tolerance: float = 5e-3) -> d
     sample = find_sample(dataset, case["sample"])
     perturbation = lab.profile.perturbations[case["artifact"]]
     image = perturbation.apply(sample, case["parameters"])
-    clean, broken = lab.infer(model, [sample.image, image])
+    clean, broken = lab.infer(model, [sample.image, image], sample.affine)
     baseline = lab.baseline(model, sample, clean)
     criterion = lab.task.criterion(
         case["criterion"]["metric"], case["criterion"]["threshold"], results.meta["labeled"]

@@ -92,3 +92,12 @@ def test_build_search():
         build_search("magic")
     with pytest.raises(ValueError, match="coarse"):
         AdaptiveSearch(coarse=1)
+
+
+def test_exhaustive_takes_chosen_levels():
+    search = build_search({"strategy": "exhaustive", "levels": [1, 0.25, 0.5]})
+    assert search.levels == (0.25, 0.5, 1.0)
+    out = solve(search, lambda s: s, 0.3)
+    assert len(out.curve) == 4 and out.breaking_point == 0.5  # zero and the three levels
+    with pytest.raises(ValueError, match="lie in"):
+        ExhaustiveSearch(levels=[0, 0.5])

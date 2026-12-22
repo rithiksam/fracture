@@ -477,7 +477,7 @@ def degradation(results: Results, case_id: str, path: str | Path, frames: int = 
     # Sweep with the same random draw as the case.
     every = [perturbation.params(sample, s, case["seed"]) for s in levels]
     images = [sample.image if s == 0 else perturbation.apply(sample, p) for s, p in zip(levels, every, strict=True)]  # fmt: skip
-    predictions = lab.infer(model, images)
+    predictions = lab.infer(model, images, sample.affine)
     damages, pictures = [], []
     for params, image, prediction in zip(every, images, predictions, strict=True):
         values = lab.judge(
@@ -561,7 +561,9 @@ def counterfactual(results: Results, case_id: str, path: str | Path, found: Any 
     index = list(lab.task.regions).index(views["region"])
     blend = lambda m: sample.image + m[None] * (damaged - sample.image)  # noqa: E731
     only, repaired = blend(found.cause), blend(1 - found.cure)
-    after_only, after_repair = (p.value[index] for p in lab.infer(model, [only, repaired]))
+    after_only, after_repair = (
+        p.value[index] for p in lab.infer(model, [only, repaired], sample.affine)
+    )
     channel = slices.display_channel(sample, case["parameters"])
     clean = sample.image[channel]
     limit = case["criterion"]["threshold"]
