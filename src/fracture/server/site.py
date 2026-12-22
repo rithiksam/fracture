@@ -60,8 +60,13 @@ def write_site(
         viewer = payloads.Specimens(results, keep=1)
         available = pick_specimens(results, specimens) if viewer.viewable else []
         hero = tuple(summary["hero"].split("~")) if summary["hero"] else None
-        if available and hero and hero not in available:
-            available = [hero, *available[:-1]]
+        if available and hero:
+            # The opening view lets the visitor switch networks on the same scan and artifact.
+            searched = {(r["model"], r["sample"], r["artifact"]) for r in results.records}
+            twins = [(m["id"], *hero[1:]) for m in results.meta["models"] if m["id"] != hero[0]]
+            front = [hero, *(t for t in twins if t in searched)]
+            rest = [s for s in available if s not in front]
+            available = [*front, *rest][: max(specimens, len(front))]
         summary["specimens"] = ["~".join(s) for s in available]
         summary["films"] = len(results.failures) if films is None else films
         (target / "run.json").write_text(json.dumps(summary))

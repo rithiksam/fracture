@@ -147,6 +147,13 @@ def test_static_site(project):
     assert [r["name"] for r in index["runs"]] == ["Phantom"]
     assert (site / "index.html").exists()
     assert len(list(site.rglob("image.nii.gz"))) >= 2
+    summary = json.loads((site / "data" / index["runs"][0]["id"] / "run.json").read_text())
+    hero = summary["hero"].split("~")
+    # The opening scan is there for both networks, so the visitor can switch between them.
+    assert {s.split("~")[0] for s in summary["specimens"] if s.split("~")[1:] == hero[1:]} == {
+        "steady",
+        "touchy",
+    }
     assert list(site.rglob("films/*.webp"))
 
 
