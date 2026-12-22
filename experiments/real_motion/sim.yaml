@@ -28,6 +28,7 @@ failure:
 artifacts: {motion: {maximum: 6, movements: 10}}
 search: {strategy: exhaustive, levels: [0.083333, 0.166667, 0.333333, 0.666667, 1]}
 batch_size: 1
+measures: {efc: "quality.py:efc"}  # visible damage of each scan FastSurfer sees
 workers: 2  # a full-size scan with simulated motion briefly needs about 0.6 GB
 seed: 42
 output: simulated

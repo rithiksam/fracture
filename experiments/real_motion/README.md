@@ -49,7 +49,7 @@ adapter gives the same labels as FastSurfer's command line.
   the median simulated visible damage reaches the 90th percentile of the real "more motion"
   scans. This uses images only.
 
-### Changed before any network saw a moving or simulated scan
+### Changed before any of FastSurfer's results were looked at
 
 The range rule found no level. Two movements never look as damaged as real nodding: over
 the first 40 people the median visible damage rises to 0.0091 at 2.2 mm and then levels off,
@@ -59,12 +59,16 @@ cannot close the gap, because with two movements the block of k-space that holds
 center, a third of it, always comes from a head in its first position.
 
 MR-ART's participants nodded 5 times in "some motion" and 10 times in "more motion".
-Fracture's motion now takes a number of movements. Measured on the first 6 people, the
-median visible damage with ten is 0.017 at 1 mm, 0.027 at 2 mm, 0.039 at 4 mm and 0.051
-at 8 mm, so the rule gives 6 mm. The sweep uses ten movements at 0.5, 1, 2, 4 and 6 mm,
-denser at the low end, where most real scans fall. Nothing else changed.
+Fracture's motion now takes a number of movements. Measured on the first 6 people
+(`quality.py movements`), the median visible damage with ten is 0.017 at 1 mm, 0.027 at
+2 mm, 0.039 at 4 mm and 0.051 at 8 mm, so the rule gives 6 mm. The sweep uses ten movements
+at 0.5, 1, 2, 4 and 6 mm, denser at the low end, where most real scans fall.
 
-## What checking against real scans changed before any network ran
+The sweep also records the visible damage of every scan it gives FastSurfer, so question 3
+compares each real scan with the simulated scans of the same person, interpolated between
+these five levels, rather than with a separate simulation. Nothing else changed.
+
+## What the scanner's records changed
 
 The sidecars say every scan is a sagittal 3D MPRAGE from a Siemens Prisma with in-plane phase
 encoding along the rows, front to back. In such a sequence each shot reads all partitions
@@ -83,7 +87,7 @@ git clone --depth 1 --branch v2.6.1 https://github.com/Deep-MI/FastSurfer.git ~/
 python fetch.py --fastsurfer   # the three checkpoints, checked against their published MD5s
 python check.py          # the adapter against FastSurfer's command line
 python real.py           # FastSurfer on all 345 scans
-python quality.py real && python quality.py simulated
+python quality.py real && python quality.py simulated && python quality.py movements
 python register.py
 fracture scan sim.yaml   # FastSurfer on simulated motion
 python analysis.py
