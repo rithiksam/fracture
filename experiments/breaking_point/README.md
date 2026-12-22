@@ -123,6 +123,13 @@ the position the head started in. The result is ringing at edges over an image t
 intact. The answer to "which architecture is most sensitive to motion" is none of these, under this
 simulator, and a real motion-corrupted scan could still break all three.
 
+Checking the simulator against real head motion later found two more reasons
+([real motion](https://github.com/rithiksam/fracture/tree/main/experiments/real_motion)): TorchIO
+splits k-space along the last array axis, which need not be the axis the scanner stepped through
+between shots, and with two movements the simulated image never looks as damaged as a real
+nodding head. The results above come from that simulator. BraTS does not record the
+phase-encoding axis, so for these scans Fracture still uses it.
+
 ### 2. Small structures
 
 From the grid scan, which evaluates every region at the same 10 severities. A region breaks when

@@ -13,6 +13,12 @@ Motion, ghosting, spike and bias field use TorchIO's simulations. Three wrappers
   skips zeros, the BraTS convention, then counts them as tissue: on one BraTS scan with a
   short FLAIR coverage that changed the network's input by up to four standard deviations.
 * Ghosting and spikes are rescaled to keep the volume's mean signal where they disturb it.
+
+A scan as the scanner wrote it can say which voxel axis the scanner stepped along between
+shots: ``sample.meta["phase_axis"]``. Motion and ghosting then follow that axis, and motion
+returns the magnitude image, as the scanner does. Real motion scans from MR-ART showed why
+this matters (``experiments/real_motion``): on a sagittal MPRAGE the last array axis, which
+TorchIO's motion uses, is the readout, along which a head cannot move between lines.
 """
 
 from __future__ import annotations
@@ -87,18 +93,58 @@ def resample_rigid(
     return np.where(kept, moved, 0.0)
 
 
+def kspace_motion(
+    volume: np.ndarray, spacing, rotations_deg, translations_mm, times, axis: int
+) -> np.ndarray:
+    """Magnitude image of a head that moved during the scan.
+
+    The head holds one position between movements: ``len(times) + 1`` positions, the first
+    one where the volume is. Position i fills the k-space lines acquired between movements
+    i and i + 1, along ``axis`` from one edge of k-space to the other. Then the position
+    that filled the center is swapped with the first, as TorchIO does, so the head is where
+    it was while the center was read and the image does not shift as a whole.
+    """
+    poses = [(np.zeros(3), np.zeros(3)), *zip(rotations_deg, translations_mm, strict=True)]
+    size = volume.shape[axis]
+    edges = np.rint(np.array([0.0, *times, 1.0]) * size).astype(int)
+    middle = next(i for i in range(len(poses)) if edges[i] <= size // 2 < edges[i + 1])
+    poses[0], poses[middle] = poses[middle], poses[0]
+    spectrum = np.zeros(volume.shape, dtype=np.complex64)
+    for (rotation, translation), low, high in zip(poses, edges[:-1], edges[1:], strict=True):
+        if high <= low:
+            continue
+        moved = volume if not (np.any(rotation) or np.any(translation)) else resample_rigid(volume, rotation, translation, spacing)  # fmt: skip
+        part = np.fft.fftshift(np.fft.fftn(moved.astype(np.float32)))
+        block = [slice(None)] * 3
+        block[axis] = slice(low, high)
+        spectrum[tuple(block)] = part[tuple(block)]
+    return np.abs(np.fft.ifftn(np.fft.ifftshift(spectrum))).astype(np.float32)
+
+
 def _fill_mode(image: np.ndarray) -> str:
     """Air around a skull-stripped head is zero; a crop of a larger scan has more anatomy."""
     return "nearest" if foreground(image) is None else "grid-constant"
 
 
 class MotionArtifact(Perturbation):
+    """Rigid head movements at random times during the scan, in random directions.
+
+    ``movements`` is how many times the head moves. Each of the ``movements + 1`` positions
+    fills an equal share of k-space, give or take 30%.
+    """
+
     name, title = "motion", "Motion"
     quantity, unit = "head movement", " mm"
     maximum = 12.0
 
+    def __init__(self, maximum: float | None = None, movements: int = 2):
+        super().__init__(maximum)
+        if movements < 1:
+            raise ValueError(f"motion: movements must be at least 1, got {movements}")
+        self.movements = int(movements)
+
     def draw(self, sample, rng):
-        n = 2
+        n = self.movements
         step = 1 / (n + 1)
         return {
             "directions": [_unit_vector(rng).tolist() for _ in range(n)],
@@ -108,14 +154,23 @@ class MotionArtifact(Perturbation):
 
     def at(self, severity, drawn, sample):
         magnitude = self.physical(severity)
-        return {
+        params = {
             "translation_mm": [_round(np.array(d) * magnitude) for d in drawn["directions"]],
             # One degree per millimetre: both move cortex by a similar distance.
             "rotation_deg": [_round(np.array(a) * magnitude) for a in drawn["axes"]],
             "times": drawn["times"],
         }
+        if sample.meta.get("phase_axis") is not None:
+            params["phase_axis"] = int(sample.meta["phase_axis"])
+        return params
 
     def apply(self, sample, params):
+        if params.get("phase_axis") is not None:
+            moved = [
+                kspace_motion(channel, sample.spacing, params["rotation_deg"], params["translation_mm"], params["times"], params["phase_axis"])
+                for channel in np.asarray(sample.image, dtype=np.float32)
+            ]  # fmt: skip
+            return keep_empty(sample.image, np.stack(moved))
         transform = Motion(
             degrees=np.asarray(params["rotation_deg"]),
             translation=np.asarray(params["translation_mm"]),
@@ -131,7 +186,10 @@ class GhostingArtifact(Perturbation):
     maximum = 2.0
 
     def draw(self, sample, rng):
-        return {"num_ghosts": int(rng.integers(3, 8)), "axis": int(rng.integers(0, 3))}
+        ghosts, axis = int(rng.integers(3, 8)), int(rng.integers(0, 3))
+        if sample.meta.get("phase_axis") is not None:  # ghosts repeat along the phase axis
+            axis = int(sample.meta["phase_axis"])
+        return {"num_ghosts": ghosts, "axis": axis}
 
     def at(self, severity, drawn, sample):
         return {**drawn, "intensity": round(self.physical(severity), 6), "restore": 0.02}

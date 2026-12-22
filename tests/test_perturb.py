@@ -154,3 +154,36 @@ def test_build_accepts_names_maxima_and_instances():
     assert build("mri", [MotionArtifact(3)])["motion"].maximum == 3
     with pytest.raises(KeyError, match="Available"):
         build("mri", ["wobble"])
+
+
+def acquired(axis: int) -> Sample:
+    """A box on a grid whose scanner stepped along ``axis`` between shots."""
+    image = np.zeros((1, 40, 40, 40), np.float32)
+    image[0, 14:26, 14:26, 14:26] = 100.0
+    return Sample("acquired", image, affine=np.eye(4), meta={"phase_axis": axis})
+
+
+def test_acquired_motion_at_zero_is_the_scan():
+    sample = acquired(1)
+    out, params = MRI["motion"]()(sample, 1e-6, seed=3)
+    assert params["phase_axis"] == 1
+    np.testing.assert_allclose(out.image, sample.image, atol=1e-3)
+
+
+def test_acquired_motion_smears_along_the_phase_axis_only():
+    """Movement between shots mixes whole blocks of phase-encoding lines, so the copies it
+    leaves are spread along that axis and stay inside the object's extent on the others."""
+    from fracture.perturb.mri import kspace_motion
+
+    sample = acquired(0)
+    out = kspace_motion(sample.image[0], (1.0, 1.0, 1.0), [[0, 0, 0]], [[0, 0, 3.0]], [0.3], axis=0)
+    error = np.abs(out - sample.image[0])
+    assert out.min() >= 0  # a magnitude image
+    assert error[:10, 14:26, 14:26].max() > 1.0  # beyond the box along the phase axis
+    assert error[14:26, :10, 14:26].max() < 1e-3  # nothing beyond it along the other axes
+    assert error[14:26, 14:26, :8].max() < 1e-3
+
+
+def test_ghosts_follow_the_phase_axis_when_known():
+    for axis in range(3):
+        assert MRI["ghosting"]().params(acquired(axis), 0.5, seed=7)["axis"] == axis

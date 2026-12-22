@@ -107,9 +107,19 @@ follow the physics closely enough to rank weaknesses and to find failures worth 
 not replace testing on real degraded scans, and nothing here is evidence that a model is safe for
 clinical use.
 
-Motion uses TorchIO's k-space compositing with one correction. TorchIO 1.2 rotates about the world
-origin, so for a volume whose origin sits in a corner, a pure 10° rotation also shifts the head by
-14.8 mm. Fracture centers the volume first, so that "10 mm of movement" means 10 mm.
+Motion has two forms. When a dataset records the scan's phase-encoding axis in
+`sample.meta["phase_axis"]`, Fracture simulates what the scanner records: the head holds a
+position between movements, each position fills the k-space lines acquired while it held, along
+that axis, and the result is the magnitude image. `movements` sets how many times the head moves
+(2 by default). Checked against real scans of people nodding on cue, two movements never look
+as damaged as the real thing, and ten do; see
+[experiments/real_motion](https://github.com/rithiksam/fracture/tree/main/experiments/real_motion).
+
+When the axis is unknown, as in BraTS, Fracture uses TorchIO's k-space compositing with one
+correction. TorchIO 1.2 rotates about the world origin, so for a volume whose origin sits in a
+corner, a pure 10° rotation also shifts the head by 14.8 mm. Fracture centers the volume first, so
+that "10 mm of movement" means 10 mm. TorchIO splits k-space along the last array axis, which need
+not be the axis the scanner stepped through between shots.
 
 A voxel that is exactly zero in a sequence holds no data: it is outside the brain after skull
 stripping, or outside that sequence's coverage. Real artifacts happen before either, so the
