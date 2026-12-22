@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import data
 import numpy as np
@@ -48,7 +49,11 @@ def real_dice(workers: int = 2) -> pd.DataFrame:
         pd.read_csv(cache) if cache.exists() else pd.DataFrame(columns=["subject", "acquisition"])
     )
     have = set(zip(done.subject, done.acquisition, strict=True))
-    rows = [r for r in pd.read_csv(RESULTS / "registration.csv").to_dict("records") if (r["subject"], r["acquisition"]) not in have]  # fmt: skip
+    rows = [
+        r for r in pd.read_csv(RESULTS / "registration.csv").to_dict("records")
+        if (r["subject"], r["acquisition"]) not in have
+        and (data.WORK / "labels" / f"{r['subject']}_{r['acquisition']}.nii.gz").exists()
+    ]  # fmt: skip
     if rows:
         with ThreadPoolExecutor(workers) as pool:  # SimpleITK and NumPy release the GIL
             done = pd.concat(
@@ -83,13 +88,18 @@ def real_table() -> pd.DataFrame:
     return moving
 
 
-def simulated_table() -> pd.DataFrame:
-    """One row per simulated scan, from the Fracture run, with its visible damage."""
+def simulated_table(path=data.HERE / "simulated" / "records.jsonl") -> pd.DataFrame:
+    """One row per simulated scan, from the Fracture run, with its visible damage.
+
+    ``path`` may also be the run's journal, to look at a run that has not finished.
+    """
     quality = pd.read_csv(RESULTS / "quality_real.csv")
     still = quality[quality.acquisition == "standard"].set_index("subject")["efc"]
     rows = []
-    for line in (data.HERE / "simulated" / "records.jsonl").open():
+    for line in Path(path).read_text().splitlines():
         record = json.loads(line)
+        if "rows" not in record:
+            continue  # the journal's header
         for probe in record["rows"]:
             if probe["repeat"]:
                 continue

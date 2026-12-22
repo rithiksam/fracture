@@ -25,6 +25,11 @@ from fracture.perturb.mri import MotionArtifact
 from fracture.types import Sample
 
 FIGURES = data.HERE / "figures"
+#: Written after the results were in, to say what each chart shows.
+TITLES = {
+    "damage": "FastSurfer under real and simulated head motion",
+    "structures": "Where the segmentation changes",
+}
 #: Real scans are the data; the simulation is what is on trial, so it carries the accent.
 REAL, SIMULATED = INK, BREAK
 
@@ -107,8 +112,14 @@ def motion_direction(subject: str) -> None:
         plt.close(figure)
 
 
-def damage_against_visible(real: pd.DataFrame, simulated: pd.DataFrame, floor: float) -> None:
-    """Question 3: at the same visible damage, how far each kind of motion moves FastSurfer."""
+def damage_against_visible(
+    real: pd.DataFrame, simulated: pd.DataFrame, floor: float, title: str
+) -> None:
+    """Question 3: at the same visible damage, how far each kind of motion moves FastSurfer.
+
+    Real damage is shown above the retest floor, as question 3 compares it. A simulated scan
+    is compared with the segmentation of the very scan it was made from, so it has no floor.
+    """
     levels = simulated.groupby("physical")
     curve = pd.DataFrame(
         {
@@ -123,29 +134,26 @@ def damage_against_visible(real: pd.DataFrame, simulated: pd.DataFrame, floor: f
         figure.subplots_adjust(left=0.11, right=0.96, top=0.8, bottom=0.12)
         heading(
             figure,
-            "Real motion hurts more than it looks",
-            f"FastSurfer against its own still-scan segmentation. {len(real)} real scans of "
-            f"{real.subject.nunique()} people; simulated motion on {simulated.subject.nunique()}.",
+            title,
+            f"FastSurfer on {len(real)} real moving scans of {real.subject.nunique()} people, and "
+            f"on simulated motion of {simulated.subject.nunique()} of them.",
         )
-        axis.scatter(real.visible, real.damage, s=14, color=REAL, alpha=0.55, linewidth=0,
-                     label="Real scans, one dot each")  # fmt: skip
+        axis.scatter(real.visible, real.damage - floor, s=14, color=REAL, alpha=0.55,
+                     linewidth=0, label="Real scans, above the retest floor")  # fmt: skip
         axis.fill_between(curve.visible, curve.low, curve.high, color=SIMULATED, alpha=0.18,
                           linewidth=0)  # fmt: skip
         axis.plot(curve.visible, curve.damage, color=SIMULATED, marker="o", markersize=5,
                   label="Simulated, median and middle half")  # fmt: skip
         for mm, row in curve.iterrows():
-            axis.annotate(f"{mm:g} mm", (row.visible, row.damage), xytext=(6, -12),
-                          textcoords="offset points", fontsize=8, color=MUTED)  # fmt: skip
-        axis.axhline(floor, color=RULE, linewidth=1)
-        axis.axhline(floor + MARGIN, color=MUTED, linewidth=1, linestyle=(0, (3, 3)))
-        right = axis.get_xlim()[1]
-        axis.text(right, floor, "retest floor", ha="right", va="bottom", fontsize=8, color=MUTED)
-        axis.text(right, floor + MARGIN, "failure", ha="right", va="bottom", fontsize=8,
-                  color=MUTED)  # fmt: skip
-        axis.set_xlabel("Visible damage (rise in entropy focus criterion)")
-        axis.set_ylabel("Damage (1 minus mean Dice)")
-        axis.set_ylim(bottom=0)
+            axis.annotate(f"{round(mm, 2):g} mm", (row.visible, row.damage), xytext=(-7, 7),
+                          textcoords="offset points", ha="right", fontsize=8, color=MUTED)  # fmt: skip
+        axis.axhline(0, color=RULE, linewidth=1)
+        axis.axhline(MARGIN, color=MUTED, linewidth=1, linestyle=(0, (3, 3)))
         axis.set_xlim(left=min(0, float(real.visible.min())))
+        right = axis.get_xlim()[1]
+        axis.text(right, MARGIN, "failure", ha="right", va="bottom", fontsize=8, color=MUTED)
+        axis.set_xlabel("Visible damage (rise in entropy focus criterion)")
+        axis.set_ylabel("Damage beyond a still rescan (1 minus mean Dice)")
         axis.grid(axis="y", color=RULE, linewidth=0.6)
         axis.set_axisbelow(True)
         axis.legend(loc="upper left", fontsize=8.5, labelcolor=INK)
@@ -153,8 +161,11 @@ def damage_against_visible(real: pd.DataFrame, simulated: pd.DataFrame, floor: f
         plt.close(figure)
 
 
-def structures(answers: dict) -> None:
-    """Question 2: damage per structure, real against simulated at the same visible damage."""
+def structures(answers: dict, floors: dict[str, float], title: str) -> None:
+    """Question 2: damage per structure, real against simulated at the same visible damage.
+
+    Real values include each structure's own retest floor, drawn as a tick.
+    """
     real, simulated = answers["q2"]["real"], answers["q2"]["simulated"]
     order = sorted(NAMES, key=lambda n: real[n])
     y = np.arange(len(order))
@@ -163,10 +174,9 @@ def structures(answers: dict) -> None:
         figure.subplots_adjust(left=0.24, right=0.96, top=0.82, bottom=0.11)
         heading(
             figure,
-            "Where the segmentation changes",
-            f"Median 1 minus Dice per structure, over {answers['q3']['scans']} real scans and "
-            f"simulated scans of the same people that look as damaged. "
-            f"Spearman {answers['q2']['spearman']:.2f}.",
+            title,
+            f"Median per structure over {answers['q3']['scans']} real scans and simulated scans "
+            f"that look as damaged. Spearman {answers['q2']['spearman']:.2f}.",
         )
         for i, name in enumerate(order):
             axis.plot([real[name], simulated[name]], [i, i], color=RULE, linewidth=2, zorder=1)
@@ -174,6 +184,8 @@ def structures(answers: dict) -> None:
                      edgecolor=FILM, linewidth=1.5)  # fmt: skip
         axis.scatter([simulated[n] for n in order], y, s=46, color=SIMULATED, zorder=2,
                      label="Simulated", edgecolor=FILM, linewidth=1.5)  # fmt: skip
+        axis.scatter([floors[n] for n in order], y, s=110, marker="|", color=MUTED, zorder=3,
+                     linewidth=1.6, label="Retest floor of the structure")  # fmt: skip
         axis.set_yticks(y, order, color=INK)
         axis.set_xlabel("1 minus Dice against the still scan")
         axis.set_xlim(left=0)
@@ -190,8 +202,10 @@ def main(only: str | None) -> None:
         motion_direction(typical_case())
     if only in (None, "charts"):
         answers = json.loads((RESULTS / "answers.json").read_text())
-        damage_against_visible(real_table(), simulated_table(), answers["floor"])
-        structures(answers)
+        real = real_table()
+        floors = {n: float((1 - real[real.score == 1][f"dice:{n}"]).median()) for n in NAMES}
+        damage_against_visible(real, simulated_table(), answers["floor"], TITLES["damage"])
+        structures(answers, floors, TITLES["structures"])
 
 
 if __name__ == "__main__":
