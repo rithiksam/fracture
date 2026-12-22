@@ -20,6 +20,7 @@ __all__ = [
     "as_dataset",
     "demo_dataset",
     "download_msd",
+    "phase_axis",
 ]
 
 
@@ -35,7 +36,11 @@ class SampleList(Sequence[Sample]):
 
 
 class NiftiDataset(Sequence[Sample]):
-    """A folder of NIfTI images, with labels matched by file name when given."""
+    """A folder of NIfTI images, with labels matched by file name when given.
+
+    A BIDS sidecar next to an image (the same name ending in ``.json``) gives the scan's
+    phase-encoding axis, which motion and ghosting then follow.
+    """
 
     def __init__(self, images: str | Path, labels: str | Path | None = None, channels=()):
         self.paths = sorted(p for p in Path(images).glob("*.nii*") if not p.name.startswith("."))
@@ -54,15 +59,50 @@ class NiftiDataset(Sequence[Sample]):
 
 
 def load_nifti(path: Path, label: Path | None = None, channels: tuple[str, ...] = ()) -> Sample:
+    import json
+
     import nibabel as nib
 
-    image = nib.as_closest_canonical(nib.load(path))
+    original = nib.load(path)
+    image = nib.as_closest_canonical(original)
     data = np.asarray(image.dataobj, dtype=np.float32)
     data = data[None] if data.ndim == 3 else np.moveaxis(data, -1, 0)
     target = None
     if label is not None and label.exists():
         target = np.asarray(nib.as_closest_canonical(nib.load(label)).dataobj).astype(np.int16)
-    return Sample(path.name.split(".nii")[0], data, target, image.affine, channels)
+    meta = {}
+    sidecar = path.with_name(path.name.split(".nii")[0] + ".json")
+    if sidecar.exists():
+        axis = phase_axis(json.loads(sidecar.read_text()), image.affine, original.affine)
+        if axis is not None:
+            meta["phase_axis"] = axis
+    return Sample(path.name.split(".nii")[0], data, target, image.affine, channels, meta)
+
+
+def phase_axis(
+    sidecar: dict[str, Any], affine: np.ndarray, original: np.ndarray | None = None
+) -> int | None:
+    """The array axis along which the scanner stepped between shots, from a BIDS sidecar.
+
+    ``affine`` belongs to the array; ``original`` to the file the sidecar describes, when the
+    array was reoriented after loading. BIDS names the axis in ``PhaseEncodingDirection`` (i, j
+    or k of the file). Some conversions give only the DICOM fields: the in-plane direction as
+    the row or column of a slice, and the slice's orientation. ``None`` when neither is there.
+    """
+    original = affine if original is None else original
+    code = sidecar.get("PhaseEncodingDirection")
+    inplane = sidecar.get("InPlanePhaseEncodingDirectionDICOM")
+    orientation = sidecar.get("ImageOrientationPatientDICOM")
+    if code and code[0] in "ijk":
+        direction = np.asarray(original)[:3, "ijk".index(code[0])]
+    elif inplane in ("ROW", "COL") and orientation is not None:
+        row, column = np.reshape(np.asarray(orientation, dtype=float), (2, 3))
+        direction = (row if inplane == "ROW" else column) * [-1, -1, 1]  # DICOM LPS to RAS
+    else:
+        return None
+    axes = np.asarray(affine, dtype=float)[:3, :3]
+    axes = axes / np.linalg.norm(axes, axis=0)
+    return int(np.argmax(np.abs(direction @ axes)))
 
 
 class ImageFolder(Sequence[Sample]):

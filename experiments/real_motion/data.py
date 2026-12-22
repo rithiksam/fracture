@@ -21,6 +21,7 @@ import pandas as pd
 # while the file itself runs.
 from fastsurfer import STRUCTURES
 
+from fracture import datasets
 from fracture.types import Sample
 
 ROOT = Path(os.environ.get("MR_ART", "~/.cache/fracture/mr-art")).expanduser()
@@ -70,15 +71,11 @@ def phase_axis(subject: str, acquisition: str) -> int:
     """The voxel axis along which the scanner stepped between shots.
 
     In a Siemens MPRAGE each shot reads every partition for one in-plane phase-encoding
-    step, so movement between shots corrupts blocks along the in-plane phase axis. DICOM
-    gives its direction as the row or column of the slice.
+    step, so movement between shots corrupts blocks along the in-plane phase axis. The
+    sidecars give it as the row or column of the slice.
     """
     side = json.loads(path(subject, acquisition, ".json").read_text())
-    row, column = np.reshape(side["ImageOrientationPatientDICOM"], (2, 3))
-    direction = row if side["InPlanePhaseEncodingDirectionDICOM"] == "ROW" else column
-    direction = direction * [-1, -1, 1]  # DICOM is LPS, NIfTI is RAS
-    axes = nib.load(path(subject, acquisition)).affine[:3, :3]
-    return int(np.argmax(np.abs(direction @ (axes / np.linalg.norm(axes, axis=0)))))
+    return datasets.phase_axis(side, nib.load(path(subject, acquisition)).affine)
 
 
 def scan(subject: str, acquisition: str) -> tuple[np.ndarray, np.ndarray]:

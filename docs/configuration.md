@@ -80,9 +80,10 @@ A loader returns anything with `__len__` and `__getitem__` that yields a `fractu
 `(image, target)` pair, or a dict with `image` and `label`. Images are `(C, *spatial)`. Give the
 object a `names` list to let `replay` find one case without reading every volume.
 
-If you know which array axis the scanner stepped through between shots (the phase-encoding
-axis), put it in `sample.meta["phase_axis"]`. Motion and ghosting then follow it. The scanner's
-DICOM header or a BIDS sidecar says which it is; `experiments/real_motion/data.py` reads it.
+Motion and ghosting follow the array axis the scanner stepped through between shots (the
+phase-encoding axis) when a sample has it in `meta["phase_axis"]`. A `dataset: {images: ...}`
+folder reads it from the BIDS sidecar next to each image, the same name ending in `.json`.
+In your own loader, `fracture.datasets.phase_axis(sidecar, affine)` reads it.
 
 ## Failure metrics
 
