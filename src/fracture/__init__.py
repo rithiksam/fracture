@@ -7,7 +7,7 @@ from .search import AdaptiveSearch, ExhaustiveSearch
 from .tasks import ClassificationTask, DetectionTask, SegmentationTask
 from .types import Boxes, Sample
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "AdaptiveSearch",

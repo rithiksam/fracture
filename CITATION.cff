@@ -3,7 +3,7 @@ title: "Fracture: adaptive failure search for computer vision models"
 message: "If you use Fracture in your research, please cite it."
 type: software
 license: Apache-2.0
-version: 0.1.0
+version: 0.2.0
 authors:
   - family-names: Samanthula
     given-names: Rithik
