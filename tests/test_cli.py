@@ -38,7 +38,7 @@ models:
   - {id: touchy, loader: "loaders.py:model", args: {name: touchy, gain: 1.3}}
 dataset: {loader: "loaders.py:data"}
 artifacts: [noise, missing_modality, contrast]
-measures: {brightness: "loaders.py:brightness"}
+measures: {brightness: "loaders.py:brightness", efc: "fracture.measures:efc"}
 credit: Phantoms drawn by the tests, CC0
 output: out
 """
@@ -79,7 +79,9 @@ def test_measures_from_the_config_reach_the_evaluations(project):
     import pandas as pd
 
     table = pd.read_csv(project / "out" / "evaluations.csv")
-    assert "measure:brightness" in table and table["measure:brightness"].notna().all()
+    for name in ("measure:brightness", "measure:efc"):
+        assert name in table and table[name].notna().all()
+    assert table["measure:efc"].between(0, 1).all()
 
 
 def test_outputs_hold_no_machine_details(project):

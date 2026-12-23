@@ -32,7 +32,7 @@ search: {strategy: adaptive, resolution: 0.025, verify: 2}
 min_baseline: 0.5
 batch_size: 4
 workers: 4                          # threads that damage images; fewer use less memory
-measures: {efc: "quality.py:efc"}   # functions of an image, recorded for every damaged image
+measures: {efc: "fracture.measures:efc"}  # recorded for every damaged image; see Measures
 credit: "Scans from ..., CC-BY 4.0" # shown under the Failure Atlas, for data that asks for credit
 seed: 42
 output: results
@@ -106,3 +106,18 @@ In your own loader, `fracture.datasets.phase_axis(sidecar, affine)` reads it.
 | `caution` | How hard to look for failures below the first one found | 1.0 |
 | `budget` | Most inferences one search may use | 24 |
 | `levels` | Grid size for `exhaustive`, or the severities themselves, such as `[0.1, 0.5, 1]` | 10 |
+
+## Measures
+
+A measure is a function that takes an image as `(C, *spatial)` and returns a number. Fracture
+records it for every clean and damaged image, as `measure:<name>` in `evaluations.csv`, and it
+never changes the search. Name a function in your own file, `quality.py:sharpness`, or a
+built-in one:
+
+| Measure | Meaning |
+|---|---|
+| `fracture.measures:efc` | Entropy focus criterion over the whole image, as MRIQC computes it without its mask. Higher looks more smeared or ghosted |
+
+Recorded next to each breaking point, a measure says how bad the image looked when the model
+broke, which can be set against the range real scans reach. The
+[real motion](../experiments/real_motion) study does this with `efc`.
