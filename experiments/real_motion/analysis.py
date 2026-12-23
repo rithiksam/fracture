@@ -19,7 +19,7 @@ import pandas as pd
 import SimpleITK as sitk
 from fastsurfer import STRUCTURES
 from register import transform
-from scipy.stats import spearmanr
+from scipy.stats import binomtest, spearmanr
 
 RESULTS = data.HERE / "results"
 NAMES = list(STRUCTURES)
@@ -235,8 +235,68 @@ def main() -> None:
         "certainty_drop_passed": summary(drop[~real.failed]),
         "auc": round(float(_auc(drop[real.failed], drop[~real.failed])), 3),
     }
+    answers["added_after"] = after_results(real, simulated, matched)
+    answers["described"] = described(real, simulated)
     (RESULTS / "answers.json").write_text(json.dumps(answers, indent=2) + "\n")
     print(json.dumps(answers, indent=2))
+
+
+def after_results(real: pd.DataFrame, simulated: pd.DataFrame, matched: pd.DataFrame) -> dict:
+    """Two checks added after the answers above were read; README.md says why.
+
+    Within one person, the rise from the "some motion" to the "more motion" scan does not
+    depend on the retest floor, if the floor is the same for both scans. And a certainty that
+    needs no still scan is the one a user would have, here and under simulated motion.
+    """
+    pairs = matched.pivot(index="subject", columns="acquisition", values=["real", "simulated"])
+    pairs = pairs.dropna()
+    rise_real = pairs["real"]["headmotion2"] - pairs["real"]["headmotion1"]
+    rise_simulated = pairs["simulated"]["headmotion2"] - pairs["simulated"]["headmotion1"]
+    smaller = int((rise_real < rise_simulated).sum())
+    broke = simulated.damage > MARGIN
+    return {
+        "within_person": {
+            "people": len(pairs),
+            "real_rise": summary(rise_real),
+            "simulated_rise": summary(rise_simulated),
+            "real_rise_smaller": smaller,
+            "sign_test_p": round(float(binomtest(smaller, len(pairs)).pvalue), 4),
+        },
+        "certainty_alone_auc": round(
+            float(_auc(-real.certainty[real.failed], -real.certainty[~real.failed])), 3
+        ),
+        "simulated_certainty_alone_auc": round(
+            float(_auc(-simulated.certainty[broke], -simulated.certainty[~broke])), 3
+        ),
+        "simulated_failed": f"{int(broke.sum())} of {len(simulated)}",
+    }
+
+
+def described(real: pd.DataFrame, simulated: pd.DataFrame) -> dict:
+    """Plain counts that README.md quotes to describe the results, added after them."""
+    levels = simulated.groupby("physical")
+    one_mm = float(levels.visible.median()[np.isclose(levels.visible.median().index, 1.0)].iloc[0])
+    as_visible = real[real.visible >= one_mm]
+    return {
+        "real_failed_by_rating": {
+            str(s): f"{int(real[real.score == s].failed.sum())} of {int((real.score == s).sum())}"
+            for s in (1, 2, 3)
+        },
+        "visible_of_real_failures": summary(real[real.failed].visible),
+        "visible_by_acquisition": {a: summary(g.visible) for a, g in real.groupby("acquisition")},
+        "simulated_by_mm": {
+            f"{mm:.1f}": {
+                "visible": round(float(g.visible.median()), 4),
+                "failed": f"{int((g.damage > MARGIN).sum())} of {len(g)}",
+            }
+            for mm, g in levels
+        },
+        "real_as_visible_as_1_mm": f"{int(as_visible.failed.sum())} of {len(as_visible)} failed",
+        "real_less_visible_than_1_mm": (
+            f"{int(real[real.visible < one_mm].failed.sum())} of "
+            f"{int((real.visible < one_mm).sum())} failed"
+        ),
+    }
 
 
 def _auc(positive, negative) -> float:

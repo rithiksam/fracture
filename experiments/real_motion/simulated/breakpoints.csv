@@ -1,0 +1,41 @@
+model,sample,artifact,status,breaking_point,intact_until,verified_at,persistence,strongest_severity,strongest_damage,recovered,evaluations,mode,region,where
+FastSurfer,sub-000103,motion,broke,0.166667,0.083333,,,1.0,0.184616,False,5,fragmented,Cortex,superior
+FastSurfer,sub-000149,motion,broke,0.166667,0.083333,,,1.0,0.261837,False,5,displaced,Cortex,superior
+FastSurfer,sub-000159,motion,broke,0.166667,0.083333,,,1.0,0.158305,False,5,displaced,Cortex,posterior superior
+FastSurfer,sub-000175,motion,broke,0.166667,0.083333,,,1.0,0.207316,False,5,displaced,Cortex,superior
+FastSurfer,sub-009673,motion,broke,0.333333,0.166667,,,1.0,0.149892,False,5,displaced,Cortex,superior
+FastSurfer,sub-127867,motion,broke,0.166667,0.083333,,,1.0,0.294631,False,5,displaced,Cortex,posterior superior
+FastSurfer,sub-143104,motion,broke,0.166667,0.083333,,,1.0,0.185779,False,5,displaced,Cortex,posterior superior
+FastSurfer,sub-149050,motion,broke,0.166667,0.083333,,,1.0,0.130247,False,5,displaced,Cortex,superior
+FastSurfer,sub-169618,motion,broke,0.166667,0.083333,,,1.0,0.198453,False,5,displaced,Cortex,superior
+FastSurfer,sub-177856,motion,broke,0.166667,0.083333,,,1.0,0.224386,False,5,displaced,Cortex,superior
+FastSurfer,sub-196711,motion,broke,0.166667,0.083333,,,1.0,0.175838,False,5,displaced,Cortex,anterior superior
+FastSurfer,sub-212152,motion,broke,0.333333,0.166667,,,1.0,0.183817,False,5,displaced,Cortex,superior
+FastSurfer,sub-253493,motion,broke,0.166667,0.083333,,,1.0,0.27388,False,5,displaced,Cortex,superior
+FastSurfer,sub-275211,motion,broke,0.166667,0.083333,,,1.0,0.244151,False,5,displaced,Cortex,posterior superior
+FastSurfer,sub-278729,motion,broke,0.333333,0.166667,,,1.0,0.152679,False,5,displaced,Cortex,superior
+FastSurfer,sub-365622,motion,broke,0.166667,0.083333,,,1.0,0.261166,False,5,displaced,Cortex,central
+FastSurfer,sub-409228,motion,broke,0.166667,0.083333,,,1.0,0.226319,False,5,displaced,Cortex,superior
+FastSurfer,sub-436999,motion,broke,0.166667,0.083333,,,1.0,0.254851,False,5,displaced,Cortex,superior
+FastSurfer,sub-440735,motion,broke,0.166667,0.083333,,,1.0,0.197146,False,5,displaced,Cortex,anterior superior
+FastSurfer,sub-502250,motion,broke,0.166667,0.083333,,,1.0,0.178953,False,5,displaced,Cortex,superior
+FastSurfer,sub-508037,motion,broke,0.166667,0.083333,,,1.0,0.175988,False,5,displaced,Cortex,superior
+FastSurfer,sub-654601,motion,broke,0.166667,0.083333,,,1.0,0.166161,False,5,displaced,Cortex,posterior superior
+FastSurfer,sub-678878,motion,broke,0.166667,0.083333,,,1.0,0.173488,False,5,displaced,Cortex,anterior superior
+FastSurfer,sub-691641,motion,broke,0.166667,0.083333,,,1.0,0.172887,False,5,displaced,Cortex,anterior superior
+FastSurfer,sub-691777,motion,broke,0.166667,0.083333,,,1.0,0.220244,False,5,displaced,Cortex,central
+FastSurfer,sub-707576,motion,broke,0.166667,0.083333,,,1.0,0.167836,False,5,displaced,Cortex,central
+FastSurfer,sub-723372,motion,broke,0.166667,0.083333,,,1.0,0.222545,False,5,displaced,Cortex,central
+FastSurfer,sub-740606,motion,broke,0.166667,0.083333,,,1.0,0.218106,False,5,displaced,Cortex,anterior superior
+FastSurfer,sub-754183,motion,broke,0.166667,0.083333,,,1.0,0.257666,False,5,displaced,Cortex,central
+FastSurfer,sub-764976,motion,broke,0.166667,0.083333,,,1.0,0.361749,False,5,displaced,Cortex,superior
+FastSurfer,sub-772389,motion,broke,0.166667,0.083333,,,1.0,0.147456,False,5,displaced,Cortex,superior
+FastSurfer,sub-778481,motion,broke,0.166667,0.083333,,,1.0,0.228376,False,5,displaced,Cortex,central
+FastSurfer,sub-788339,motion,broke,0.166667,0.083333,,,1.0,0.243363,False,5,displaced,Cortex,superior
+FastSurfer,sub-802945,motion,broke,0.166667,0.083333,,,1.0,0.23879,False,5,displaced,Cortex,superior
+FastSurfer,sub-809320,motion,broke,0.166667,0.083333,,,1.0,0.269904,False,5,displaced,Cortex,anterior superior
+FastSurfer,sub-890465,motion,broke,0.333333,0.166667,,,1.0,0.166869,False,5,displaced,Cortex,superior
+FastSurfer,sub-946200,motion,broke,0.166667,0.083333,,,1.0,0.252952,False,5,displaced,Cortex,superior
+FastSurfer,sub-966788,motion,broke,0.166667,0.083333,,,1.0,0.332251,False,5,displaced,Cortex,central
+FastSurfer,sub-988653,motion,broke,0.333333,0.166667,,,1.0,0.144071,False,5,fragmented,Cortex,posterior superior
+FastSurfer,sub-992238,motion,broke,0.333333,0.166667,,,1.0,0.126704,False,5,displaced,Cortex,anterior

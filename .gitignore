@@ -12,8 +12,9 @@ node_modules/
 /fracture-demo/
 /results/
 # Trained weights, per-inference records, figures and reports are large and come back when an
-# experiment is rerun. Kept: each run's run.json, baselines.csv and breakpoints.csv, and the
-# brain experiment's answers.json, which holds every number its page reports.
+# experiment is rerun. Kept: each run's run.json, baselines.csv and breakpoints.csv, the
+# brain experiment's answers.json, which holds every number its page reports, and the records
+# of the real motion study's sweep, which its analysis reads and which take hours to remake.
 experiments/**/weights/*.pt
 journal.jsonl
 records.jsonl
@@ -21,3 +22,4 @@ evaluations.csv
 failures.json
 experiments/**/report.html
 experiments/**/figures/
+!experiments/real_motion/simulated/records.jsonl

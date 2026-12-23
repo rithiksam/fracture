@@ -1,0 +1,72 @@
+{
+  "subject": "sub-000159",
+  "device": "mps",
+  "standard": {
+    "adapter_vs_command_line": {
+      "same_label": 1.0,
+      "dice": {
+        "Cortex": 1.0,
+        "White matter": 1.0,
+        "Hippocampus": 1.0,
+        "Amygdala": 1.0,
+        "Thalamus": 1.0,
+        "Caudate": 1.0,
+        "Putamen": 1.0,
+        "Pallidum": 1.0,
+        "Lateral ventricles": 1.0,
+        "Cerebellum": 1.0,
+        "Brainstem": 1.0
+      }
+    },
+    "adapter_twice": {
+      "same_label": 1.0,
+      "dice": {
+        "Cortex": 1.0,
+        "White matter": 1.0,
+        "Hippocampus": 1.0,
+        "Amygdala": 1.0,
+        "Thalamus": 1.0,
+        "Caudate": 1.0,
+        "Putamen": 1.0,
+        "Pallidum": 1.0,
+        "Lateral ventricles": 1.0,
+        "Cerebellum": 1.0,
+        "Brainstem": 1.0
+      }
+    }
+  },
+  "headmotion2": {
+    "adapter_vs_command_line": {
+      "same_label": 0.99999,
+      "dice": {
+        "Cortex": 0.99999,
+        "White matter": 1.0,
+        "Hippocampus": 1.0,
+        "Amygdala": 1.0,
+        "Thalamus": 1.0,
+        "Caudate": 1.0,
+        "Putamen": 1.0,
+        "Pallidum": 1.0,
+        "Lateral ventricles": 1.0,
+        "Cerebellum": 1.0,
+        "Brainstem": 1.0
+      }
+    },
+    "adapter_twice": {
+      "same_label": 1.0,
+      "dice": {
+        "Cortex": 1.0,
+        "White matter": 1.0,
+        "Hippocampus": 1.0,
+        "Amygdala": 1.0,
+        "Thalamus": 1.0,
+        "Caudate": 1.0,
+        "Putamen": 1.0,
+        "Pallidum": 1.0,
+        "Lateral ventricles": 1.0,
+        "Cerebellum": 1.0,
+        "Brainstem": 1.0
+      }
+    }
+  }
+}
