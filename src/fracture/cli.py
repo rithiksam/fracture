@@ -76,7 +76,7 @@ def demo(
     cases: Annotated[int, typer.Option(help="Patients to test, up to 4")] = 4,
     serve: Annotated[bool, typer.Option(help="Open the Failure Atlas afterwards")] = True,
 ) -> None:
-    """Break two brain tumor networks on real patients' MRI. No download, about a minute."""
+    """Break two brain tumor networks on real patients' MRI. No download, about a minute with a GPU."""
     from .config import build_lab
     from .demo import DEMO_CONFIG
 
